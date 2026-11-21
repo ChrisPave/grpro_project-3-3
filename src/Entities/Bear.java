@@ -7,7 +7,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.random.*;
-
+import helpers.Eat;
+import helpers.Move;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -16,41 +17,89 @@ import itumulator.world.World;
 //Methods: move(), eatAnimal(), eatBerries(), breed(), die(), killBear() 
 
 public class Bear implements Actor, DynamicDisplayInformationProvider{
-int hunger = 16;
+int hunger = 15;
 int age = 0;
 Location home;
+int energy = 100;
     
 
     @Override
     public void act(World world) {
-       
-    }
-     void getHome(World world) {
-        
-        if(age == 0) { 
-            Location loc = world.getLocation(this);
-            home = loc;
+        if(home == null){
+            home = world.getLocation(this);
         } else {
-            return;
+            if(energy > new Random().nextInt(energy)){
+                 move(world); 
+            }
+           
+        }
+       age++;
+       energy = energy - 10;
+       
+
+       
+
+    }
+    
+    
+    void move(World world){
+        Move.moveAccordingToEnergy(world, this, energy, home);
+    }
+    void eatRabbits(World world){
+        if(Eat.eat(world, this, Rabbit.class)){
+            hunger += 5;
+            if(energy > 90){
+                energy = 100;
+            } else {
+                energy = energy + 10;
+            }
         }
     }
-    void move(World world){
-        Set<Location> terretory =  world.getSurroundingTiles(home);
-        List<Location> free = new ArrayList<>();
-        for(Location loc : terretory){
-            if(world.isTileEmpty(loc)){
-                free.add(loc);
-            }
-            if(free.isEmpty()){
-                return;
+    void eatWolves(World world){
+        if(Eat.eat(world, this, Wolf.class)){
+            if(hunger > 5){
+                hunger = 15;
             } else {
-                Location next = free.get(new Random().nextInt(free.size()));
-                world.move(this, next);
+                hunger+=10;
+            }
+            if(energy > 80){
+                energy = 100;
+            } else {
+                energy +=20;
             }
         }
-       
+    }
+    void eatBerries(World world){
+        Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        
+        for(Location loc: area){
+           Object o = world.getTile(loc);
+           
+           
+        }
+        return false;
+            if(hunger > 12){
+                hunger = 15;
+            } else {
+                hunger +=3;
+            }
+            if(energy > 95){
+                energy = 100;
+            } else {
+                energy += 5;
+            }
+           Location bush = world.getLocation(BerryBush.class);
+           world.setTile(bush, new Bush());
+        }
     }
 
+    void die(World world){
+        if(hunger == 0 || age >=50){
+            world.delete(this);
+        }
+    }
+       
 
 
 

@@ -26,7 +26,7 @@ public class Bush implements Actor, DynamicDisplayInformationProvider {
         if(new Random().nextInt(100) >=8){
             return;
         } else {
-             Spread.spread(world, this);
+             Spread.spread(world, this, new Bush());
         }
        
     }

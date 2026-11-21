@@ -29,7 +29,7 @@ public class ScannerHelper {
     public int amountOf(String type) {
         for (int i = 1; i < lines.size(); i++) {
             String[] parts = lines.get(i).split("\\s+");  
-            if (parts[0].equals(type)) {
+            if (parts[0].equals(type) && parts.length < 3) {
                 String amount = parts[1];
                 if (amount.contains("-")) {                
                     String[] bounds = amount.split("-");

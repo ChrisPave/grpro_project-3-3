@@ -5,8 +5,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import helpers.Move;
+import helpers.Eat;
 import helpers.FreeNonBlockingTiles;
-import helpers.MoveTowardsTarget;
+
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -18,7 +19,9 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
      // Called by itumulator once every step
     int age = 0;
     Hole myHole;
-    int hunger = 0;
+    int hunger = 15;
+    int energy = 100;
+    
    
     @Override
     public void act(World world) {
@@ -42,8 +45,9 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
             hide(world);
         }
         if(world.isDay()){
-            hunger++;
+            hunger--;
             age++;
+            energy = energy - 10;
             eatGrass(world);
             dig(world);
             
@@ -62,39 +66,10 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     //Rabbits only get hungry during day time
     void moveAccordingToAge(World world){
         if(world.isDay()==true){
-            Object o = Rabbit.this;
-        if(!world.contains(o)){
-            return; // Rabbit has been removed from the world, so stop acting
-        } else if(age <= 10){
-            move(world);
+            Location current = world.getLocation(this);
+           Move.moveAccordingToEnergy(world,this, energy, current);
         }
-        else if(age > 10 && age <= 20){
-            if(new Random().nextInt(100) < 90){
-                move(world);
-            }
-        }
-        else if(age > 20 && age <= 30){
-            if(new Random().nextInt(100) < 70){
-                move(world);
-            }
-        }
-        else if(age > 30 && age <= 40){
-            if(new Random().nextInt(100) < 50){
-                move(world);
-            }
-        }
-        else if(age > 40 && age <= 50){
-            if(new Random().nextInt(100) < 30){
-                move(world);
-            }
-        }
-        else if (age > 50) {          
-            world.delete(this);
-            return;              
-        }
-   
     }
-        }
         
 
 
@@ -120,7 +95,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     void flee(World world) {
         if(myHole!=null){
             //If rabbits DO have a hole
-             MoveTowardsTarget.moveTowardsTarget(world, this, myHole);
+             Move.moveTowardsTarget(world, this, myHole);
              Location current = world.getLocation(this);
              Location holeLocation = world.getLocation(myHole);
              if(current.equals(holeLocation)&&world.isNight()){
@@ -151,7 +126,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         if(myHole == null){
             return;
         }
-        MoveTowardsTarget.moveTowardsTarget(world, this, myHole);
+        Move.moveTowardsTarget(world, this, myHole);
           Location currentLocation = world.getLocation(this);
              Location currentHoleLocation = world.getLocation(myHole);
              if(currentLocation.equals(currentHoleLocation)&&world.isNight()){
@@ -162,12 +137,10 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
        }
     }
        
+     
        
-    //Makes a rabbit move to a random empty surrounding tile.
-    void move(World world) {
-    Move.move(world, this);   
     
-}
+
 //Rabbit breeds with another rabbit, and another rabbit gets placed
 void breed(World world){
     if (!world.isOnTile(this)) return;                
@@ -190,19 +163,17 @@ void breed(World world){
 
 //Rabbits may eat grass, if they are standing on it. Hunger resets after eating
 void eatGrass(World world){
-   if(new Random().nextInt(100) < 40){
-   Location current = world.getLocation(this);
-       Object below = world.getNonBlocking(current);
-if (below instanceof Grass) {
-        world.delete(below);
-        hunger = 0; // Reset hunger after eating
-       }
-    }    
+   Eat.eat(world, this, Grass.class);
+   hunger = 15;
+   energy = energy + 20;
+
+
 }
+
 //If rabbits go 16 daylight hours wihtout eating grass, they die
 void starve(World world){ //
     {
-        if(hunger > 16){
+        if(hunger <= 0){
             world.delete(this);
         }
     }

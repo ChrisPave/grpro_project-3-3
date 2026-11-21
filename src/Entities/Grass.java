@@ -24,7 +24,7 @@ void spread(World world){
     if (new Random().nextInt(100) >= 8) {
         return; // 8% chance that grass spreads
     } else{
-      Spread.spread(world, this);
+      Spread.spread(world, this, new Grass());
 }
      
 }

@@ -25,7 +25,7 @@ public class BerryBush implements Actor, DynamicDisplayInformationProvider {
     }
     void spread(World world){
         if(new Random().nextInt(100)>=8){
-            Spread.spread(world, this);
+            Spread.spread(world, this, new BerryBush());
         }
     }
     void dropBerries(World world){
