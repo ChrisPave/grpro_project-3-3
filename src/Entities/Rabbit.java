@@ -31,6 +31,9 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         //When the day starts, they reappear from their holes, if hidden, or move, if not
         //If it is close to night, they seek towards their holes
         //Rabbits don't move at night
+        if(!world.contains(this)){
+            return;
+        }
         if(world.getCurrentTime() == 0){
             if(world.isOnTile(this)){
                 moveAccordingToAge(world);

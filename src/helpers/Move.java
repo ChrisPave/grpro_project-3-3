@@ -19,7 +19,7 @@ public class Move {
     world.move(actor, next);
 }
  public static void moveAccordingToEnergy(World world, Object actor, int energy, Location loc){
-        if(energy > new Random().nextInt(energy)){
+        if(energy > new Random().nextInt(100)){
             move(world, actor, loc);
         }
    

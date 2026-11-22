@@ -25,18 +25,23 @@ int energy = 100;
 
     @Override
     public void act(World world) {
+        die(world);
+        if(!world.contains(this)){
+            return;
+        }
         if(home == null){
             home = world.getLocation(this);
         } else {
-            if(energy > new Random().nextInt(energy)){
-                 move(world); 
-            }
+            move(world);
            
         }
        age++;
        energy = energy - 10;
-       
-
+       eatBerries(world);
+       eatRabbits(world);
+       eatWolves(world);
+        //breed(world);
+        killBear(world);
        
 
     }
@@ -44,6 +49,20 @@ int energy = 100;
     
     void move(World world){
         Move.moveAccordingToEnergy(world, this, energy, home);
+    }
+    void killBear(World world){
+        if(age > 15){
+         Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        
+        for(Location loc: area){
+           if(world.getTile(loc) instanceof Bear){
+           world.delete(world.getTile(loc));
+           world.setTile(loc, new Carcass());
+           return;
+        } 
+    }
+}
     }
     void eatRabbits(World world){
         if(Eat.eat(world, this, Rabbit.class)){
@@ -74,11 +93,9 @@ int energy = 100;
         Set<Location> area = world.getSurroundingTiles(current);
         
         for(Location loc: area){
-           Object o = world.getTile(loc);
-           
-           
-        }
-        return false;
+           if(world.getTile(loc) instanceof BerryBush){
+           world.delete(world.getTile(loc));
+           world.setTile(loc, new Bush());
             if(hunger > 12){
                 hunger = 15;
             } else {
@@ -89,16 +106,39 @@ int energy = 100;
             } else {
                 energy += 5;
             }
-           Location bush = world.getLocation(BerryBush.class);
-           world.setTile(bush, new Bush());
+           return;
         }
+        
+        }
+
+           
+           
     }
 
     void die(World world){
-        if(hunger == 0 || age >=50){
+        if(hunger <= 0 || age >=50){
+            Location current = world.getLocation(this);
             world.delete(this);
+            world.setTile(current, new Carcass());
+            
         }
     }
+    void breed(World world){               
+    Location current = world.getLocation(this);
+
+    // find rabbits on the tiles around this rabbit
+    Set<Bear> neighbours = world.getAll(Bear.class, world.getSurroundingTiles(current));
+    if (neighbours.isEmpty()) return;                  // no partner nearby
+
+    if (new Random().nextInt(100) < 5) {              // 5% chance to breed
+        Set<Location> free = world.getEmptySurroundingTiles(current);
+        if (free.isEmpty()) return;                    // no room for a baby
+        List<Location> options = new ArrayList<>(free);
+        Location next = options.get(new Random().nextInt(options.size()));
+        world.setTile(next, new Bear());
+    }
+
+}
        
 
 
