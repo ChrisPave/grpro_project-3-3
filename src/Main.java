@@ -144,10 +144,7 @@ for(int i = 0; i < amountOfBerryBushes; i++){
       
          
         p.show();
-        //Simulate for 200 steps
-        for(int i = 0; i<200; i++){
-            p.simulate();
-            
-        }
+       
+        
     }
 }

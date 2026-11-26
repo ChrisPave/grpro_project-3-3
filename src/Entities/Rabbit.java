@@ -15,12 +15,14 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 
-public class Rabbit implements Actor, DynamicDisplayInformationProvider {
+public class Rabbit extends Animal {
      // Called by itumulator once every step
-    int age = 0;
-    Hole myHole;
-    int hunger = 15;
-    int energy = 100;
+    Rabbit(int age, int energy, int hunger, Location myHole){
+        super(age, energy);
+        this.hunger = hunger;
+        myHole = null;
+    }
+    
     
    
     @Override
@@ -167,16 +169,25 @@ void breed(World world){
 //Rabbits may eat grass, if they are standing on it. Hunger resets after eating
 void eatGrass(World world){
    Eat.eat(world, this, Grass.class);
-   hunger = 15;
-   energy = energy + 20;
+   if(hunger > 10){
+    hunger = 15;
+   }else {
+    hunger = hunger + 5;
+   }
+   if(energy > 80){
+    energy = 100;
+   } else {
+     energy = energy + 20;
 
+   }
+  
 
 }
 
-//If rabbits go 16 daylight hours wihtout eating grass, they die
+//Rabbits die if they are too old, or starve to death
 void starve(World world){ //
     {
-        if(hunger <= 0){
+        if(hunger <= 0 || age >= 50){
             world.delete(this);
         }
     }

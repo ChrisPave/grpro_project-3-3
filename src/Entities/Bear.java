@@ -40,7 +40,7 @@ int energy = 100;
        eatBerries(world);
        eatRabbits(world);
        eatWolves(world);
-        //breed(world);
+        breed(world);
         killBear(world);
        
 
@@ -51,7 +51,7 @@ int energy = 100;
         Move.moveAccordingToEnergy(world, this, energy, home);
     }
     void killBear(World world){
-        if(age > 15){
+        if(age <= 15){
          Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
         
@@ -123,10 +123,11 @@ int energy = 100;
             
         }
     }
-    void breed(World world){               
+    void breed(World world){   
+    if(age >15){            
     Location current = world.getLocation(this);
 
-    // find rabbits on the tiles around this rabbit
+    // find Bear on the tiles around this rabbit
     Set<Bear> neighbours = world.getAll(Bear.class, world.getSurroundingTiles(current));
     if (neighbours.isEmpty()) return;                  // no partner nearby
 
@@ -136,10 +137,10 @@ int energy = 100;
         List<Location> options = new ArrayList<>(free);
         Location next = options.get(new Random().nextInt(options.size()));
         world.setTile(next, new Bear());
-    }
+     }
 
-}
-       
+    }
+}     
 
 
 
