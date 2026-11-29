@@ -1,6 +1,8 @@
 package Entities;
 
+
 import java.util.*;
+
 
 public class Pack {
     private List<Wolf> wolves;
@@ -20,4 +22,13 @@ public class Pack {
     public List<Wolf> getWolves() {
         return wolves;
     }
+    public Wolf getLeader() {
+    if (wolves.isEmpty()) return null;
+        return wolves.get(0);
 }
+
+
+}
+
+
+
