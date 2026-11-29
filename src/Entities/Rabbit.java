@@ -7,7 +7,7 @@ import java.util.Set;
 import helpers.Move;
 import helpers.Eat;
 import helpers.FreeNonBlockingTiles;
-
+import Entities.Hole;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -16,12 +16,14 @@ import itumulator.world.World;
 
 
 public class Rabbit extends Animal {
+   
      // Called by itumulator once every step
-    Rabbit(int age, int energy, int hunger, Location myHole){
-        super(age, energy);
-        this.hunger = hunger;
-        myHole = null;
-    }
+     public Rabbit(){
+       super(20);
+        
+     }
+      Hole myHole;
+    
     
     
    
