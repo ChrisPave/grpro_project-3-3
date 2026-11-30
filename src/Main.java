@@ -34,6 +34,7 @@ public class Main {
     int amountOfBerryBushes = input.amountOf("berry");
     ArrayList<Location> bearLocation = input.locationOf("bear");
         //Parameters for the simulation
+       
         
         
         int delay = 1000;

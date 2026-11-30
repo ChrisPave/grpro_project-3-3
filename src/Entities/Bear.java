@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.random.*;
-import helpers.Eat;
-import helpers.Move;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -16,16 +14,18 @@ import itumulator.world.Location;
 import itumulator.world.World;
 //Methods: move(), eatAnimal(), eatBerries(), breed(), die(), killBear() 
 
-public class Bear implements Actor, DynamicDisplayInformationProvider{
-int hunger = 15;
-int age = 0;
+public class Bear extends Animal{
+
 Location home;
-int energy = 100;
+
+public Bear(){
+    super(35);
+}
     
 
     @Override
     public void act(World world) {
-        die(world);
+       super.act(world);
         if(!world.contains(this)){
             return;
         }
@@ -33,10 +33,7 @@ int energy = 100;
             home = world.getLocation(this);
         } else {
             move(world);
-           
         }
-       age++;
-       energy = energy - 10;
        eatBerries(world);
        eatRabbits(world);
        eatWolves(world);

@@ -15,7 +15,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 public abstract class Animal implements Actor, DynamicDisplayInformationProvider{
    protected int hunger;
-   protected int age;
+   protected int age = 0;
     protected int energy = 100;
    protected Animal( int hunger){
         this.hunger = hunger;
@@ -28,19 +28,21 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         if(world.isDay()){
             energy = energy -5;
             hunger--;
+            breed(world);
         }
       
         updateEnergy(world);
        // moveAccordingToEnergy(world, energy);
         die(world);
-       
+      
         
         //Eat
     }
    
     void updateEnergy(World world){
-        energy = energy - age;
+        energy = 100 - age;
     }
+    abstract void breed(World world);
     void move(World world) {
     Location current = world.getLocation(this);
     Set<Location> free = world.getEmptySurroundingTiles(current);
@@ -100,23 +102,12 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
            
         }
         return false;
-    } 
-    public boolean breed(World world, Class<?> species){
-        Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        for(Location loc : area){
-            Object o = world.getTile(loc);
-            if(species.isInstance(o)){
-                for(Location l : area){
-                    if(world.isTileEmpty(l)){
-                        world.setTile(l, species);
-                        return true;
-                    } 
-                }
-            } 
+    
+   
             
             
-        }
-        return false;
-    }
+            
+        
+       
+}
 }

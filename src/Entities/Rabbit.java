@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-
 import helpers.FreeNonBlockingTiles;
 import Entities.Hole;
 import itumulator.executable.DisplayInformation;
@@ -15,6 +14,7 @@ import itumulator.world.World;
 
 
 public class Rabbit extends Animal {
+ 
    
      // Called by itumulator once every step
      public Rabbit(){
@@ -28,29 +28,16 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
-         
-        super.updateEnergy(world);
-        super.die(world);
+         super.act(world);
+       if(!world.contains(this)){
+        return;
+       }
         moveAccordingToTime(world);
        //breed
        //dig
        //eat
-
-        
-       
-        if(world.getCurrentTime() == 0){
-            if(world.isOnTile(this)){
-               moveAccordingToEnergy(world, energy);
-            } else{
-                reappear(world);
-            }
-        } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
-           moveAccordingToEnergy(world, energy);
-        } else if(world.getCurrentTime() > 5 && world.getCurrentTime() <= 9){
-            flee(world);
-        }
         if(world.isDay()){
-        breed(world);
+    
         dig(world);
         eat(world);
     }
@@ -62,10 +49,11 @@ public class Rabbit extends Animal {
        
     void moveAccordingToTime(World world){
          if(world.getCurrentTime()==0){
-            if(world.isOnTile(this)){
-                super.moveAccordingToEnergy(world, energy);
+            if(!world.isOnTile(this)){
+               reappear(world);
             } else {
-                reappear(world);
+                
+                 super.moveAccordingToEnergy(world, energy);
             }
         } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
             super.moveAccordingToEnergy(world, energy);
@@ -122,7 +110,7 @@ public class Rabbit extends Animal {
            Location current = world.getLocation(this);
            Hole nearest = null;
            int best = Integer.MAX_VALUE;
-           for(Location loc : world.getSurroundingTiles(current, 4)){
+           for(Location loc : world.getSurroundingTiles(current, 10)){
             Object o = world.getTile(loc);
             if(o instanceof Hole){
                int d = Math.max(Math.abs(loc.getX() - current.getX()),
@@ -155,7 +143,9 @@ public class Rabbit extends Animal {
     
 
 //Rabbit breeds with another rabbit, and another rabbit gets placed
+@Override 
 void breed(World world){
+    if(world.isDay()){
     if (!world.isOnTile(this)) return;                
     Location current = world.getLocation(this);
 
@@ -169,6 +159,7 @@ void breed(World world){
         List<Location> options = new ArrayList<>(free);
         Location next = options.get(new Random().nextInt(options.size()));
         world.setTile(next, new Rabbit());
+    }
     }
 
 }
