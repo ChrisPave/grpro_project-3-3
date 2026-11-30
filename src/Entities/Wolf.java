@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import helpers.Eat;
-import helpers.Move;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -13,10 +11,8 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 
-public class Wolf implements Actor, DynamicDisplayInformationProvider{
-    int energy = 100;
-    int age = 0;
-    int hunger = 20;
+public class Wolf extends Animal{
+    super(30);
     Pack pack;
 
 
@@ -39,23 +35,41 @@ public class Wolf implements Actor, DynamicDisplayInformationProvider{
 
 
    
-
-
- //Wolf eats rabbit(s)
-    public void eat(World world){
-        if(Eat.eat(world, this, Rabbit.class)){
-            if(hunger > 5){
-                hunger = 20;
-            } else {
-                hunger += 15;
+    @Override
+     boolean eat(World world){
+            Location current = world.getLocation(this);
+            Set<Location> area = world.getSurroundingTiles(current);
+            for(Location l : area){
+                Object o = world.getTile(l);  
+                if(hunger <= 15 && o instanceof Bear){         
+             world.delete(o);                            
+            for(Wolf w : pack.getWolves()){             
+                w.hunger = w.hunger + 15;
             }
-            if(energy > 50){
-                energy = 100;
-            } else {
-                energy += 50;
+            return true;                              
+        }
+            if(o instanceof Rabbit){         
+                world.delete(o);
+                 for(Wolf w : pack.getWolves()){
+                    if(w.hunger > 20){
+                        w.hunger = 30;
+                    } else {
+                        w.hunger = w.hunger + 10;
+                    }
             }
+            return true;
         }
     }
+    return false;    
+}
+
+        
+     
+ //Wolf eats rabbit(s)
+
+    
+
+    
         // The leader walks around randomly, the other wolves follow the leader
     public void moveTowardsPack(World world) {
         Wolf leader = pack.getLeader();
@@ -85,7 +99,11 @@ public class Wolf implements Actor, DynamicDisplayInformationProvider{
                 pack.removeWolf(this);
             }
         }
-       
+       @Override
+       void breed(World world) {
+          
+           
+       }
 
 
        
@@ -138,6 +156,7 @@ public class Wolf implements Actor, DynamicDisplayInformationProvider{
         return new DisplayInformation(Color.gray, "wolf");
     }
 }
+
 
 
 
