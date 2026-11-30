@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import helpers.Move;
-import helpers.Eat;
+
 import helpers.FreeNonBlockingTiles;
 import Entities.Hole;
 import itumulator.executable.DisplayInformation;
@@ -29,54 +28,61 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
+         
+        super.updateEnergy(world);
+        super.die(world);
+        moveAccordingToTime(world);
+       //breed
+       //dig
+       //eat
+
         
-        
-        //Rabbits move differently according to time of day
-        //When the day starts, they reappear from their holes, if hidden, or move, if not
-        //If it is close to night, they seek towards their holes
-        //Rabbits don't move at night
-        if(!world.contains(this)){
-            return;
-        }
+       
         if(world.getCurrentTime() == 0){
             if(world.isOnTile(this)){
-                moveAccordingToAge(world);
+               moveAccordingToEnergy(world, energy);
             } else{
                 reappear(world);
             }
         } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
-           moveAccordingToAge(world);
+           moveAccordingToEnergy(world, energy);
         } else if(world.getCurrentTime() > 5 && world.getCurrentTime() <= 9){
             flee(world);
-        } else if(!world.isDay() && myHole!=null && world.isOnTile(this) && world.getLocation(this).equals(world.getLocation(myHole))){
-            hide(world);
         }
         if(world.isDay()){
-            hunger--;
-            age++;
-            energy = energy - 10;
-            eatGrass(world);
-            dig(world);
-            
-            starve(world);
-            if(age>15){
-                breed(world);
-            }
-        } else {
-            return;
-        }
+        breed(world);
+        dig(world);
+        eat(world);
+    }
+
+    }
+    
+
         
+       
+    void moveAccordingToTime(World world){
+         if(world.getCurrentTime()==0){
+            if(world.isOnTile(this)){
+                super.moveAccordingToEnergy(world, energy);
+            } else {
+                reappear(world);
+            }
+        } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
+            super.moveAccordingToEnergy(world, energy);
+        } else if (world.getCurrentTime() > 5 && world.getCurrentTime() <=9){
+            flee(world);
+        } else if (world.getCurrentTime() > 9){
+             if(!world.isDay() && myHole!=null && world.isOnTile(this) && world.getLocation(this).equals(world.getLocation(myHole))){
+            hide(world);
+        }
+    }
+       
         
     }
     //Rabbits have a higher chance of moving, if they are young
     //Rabbits only move during day-time
     //Rabbits only get hungry during day time
-    void moveAccordingToAge(World world){
-        if(world.isDay()==true){
-            Location current = world.getLocation(this);
-           Move.moveAccordingToEnergy(world,this, energy, current);
-        }
-    }
+    
         
 
 
@@ -102,7 +108,7 @@ public class Rabbit extends Animal {
     void flee(World world) {
         if(myHole!=null){
             //If rabbits DO have a hole
-             Move.moveTowardsTarget(world, this, myHole);
+            super.moveTowardsTarget(world, myHole);
              Location current = world.getLocation(this);
              Location holeLocation = world.getLocation(myHole);
              if(current.equals(holeLocation)&&world.isNight()){
@@ -133,7 +139,7 @@ public class Rabbit extends Animal {
         if(myHole == null){
             return;
         }
-        Move.moveTowardsTarget(world, this, myHole);
+    super.moveTowardsTarget(world, myHole);
           Location currentLocation = world.getLocation(this);
              Location currentHoleLocation = world.getLocation(myHole);
              if(currentLocation.equals(currentHoleLocation)&&world.isNight()){
@@ -169,31 +175,22 @@ void breed(World world){
     
 
 //Rabbits may eat grass, if they are standing on it. Hunger resets after eating
-void eatGrass(World world){
-   Eat.eat(world, this, Grass.class);
-   if(hunger > 10){
-    hunger = 15;
-   }else {
-    hunger = hunger + 5;
-   }
-   if(energy > 80){
-    energy = 100;
-   } else {
-     energy = energy + 20;
-
-   }
-  
-
-}
-
-//Rabbits die if they are too old, or starve to death
-void starve(World world){ //
-    {
-        if(hunger <= 0 || age >= 50){
-            world.delete(this);
+boolean eat(World world){
+   Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        
+        for(Location loc: area){
+           Object o = world.getTile(loc);
+           if(o instanceof Grass){
+            world.delete(o);
+            return true;
+           } 
+           
         }
+        return false;
     }
-}
+
+
 //Rabbits reappear on the map
 //If another blocking object is on the tile, the rabbit tries to find an empty tile, and dig an exit there
 //The new hole becomes the rabbits hole

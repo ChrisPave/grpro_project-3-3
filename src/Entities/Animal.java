@@ -7,8 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.random.*;
-import helpers.Eat;
-import helpers.Move;
+
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -17,32 +16,43 @@ import itumulator.world.World;
 public abstract class Animal implements Actor, DynamicDisplayInformationProvider{
    protected int hunger;
    protected int age;
-   protected int energyBar = 100;
-    protected int energy = energyBar - age;
+    protected int energy = 100;
    protected Animal( int hunger){
         this.hunger = hunger;
     }
     public void act(World world){
-        age++;
-        energy = energy -5;
-        hunger--;
-        //MoveAccordingToEnergy
-        //MoveTowardsTarget
-        //Breed
-        //Die
+        if(!world.contains(this)){
+            return;
+        }
+         age++;
+        if(world.isDay()){
+            energy = energy -5;
+            hunger--;
+        }
+      
+        updateEnergy(world);
+       // moveAccordingToEnergy(world, energy);
+        die(world);
+       
+        
         //Eat
     }
-    void move(World world, Location loc) {
-    Set<Location> free = world.getEmptySurroundingTiles(loc);
+   
+    void updateEnergy(World world){
+        energy = energy - age;
+    }
+    void move(World world) {
+    Location current = world.getLocation(this);
+    Set<Location> free = world.getEmptySurroundingTiles(current);
     if (free.isEmpty()) return;                    // nowhere to go
     List<Location> options = new ArrayList<>(free);
     Location next = options.get(new Random().nextInt(options.size()));
     world.move(this, next);
 }
 
-    void moveAccordingToEnergy(World world, Object actor, int energy, Location loc){
+    void moveAccordingToEnergy(World world, int energy){
         if(energy > new Random().nextInt(100)){
-            move(world, loc);
+            move(world);
             }
     }
 
@@ -77,7 +87,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 world.delete(this);
             }
         }
-       boolean eat(World world, Class<?> food){
+      boolean eat(World world, Class<?> food){
         Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
         
@@ -98,8 +108,8 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
             Object o = world.getTile(loc);
             if(species.isInstance(o)){
                 for(Location l : area){
-                    if(world.isTileEmpty(loc)){
-                        world.setTile(loc, species);
+                    if(world.isTileEmpty(l)){
+                        world.setTile(l, species);
                         return true;
                     } 
                 }
