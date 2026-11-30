@@ -24,26 +24,37 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         if(!world.contains(this)){
             return;
         }
+        move(world);
+        if(world.isOnTile(this)){
+           breed(world);
+           
+           eat(world);
          age++;
+        }
+          
         if(world.isDay()){
             energy = energy -5;
             hunger--;
-            breed(world);
+         
         }
       
         updateEnergy(world);
-       // moveAccordingToEnergy(world, energy);
+      
         die(world);
       
         
         //Eat
     }
    
-    void updateEnergy(World world){
-        energy = 100 - age;
-    }
+    abstract void updateEnergy(World world);
     abstract void breed(World world);
-    void move(World world) {
+    abstract boolean eat(World world);
+    abstract void move(World world);
+    
+
+    void moveAccordingToEnergy(World world, int energy){
+        if(energy > new Random().nextInt(100)){
+            
     Location current = world.getLocation(this);
     Set<Location> free = world.getEmptySurroundingTiles(current);
     if (free.isEmpty()) return;                    // nowhere to go
@@ -51,12 +62,8 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
     Location next = options.get(new Random().nextInt(options.size()));
     world.move(this, next);
 }
-
-    void moveAccordingToEnergy(World world, int energy){
-        if(energy > new Random().nextInt(100)){
-            move(world);
             }
-    }
+    
 
     void moveTowardsTarget(World world, Object target){
         if(!world.isOnTile(this) || !world.contains(target)){
@@ -89,25 +96,5 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 world.delete(this);
             }
         }
-      boolean eat(World world, Class<?> food){
-        Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        
-        for(Location loc: area){
-           Object o = world.getTile(loc);
-           if(food.isInstance(o)){
-            world.delete(o);
-            return true;
-           } 
-           
-        }
-        return false;
     
-   
-            
-            
-            
-        
-       
-}
 }

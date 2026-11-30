@@ -34,18 +34,31 @@ public Bear(){
         } else {
             move(world);
         }
-       eatBerries(world);
-       eatRabbits(world);
-       eatWolves(world);
-        breed(world);
+    
         killBear(world);
        
 
     }
-    
-    
+    void updateEnergy(World world){
+        energy = 65 + hunger;
+    }
+    @Override
+    boolean eat(World world){
+        if(eatWolves(world) == true){
+            return true;
+        } else if(eatRabbits(world)==true){
+            return true;
+        } else if(eatBerries(world)==true){
+            return true;
+        } else {
+            return false;
+        }
+    }
+    @Override
     void move(World world){
-        Move.moveAccordingToEnergy(world, this, energy, home);
+       //New method for move for bear
+       //Use moveAccordingToEnergy
+
     }
     void killBear(World world){
         if(age <= 15){
@@ -61,31 +74,48 @@ public Bear(){
     }
 }
     }
-    void eatRabbits(World world){
-        if(Eat.eat(world, this, Rabbit.class)){
-            hunger += 5;
-            if(energy > 90){
-                energy = 100;
+    boolean eatRabbits(World world){
+        Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        
+        for(Location loc: area){
+           Object o = world.getTile(loc);
+           if(o instanceof Rabbit){
+            world.delete(o);
+            if(hunger > 25){
+                hunger = 35;
             } else {
-                energy = energy + 10;
+                hunger = hunger + 10;
             }
+            return true;
+            
+           } 
+           
         }
+        return false;
     }
-    void eatWolves(World world){
-        if(Eat.eat(world, this, Wolf.class)){
-            if(hunger > 5){
-                hunger = 15;
+    
+    boolean eatWolves(World world){
+         Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        
+        for(Location loc: area){
+           Object o = world.getTile(loc);
+           if(o instanceof Wolf){
+            world.delete(o);
+            if(hunger > 15){
+                hunger = 35;
             } else {
-                hunger+=10;
+                hunger = hunger + 20;
             }
-            if(energy > 80){
-                energy = 100;
-            } else {
-                energy +=20;
-            }
+            return true;
+            
+           } 
+           
         }
+        return false;
     }
-    void eatBerries(World world){
+    boolean eatBerries(World world){
         Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
         
@@ -93,23 +123,21 @@ public Bear(){
            if(world.getTile(loc) instanceof BerryBush){
            world.delete(world.getTile(loc));
            world.setTile(loc, new Bush());
-            if(hunger > 12){
-                hunger = 15;
+            if(hunger > 30){
+                hunger = 35;
             } else {
-                hunger +=3;
+                hunger = hunger + 5;
             }
             if(energy > 95){
                 energy = 100;
             } else {
                 energy += 5;
             }
-           return;
-        }
-        
-        }
-
-           
-           
+           return true;
+        } 
+            
+    }
+          return false;     
     }
 
     void die(World world){

@@ -29,25 +29,16 @@ public class Rabbit extends Animal {
     @Override
     public void act(World world) {
          super.act(world);
-       if(!world.contains(this)){
+       if(!world.contains(this)|| !world.isOnTile(this)){
         return;
        }
-        moveAccordingToTime(world);
-       //breed
-       //dig
-       //eat
-        if(world.isDay()){
-    
-        dig(world);
-        eat(world);
-    }
-
+       dig(world);
     }
     
 
         
-       
-    void moveAccordingToTime(World world){
+       @Override
+    void move(World world){
          if(world.getCurrentTime()==0){
             if(!world.isOnTile(this)){
                reappear(world);
@@ -163,11 +154,16 @@ void breed(World world){
     }
 
 }
-    
-
+    @Override
+void updateEnergy(World world){
+    energy = 100 - age;
+}
 //Rabbits may eat grass, if they are standing on it. Hunger resets after eating
+@Override
 boolean eat(World world){
-   Location current = world.getLocation(this);
+    if(world.isDay()){
+
+Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
         
         for(Location loc: area){
@@ -180,6 +176,9 @@ boolean eat(World world){
         }
         return false;
     }
+    return false;
+    }
+   
 
 
 //Rabbits reappear on the map
