@@ -21,20 +21,31 @@ public class Wolf extends Animal{
 }
 
 
-    @Override
-    public void act(World world) {
+   @Override
+public void act(World world) {
+    if (!world.contains(this)) return;
+    if (!world.isOnTile(this)) {         // is the wolf inside the den?
+        if (world.isDay()) {
+            leaveDen(world);              // Morning the wolf leaves the den
+        } else {
+            breed(world);                 // During the night a puppy has a chance to be born
+        }
+        return;                           // a wolf in the den does nothing else
+    }
         eat(world);
         energyDecay();
+        updateEnergy(world);
         wolfAge();
         wolfDies(world, world.getLocation(this));
-        if(world.isDay()) {
-           move(world);
-        }
-    }
+        enterDen(world);
+         if (!world.contains(this)) return;    // the wolf died
+        move(world);
+       
+}
 
 
    
-    @Override
+    
      boolean eat(World world){
             Location current = world.getLocation(this);
             Set<Location> area = world.getSurroundingTiles(current);
@@ -73,8 +84,12 @@ public class Wolf extends Animal{
     
 
     // The leader walks around randomly, the other wolves follow the leader
-@Override
+
 void move(World world) {
+    if (world.isNight() && pack.getDen() != null) {
+        moveTowardsTarget(world, pack.getDen());   // night: every wolf goes home
+        return;
+    }
     Wolf leader = pack.getLeader();
     if (leader == null || !world.contains(leader)) return;
 
@@ -86,11 +101,14 @@ void move(World world) {
     if (!isPackTogether(world)) {
         return;                                // Leader waits for pack
     }
-    Object prey = findPrey(world);             // Hunts for prey if the pack is together
+     if (pack.getDen() == null) {               // NEW: no den yet → build one
+        buildDen(world);
+    }
+    Object prey = findTarget(world);            // Hunts for prey if the pack is together
     if (prey != null) {
         moveTowardsTarget(world, prey);
     } else {
-        moveAccordingToEnergy(world, energy);  //Nothing to hunt, move randomly
+        moveAccordingToEnergy(world, energy, actorLocation(world));  //Nothing to hunt, move randomly
     }
 }
     boolean isPackTogether(World world) {
@@ -104,7 +122,8 @@ void move(World world) {
         }
     return true;
     }
-        Object findPrey(World world) {
+        @Override
+        Object findTarget(World world) {
         Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current, 10);   // all tiles within 10 steps
             Object nearest = null;
@@ -132,8 +151,7 @@ void move(World world) {
        
         // Wolf loses energy every act / day
         public void energyDecay() {
-            energy -= 5;
-
+            hunger--;
 
         }
         // Wolf increases age by 1 each act / day
@@ -149,11 +167,49 @@ void move(World world) {
             }
         }
        @Override
-       void breed(World world) {
-          
-           
-       }
+        void breed(World world) {
+        if (pack.getLeader() != this) return;      // only the leader rolls the dice
+            int wolvesInDen = 0;
+            for (Wolf w : pack.getWolves()) {
+            if (world.contains(w) && !world.isOnTile(w)) {
+            wolvesInDen++;
+        }
+    }
+            if (wolvesInDen < 2) return;
+            if (new Random().nextInt(100) >= 5) return;  // 5% chance
 
+            world.add(new Wolf(pack));                   // the pup is born inside the den
+}
+           @Override
+        Location actorLocation(World world) {
+            return world.getLocation(this);
+    }
+       
+    void buildDen(World world) {
+        Location current = world.getLocation(this);
+        if (world.containsNonBlocking(current)) {
+            return;                       // grass or a hole is here, try again next step
+            }
+        WolfDen den = new WolfDen(pack);
+            world.setTile(current, den);
+            pack.setDen(den);                 // now the whole pack shares this den
+    }
+            // At night: if the wolf is within the 8 tiles around the den, it goes inside
+    void enterDen(World world) {
+        WolfDen den = pack.getDen();
+        if (den == null || !world.isNight()) return;
+        if (distance(world.getLocation(this), world.getLocation(den)) <= 1) {
+            world.remove(this);
+        }
+    }
+    void leaveDen(World world) {
+        WolfDen den = pack.getDen();
+        if (den == null) return;
+            Set<Location> free = world.getEmptySurroundingTiles(world.getLocation(den));
+        if (free.isEmpty()) return;                // no room, try again next step
+            List<Location> options = new ArrayList<>(free);
+            world.setTile(options.get(new Random().nextInt(options.size())), this);
+    }
 
        
            

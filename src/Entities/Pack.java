@@ -6,6 +6,7 @@ import java.util.*;
 
 public class Pack {
     private List<Wolf> wolves;
+    private WolfDen den;
     // Constructor to initialize the pack with an empty list of wolves
     public Pack() {
         this.wolves = new ArrayList<>();
@@ -25,10 +26,17 @@ public class Pack {
     public Wolf getLeader() {
     if (wolves.isEmpty()) return null;
         return wolves.get(0);
+    }
+    public WolfDen getDen() {
+    return den;
+    }
+    public void setDen(WolfDen den) {
+    this.den = den;
+    }
 }
 
 
-}
+
 
 
 
