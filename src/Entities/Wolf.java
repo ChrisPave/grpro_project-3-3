@@ -12,14 +12,13 @@ import itumulator.world.World;
 
 
 public class Wolf extends Animal{
-    super(30);
     Pack pack;
 
-
     public Wolf(Pack pack) {
-        this.pack = pack;
-        pack.addWolf(this);
-    }
+    super(30);
+    this.pack = pack;
+    pack.addWolf(this);
+}
 
 
     @Override
@@ -29,7 +28,7 @@ public class Wolf extends Animal{
         wolfAge();
         wolfDies(world, world.getLocation(this));
         if(world.isDay()) {
-           moveTowardsPack(world);
+           move(world);
         }
     }
 
@@ -45,6 +44,7 @@ public class Wolf extends Animal{
              world.delete(o);                            
             for(Wolf w : pack.getWolves()){             
                 w.hunger = w.hunger + 15;
+            
             }
             return true;                              
         }
@@ -69,17 +69,63 @@ public class Wolf extends Animal{
 
     
 
-    
-        // The leader walks around randomly, the other wolves follow the leader
-    public void moveTowardsPack(World world) {
-        Wolf leader = pack.getLeader();
-        if (leader == this) {
-            Move.move(world, this, world.getLocation(this));
-     } else if (leader != null) {
-            Move.moveTowardsTarget(world, this, leader);
+    // The leader walks around randomly, the other wolves follow the leader
+@Override
+void move(World world) {
+    Wolf leader = pack.getLeader();
+    if (leader == null || !world.contains(leader)) return;
+
+    if (leader != this) {
+        moveTowardsTarget(world, leader);      // The pack goes to the leader
+        return;
+    }
+    // From here on, this wolf is the leader
+    if (!isPackTogether(world)) {
+        return;                                // Leader waits for pack
+    }
+    Object prey = findPrey(world);             // Hunts for prey if the pack is together
+    if (prey != null) {
+        moveTowardsTarget(world, prey);
+    } else {
+        moveAccordingToEnergy(world, energy);  //Nothing to hunt, move randomly
     }
 }
-       
+    boolean isPackTogether(World world) {
+        Location leaderLocation = world.getLocation(this);
+        for (Wolf w : pack.getWolves()) {
+            if (world.contains(w) && world.isOnTile(w)) {
+                if (distance(world.getLocation(w), leaderLocation) > 2) {
+                    return false;                  // one wolf is too far away
+                }
+            }
+        }
+    return true;
+    }
+        Object findPrey(World world) {
+        Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current, 10);   // all tiles within 10 steps
+            Object nearest = null;
+            int best = Integer.MAX_VALUE;
+            for (Location l : area) {
+                Object o = world.getTile(l);
+                if (o instanceof Rabbit || (hunger <= 15 && o instanceof Bear)) {
+                    int d = distance(l, current);
+                    if (d < best) {
+                        best = d;
+                        nearest = o;
+                    }
+                }
+            }
+            return nearest;
+        }
+
+    // Number of steps between two tiles
+    int distance(Location a, Location b) {
+        int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
+        int yDistance = Math.abs(a.getY() - b.getY());   // steps up/down
+        return Math.max(xDistance, yDistance);           // the biggest is the real number of steps
+    }
+
        
         // Wolf loses energy every act / day
         public void energyDecay() {
