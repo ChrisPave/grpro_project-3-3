@@ -1,0 +1,28 @@
+package Entities;
+
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
+import itumulator.simulator.Actor;
+import itumulator.world.Location;
+import itumulator.world.NonBlocking;
+import itumulator.world.World;
+
+public abstract class Plants implements Actor, NonBlocking, DynamicDisplayInformationProvider{
+    int age = 0;
+
+    public void act(World world){
+        age++;
+        spread(world, newObject());
+    }
+    abstract Object newObject();
+     void spread(World world, Object newObject){   
+    Location current = world.getLocation(this);
+    for (Location tile : world.getEmptySurroundingTiles(current)) {
+        if(!world.containsNonBlocking(tile)){
+            world.setTile(tile, newObject);                               
+            return; // only spread to one tile                           
+        }
+    }
+}
+    
+}

@@ -14,22 +14,12 @@ import java.awt.Color;
 
 
 
-public class Grass implements Actor, NonBlocking, DynamicDisplayInformationProvider{
+public class Grass extends Plants{
     
-public void act(World world) {
-    spread(world);
-    
-}
-void spread(World world){
-    if (new Random().nextInt(100) >= 8) {
-        return; // 8% chance that grass spreads
-    } else{
-      Spread.spread(world, this, new Grass());
-}
-     
-}
-
-    
+@Override
+Object newObject(){
+        return new Grass();
+    }
    
      public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "grass");

@@ -16,7 +16,7 @@ import itumulator.world.World;
 public abstract class Animal implements Actor, DynamicDisplayInformationProvider{
    protected int hunger;
    protected int age = 0;
-    protected int energy = 100;
+    protected int energy;
    protected Animal( int hunger){
         this.hunger = hunger;
     }
@@ -24,11 +24,16 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         if(!world.contains(this)){
             return;
         }
-        move(world);
+        if(actorLocation(world) == null){
+            return;
+        } else {
+            moveAccordingToEnergy(world, energy, actorLocation(world));
+        }
+       
         if(world.isOnTile(this)){
            breed(world);
-           
-           eat(world);
+           Object target = findTarget(world);
+            eat(world, target);
          age++;
         }
           
@@ -43,16 +48,17 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         die(world);
       
         
-        //Eat
+        
     }
-   
-    abstract void updateEnergy(World world);
+   abstract Object findTarget(World world);
+    abstract Location actorLocation(World world);
     abstract void breed(World world);
-    abstract boolean eat(World world);
-    abstract void move(World world);
     
-
-    void moveAccordingToEnergy(World world, int energy){
+    
+    void updateEnergy(World world){
+        energy = 65 + hunger;
+    }
+    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
         if(energy > new Random().nextInt(100)){
             
     Location current = world.getLocation(this);
@@ -95,6 +101,14 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
             if(age >= 50 || hunger <=0){
                 world.delete(this);
             }
+        }
+        boolean eat(World world, Object target){
+             if(target == null || !world.contains(target)){
+                return false;
+             } else {
+                world.delete(target);
+                return true;
+             }
         }
     
 }

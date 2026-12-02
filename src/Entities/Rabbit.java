@@ -34,20 +34,27 @@ public class Rabbit extends Animal {
        }
        dig(world);
     }
-    
+    @Override
+    Location actorLocation(World world){
+        if(!world.isOnTile(this)){
+            return null;
+        } else {
+            return world.getLocation(this);
+        }
+    }
 
         
        @Override
-    void move(World world){
+    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
          if(world.getCurrentTime()==0){
             if(!world.isOnTile(this)){
                reappear(world);
             } else {
                 
-                 super.moveAccordingToEnergy(world, energy);
+                 super.moveAccordingToEnergy(world, energy, actorLocation(world));
             }
         } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
-            super.moveAccordingToEnergy(world, energy);
+            super.moveAccordingToEnergy(world, energy, actorLocation(world));
         } else if (world.getCurrentTime() > 5 && world.getCurrentTime() <=9){
             flee(world);
         } else if (world.getCurrentTime() > 9){
@@ -62,8 +69,23 @@ public class Rabbit extends Animal {
     //Rabbits only move during day-time
     //Rabbits only get hungry during day time
     
-        
-
+        @Override
+        Object findTarget(World world){
+          Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        Object g = world.getNonBlocking(current);
+            if(g instanceof Grass){
+                return g;
+            }
+        for(Location loc: area){
+            Object o = world.getTile(loc);
+            if(o instanceof Grass){
+                return o;
+            }
+           
+    }
+     return null;
+}
 
     void dig(World world) {
         // Rabbit digs a hole
@@ -158,26 +180,27 @@ void breed(World world){
 void updateEnergy(World world){
     energy = 100 - age;
 }
-//Rabbits may eat grass, if they are standing on it. Hunger resets after eating
+//Rabbits may eat grass, if they are standing next to it. Hunger resets after eating
 @Override
-boolean eat(World world){
+boolean eat(World world, Object target){
     if(world.isDay()){
-
-Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        
-        for(Location loc: area){
-           Object o = world.getTile(loc);
-           if(o instanceof Grass){
-            world.delete(o);
+        if(target instanceof Grass){
+            if(hunger > 10){
+                hunger = 20;
+            } else {
+                hunger = hunger + 10;
+            }
             return true;
-           } 
-           
+        } else {
+            return false;
         }
+    } else {
         return false;
     }
-    return false;
     }
+
+
+    
    
 
 

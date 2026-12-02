@@ -13,26 +13,27 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 
 //Methods: spread(), dropBerries()
 
-public class BerryBush implements Actor, DynamicDisplayInformationProvider {
-    int age = 0;
-    @Override 
-    public  void act(World world){
-        age++;
-        spread(world);
-        if(age>= 15){
-            dropBerries(world);
-        }
+public class BerryBush extends Plants {
+    
+    
+   @Override 
+    Object newObject(){
+        return new Bush();
     }
-    void spread(World world){
-        if(new Random().nextInt(100)>=8){
-            Spread.spread(world, this, new BerryBush());
-        }
-    }
-    void dropBerries(World world){
+    @Override
+    void spread(World world, Object newObject){
         Location current = world.getLocation(this);
-        world.delete(this);
-        world.setTile(current, new Bush());
-    }
+        if(age > 15){
+            world.delete(this);
+            world.setTile(current , new Bush());
+        } else if(age <= 15){
+            super.spread(world, newObject);
+            world.delete(this);
+            world.setTile(current, new Bush());
+        }
+        }
+    
+    
     
     public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "bush-berries");
