@@ -43,9 +43,12 @@ public class Wolf extends Animal{
                 if(hunger <= 15 && o instanceof Bear){         
              world.delete(o);                            
             for(Wolf w : pack.getWolves()){             
-                w.hunger = w.hunger + 15;
-            
+                if (w.hunger > 15) {
+                    w.hunger = 30;
+                } else {
+                 w.hunger = w.hunger + 15;
             }
+         }
             return true;                              
         }
             if(o instanceof Rabbit){         
@@ -65,7 +68,7 @@ public class Wolf extends Animal{
 
         
      
- //Wolf eats rabbit(s)
+ 
 
     
 
