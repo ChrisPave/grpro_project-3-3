@@ -11,23 +11,18 @@ import java.util.Random;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 
-public class Bush implements Actor, DynamicDisplayInformationProvider {
-    int age = 0;
+public class Bush extends Plants {
+   
     @Override
     public  void act(World world){
-        age++;
-        spread(world);
+        super.act(world);
         if(age>10){
             growBerries(world);
         }
     }
     //Spreads a new bush to a surrounding empty tile
-    void spread(World world){
-        if(new Random().nextInt(100) >=8){
-            return;
-        } else {
-             Spread.spread(world, this, new Bush());
-        }
+    Object newObject(){
+        return new Bush();
        
     }
     //Deletes the bush, and places a new berry bush

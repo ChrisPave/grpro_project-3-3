@@ -29,37 +29,79 @@ public Bear(){
         if(!world.contains(this)){
             return;
         }
+
         if(home == null){
             home = world.getLocation(this);
         } else {
-            move(world);
+            moveAccordingToEnergy(world, energy, actorLocation(world));
         }
     
         killBear(world);
        
 
     }
-    void updateEnergy(World world){
-        energy = 65 + hunger;
-    }
     @Override
-    boolean eat(World world){
-        if(eatWolves(world) == true){
-            return true;
-        } else if(eatRabbits(world)==true){
-            return true;
-        } else if(eatBerries(world)==true){
-            return true;
+    Location actorLocation(World world){
+        if(home == null){
+            home = world.getLocation(this);
+            return home;
         } else {
-            return false;
+            return home;
         }
     }
-    @Override
-    void move(World world){
-       //New method for move for bear
-       //Use moveAccordingToEnergy
-
+    Object findTarget(World world){
+         Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        for(Location loc: area){
+            Object o = world.getTile(loc);
+            if(o instanceof Wolf){
+                return o;
+            } else if(o instanceof Rabbit){
+                return o;
+            } else if(o instanceof BerryBush){
+                return o;
+            } 
+        }
+        return null;
     }
+    //Opdater eat så den gør det samme som wolf for de andre dyr
+    @Override
+    boolean eat(World world, Object target){
+        if(findTarget(world) instanceof Wolf){
+            super.eat(world, target);
+            if(hunger > 15){
+                hunger = 35;
+            } else {
+                hunger = hunger + 20;
+            }
+            return true;
+        } else if(findTarget(world) instanceof Rabbit){
+            super.eat(world, target);
+            if(hunger > 25){
+                hunger = 35;
+            } else {
+                hunger = hunger + 10;
+            }
+            return true;
+    } else if(findTarget(world) instanceof BerryBush){
+          Location bushLocation = world.getLocation(target);
+        super.eat(world, target);
+        world.setTile(bushLocation, new Bush());
+        if(hunger > 30){
+            hunger = 35;
+        } else {
+            hunger = hunger + 5;
+        }
+        return true;
+    } else {
+        return false;
+    }
+    }
+
+    
+       
+
+    
     void killBear(World world){
         if(age <= 15){
          Location current = world.getLocation(this);
