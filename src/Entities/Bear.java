@@ -19,7 +19,7 @@ public class Bear extends Animal{
 Location home;
 
 public Bear(){
-    super(35);
+    super(35, 50);
 }
     
 
@@ -114,86 +114,17 @@ public Bear(){
         for(Location loc: area){
            if(world.getTile(loc) instanceof Bear){
            world.delete(world.getTile(loc));
-           world.setTile(loc, new Carcass());
+          
            return;
         } 
     }
 }
     }
-    boolean eatRabbits(World world){
-        Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        
-        for(Location loc: area){
-           Object o = world.getTile(loc);
-           if(o instanceof Rabbit){
-            world.delete(o);
-            if(hunger > 25){
-                hunger = 35;
-            } else {
-                hunger = hunger + 10;
-            }
-            return true;
-            
-           } 
-           
-        }
-        return false;
-    }
+   
     
-    boolean eatWolves(World world){
-         Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        
-        for(Location loc: area){
-           Object o = world.getTile(loc);
-           if(o instanceof Wolf){
-            world.delete(o);
-            if(hunger > 15){
-                hunger = 35;
-            } else {
-                hunger = hunger + 20;
-            }
-            return true;
-            
-           } 
-           
-        }
-        return false;
-    }
-    boolean eatBerries(World world){
-        Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
-        
-        for(Location loc: area){
-           if(world.getTile(loc) instanceof BerryBush){
-           world.delete(world.getTile(loc));
-           world.setTile(loc, new Bush());
-            if(hunger > 30){
-                hunger = 35;
-            } else {
-                hunger = hunger + 5;
-            }
-            if(energy > 95){
-                energy = 100;
-            } else {
-                energy += 5;
-            }
-           return true;
-        } 
-            
-    }
-          return false;     
-    }
+   
 
-    void die(World world){
-        if(hunger <= 0 || age >=50){
-            Location current = world.getLocation(this);
-            world.delete(this);
-            world.setTile(current, new Carcass());
-            
-        }
-    }
+    
     @Override 
     boolean breed(World world, Object species){   
         Location current = world.getLocation(this);

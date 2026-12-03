@@ -18,7 +18,7 @@ public class Rabbit extends Animal {
    
      // Called by itumulator once every step
      public Rabbit(){
-       super(20);
+       super(20, 35);
         
      }
       Hole myHole;

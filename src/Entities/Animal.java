@@ -17,8 +17,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    protected int hunger;
    protected int age = 0;
     protected int energy;
-   protected Animal( int hunger){
+    protected int maxAge;
+   protected Animal( int hunger, int maxAge){
         this.hunger = hunger;
+        this.maxAge = maxAge;
     }
     public void act(World world){
         if(!world.contains(this)){
@@ -55,7 +57,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    abstract Object findTarget(World world);
     abstract Location actorLocation(World world);
 
-    
+
     boolean breed(World world, Object species){
         if (new Random().nextInt(100) < 5) {   
         Class<?> speciesClass = species.getClass();
@@ -118,7 +120,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
 
         }
         void die(World world){
-            if(age >= 50 || hunger <=0){
+            if(age >= maxAge || hunger <=0){
                 world.delete(this);
             }
         }

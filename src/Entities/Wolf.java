@@ -30,10 +30,11 @@ public void act(World world) {
         if (world.isDay()) {
             leaveDen(world);              // Morning the wolf leaves the den
         } else {
-            breed(world);                 // During the night a puppy has a chance to be born
+            breed(world, species(world));                 // During the night a puppy has a chance to be born
         }
         return;                           // a wolf in the den does nothing else
     }
+    super.act(world);
        
         energyDecay();
     
