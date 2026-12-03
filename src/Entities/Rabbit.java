@@ -18,6 +18,7 @@ public class Rabbit extends Animal {
    
      // Called by itumulator once every step
      public Rabbit(){
+        
        super(40, 35);
         
      }
@@ -28,6 +29,7 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
+          age++;
         if(actorLocation(world) == null && world.getCurrentTime() == 0){
             reappear(world);
         }
@@ -128,10 +130,9 @@ public class Rabbit extends Animal {
             super.moveTowardsTarget(world, myHole);
              Location current = world.getLocation(this);
              Location holeLocation = world.getLocation(myHole);
-             Set<Location> surrounding = world.getSurroundingTiles(current);
-             if(surrounding.contains(holeLocation)&&world.isNight()){
-                 world.remove(this);
              
+             if(world.isNight() && distance(current, holeLocation) <= 1){
+                 world.remove(this);
              }
             
     
@@ -178,7 +179,7 @@ public class Rabbit extends Animal {
 boolean breed(World world, Object species){
    if(world.isDay() && world.isOnTile(this)){
          Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
+        Set<Location> area = world.getEmptySurroundingTiles(current);
         if(super.breed(world, species)== true) {
             if(age >5){
             if(area.isEmpty()){
@@ -244,7 +245,7 @@ void reappear(World world){
             newHole = FreeNonBlockingTiles.randomNonBlockingTile(world);
         }
          myHole = new Hole(this);
-        world.setTile(newHole, new Hole(this));
+        world.setTile(newHole, myHole);
         world.setTile(newHole, this);
         
     }
@@ -263,9 +264,13 @@ void hide(World world){
 
 
 public DisplayInformation getInformation(){
+    if(age <= 5){
+            return new DisplayInformation(Color.white, "rabbit-small");
+        } else {
             return new DisplayInformation(Color.white, "rabbit-large");
         }
-     }
+    }
+}
 
 
 

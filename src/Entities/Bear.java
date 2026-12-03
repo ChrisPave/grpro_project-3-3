@@ -25,6 +25,7 @@ public Bear(){
 
     @Override
     public void act(World world) {
+          age++;
        super.act(world);
         if(!world.contains(this)){
             return;
@@ -53,6 +54,7 @@ public Bear(){
             return home;
         }
     }
+    @Override
     Object findTarget(World world){
          Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
@@ -159,8 +161,12 @@ public Bear(){
 
     @Override
     public DisplayInformation getInformation() {
-        
-        return new DisplayInformation(Color.white, "bear");
+        if(age <= 15){
+            return new DisplayInformation(Color.white, "bear-small");
+        } else {
+            return new DisplayInformation(Color.white, "bear");
+        }
+       
     }
     
 }

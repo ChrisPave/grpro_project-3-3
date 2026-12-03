@@ -27,7 +27,7 @@ public class Pack {
     if (wolves.isEmpty()) return null;
         return wolves.get(0);
     }
-    public WolfDen getDen() {
+     WolfDen getDen() {
     return den;
     }
     public void setDen(WolfDen den) {

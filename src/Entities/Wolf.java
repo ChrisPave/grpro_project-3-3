@@ -15,7 +15,9 @@ import itumulator.world.World;
 
 public class Wolf extends Animal{
     Pack pack;
-    private int random = new Random().nextInt(100);
+    boolean isLeader;
+    
+    
 
     public Wolf(Pack pack) {
     super(30, 45);
@@ -26,6 +28,7 @@ public class Wolf extends Animal{
 
    @Override
 public void act(World world) {
+      age++;
     if (!world.contains(this)) return;
     if (!world.isOnTile(this)) {         // is the wolf inside the den?
         if (world.isDay()) {
@@ -37,27 +40,39 @@ public void act(World world) {
     }
     wolfFight(world);
     if (!world.contains(this)) return;    // the wolf died
-                     // the wolf is hungry
-    enterDen(world);                       // at night the wolf goes home
-    super.act(world);
+        
+    if(pack.getDen() != null && distance(world.getLocation(this), pack.getDen().DenLocaion(world)) <= 1 && world.isNight()){
+        enterDen(world);  // if the wolf is near the den at night, it goes inside
+    } else {
+       super.act(world);
+    }
+   
+    
        
        
     
        
-        enterDen(world);
-         if (!world.contains(this)) return;    // the wolf died
-        ///move(world);
+        
        
+}
+boolean isLeader(){
+    if(pack.getLeader() == this){
+        return true;
+    } else {
+        return false;
+    }
 }
 @Override
  Object species(World world){
-        return new Wolf(pack);
+        return this;
     }
     
 
    
-    
+    @Override
      boolean eat(World world, Object target){
+        if(target == null ||!world.contains(target) || !world.isOnTile(target)) return false;
+        if(distance(world.getLocation(this), world.getLocation(target)) > 1) return false;  // target is too far away
         if(findTarget(world) instanceof Bear){
             super.eat(world, target);
             for(Wolf w : pack.getWolves()){
@@ -66,8 +81,9 @@ public void act(World world) {
                 } else {
                     w.hunger = w.hunger + 15;
                 }
-           return true;
+           
         } 
+        return true;
     } else if(findTarget(world) instanceof Rabbit){
             super.eat(world, target);
             for(Wolf w : pack.getWolves()){
@@ -76,9 +92,9 @@ public void act(World world) {
                 } else {
                     w.hunger = w.hunger + 10;
                 }
-           return true;
+           
         }
-        
+        return true;
        
     }
      return false;
@@ -103,6 +119,10 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
     if (leader == null || !world.contains(leader)) return;
 
     if (leader != this) {
+        if(!world.isOnTile(leader)){
+            super.moveAccordingToEnergy(world, energy, actorLocation(world));
+            return;
+        } 
         super.moveTowardsTarget(world, leader);      // The pack goes to the leader
         return;
     }
@@ -151,11 +171,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
         }
 
     // Number of steps between two tiles
-    int distance(Location a, Location b) {
-        int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
-        int yDistance = Math.abs(a.getY() - b.getY());   // steps up/down
-        return Math.max(xDistance, yDistance);           // the biggest is the real number of steps
-    }
+    
 
        
         // Wolf loses energy every act / day
@@ -174,7 +190,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
         }
     }
             if (wolvesInDen < 2) return false;
-            if (random >= 5) return false;  // 5% chance
+            if (new Random().nextInt(100) >= 50) return false;  // 10% chance
 
             world.add(new Wolf(pack));                   // the pup is born inside the den
             return true;
@@ -217,11 +233,12 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
         Set<Location> area = world.getSurroundingTiles(current, 1);
         for(Location loc: area){
             Object o = world.getTile(loc);
-            if(o instanceof Wolf){
+            if(o instanceof Wolf && this.pack != ((Wolf) o).pack){
                 Wolf otherWolf = (Wolf) o;
-               if(random < 50){
+               if(new Random().nextInt(100) < 10){
                    world.delete(this);
                    pack.removeWolf(this);
+                   return;
                } else {
                      world.delete(otherWolf);
                      otherWolf.pack.removeWolf(otherWolf);
@@ -230,6 +247,13 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
                }
             }
                       
+        }
+        @Override
+        void die(World world){
+            if(age >= maxAge || hunger <= 0){
+            super.die(world);
+            pack.removeWolf(this);
+            }
         }
       
 
@@ -280,7 +304,14 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
 
      @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.gray, "wolf");
+        if(isLeader() == true){
+            return new DisplayInformation(Color.gray, "wolf-leader");
+        } else if(age <= 10 && isLeader() == false){
+            return new DisplayInformation(Color.gray, "wolf-small");
+        } else {
+            return new DisplayInformation(Color.gray, "wolf");
+        }
+        
     }
 }
 

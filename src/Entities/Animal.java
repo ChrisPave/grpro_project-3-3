@@ -28,7 +28,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         this.maxAge = maxAge;
     }
     public void act(World world){
-         age++;
+       
         if(!world.contains(this)){
             return;
         }
@@ -61,7 +61,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
 
 
     boolean breed(World world, Object species){
-        if (new Random().nextInt(100) < 5) {   
+        if (new Random().nextInt(100) < 10) {   
         Class<?> speciesClass = species.getClass();
         Location current = world.getLocation(this);
         Set<Location> surrounding = world.getSurroundingTiles(current);
