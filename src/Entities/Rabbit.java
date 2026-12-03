@@ -244,7 +244,7 @@ void reappear(World world){
             newHole = FreeNonBlockingTiles.randomNonBlockingTile(world);
         }
          myHole = new Hole(this);
-        
+        world.setTile(newHole, new Hole(this));
         world.setTile(newHole, this);
         
     }
