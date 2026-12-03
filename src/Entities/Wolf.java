@@ -15,6 +15,7 @@ import itumulator.world.World;
 
 public class Wolf extends Animal{
     Pack pack;
+    private int random = new Random().nextInt(100);
 
     public Wolf(Pack pack) {
     super(30, 45);
@@ -34,11 +35,14 @@ public void act(World world) {
         }
         return;                           // a wolf in the den does nothing else
     }
+    wolfFight(world);
+    if (!world.contains(this)) return;    // the wolf died
+                     // the wolf is hungry
+    enterDen(world);                       // at night the wolf goes home
     super.act(world);
        
-        energyDecay();
+       
     
-        wolfAge();
        
         enterDen(world);
          if (!world.contains(this)) return;    // the wolf died
@@ -155,22 +159,11 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
 
        
         // Wolf loses energy every act / day
-        public void energyDecay() {
-            hunger--;
-
-        }
+        
         // Wolf increases age by 1 each act / day
-        public void wolfAge() {
-            age += 1;
-        }
+       
         // Remove the wolf from the world if it has no energy or is too old
-        public void wolfDies(World world, Location location){
-           
-            if (hunger <= 0 || age >= 50) {
-                world.delete(this);
-                pack.removeWolf(this);
-            }
-        }
+       
        @Override
         boolean breed(World world, Object species) {
         if (pack.getLeader() != this) return false;      // only the leader rolls the dice
@@ -181,7 +174,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
         }
     }
             if (wolvesInDen < 2) return false;
-            if (new Random().nextInt(100) >= 5) return false;  // 5% chance
+            if (random >= 5) return false;  // 5% chance
 
             world.add(new Wolf(pack));                   // the pup is born inside the den
             return true;
@@ -216,6 +209,29 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
             List<Location> options = new ArrayList<>(free);
             world.setTile(options.get(new Random().nextInt(options.size())), this);
     }
+
+    void wolfFight(World world){
+        //If there is a smaller wolf pack nearby, the wolf pack will attack it and kill the smaller pack
+        if(world.isDay()==true){
+              Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current, 1);
+        for(Location loc: area){
+            Object o = world.getTile(loc);
+            if(o instanceof Wolf){
+                Wolf otherWolf = (Wolf) o;
+               if(random < 50){
+                   world.delete(this);
+                   pack.removeWolf(this);
+               } else {
+                     world.delete(otherWolf);
+                     otherWolf.pack.removeWolf(otherWolf);
+               }
+            }
+               }
+            }
+                      
+        }
+      
 
        
            
