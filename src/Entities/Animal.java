@@ -18,6 +18,11 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    protected int age = 0;
     protected int energy;
     protected int maxAge;
+    protected int distance(Location a, Location b) {
+        int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
+        int yDistance = Math.abs(a.getY() - b.getY());   // steps up/down
+        return Math.max(xDistance, yDistance);           
+    }
    protected Animal( int hunger, int maxAge){
         this.hunger = hunger;
         this.maxAge = maxAge;
