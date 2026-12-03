@@ -34,6 +34,7 @@ public class Rabbit extends Animal {
        }
        dig(world);
     }
+    
     @Override
     Location actorLocation(World world){
         if(!world.isOnTile(this)){
@@ -68,7 +69,10 @@ public class Rabbit extends Animal {
     //Rabbits have a higher chance of moving, if they are young
     //Rabbits only move during day-time
     //Rabbits only get hungry during day time
-    
+    @Override 
+    Object species(World world){
+        return new Rabbit();
+    }
         @Override
         Object findTarget(World world){
           Location current = world.getLocation(this);
@@ -157,24 +161,30 @@ public class Rabbit extends Animal {
 
 //Rabbit breeds with another rabbit, and another rabbit gets placed
 @Override 
-void breed(World world){
-    if(world.isDay()){
-    if (!world.isOnTile(this)) return;                
-    Location current = world.getLocation(this);
-
-    // find rabbits on the tiles around this rabbit
-    Set<Rabbit> neighbours = world.getAll(Rabbit.class, world.getSurroundingTiles(current));
-    if (neighbours.isEmpty()) return;                  // no partner nearby
-
-    if (new Random().nextInt(100) < 5) {              // 5% chance to breed
-        Set<Location> free = world.getEmptySurroundingTiles(current);
-        if (free.isEmpty()) return;                    // no room for a baby
-        List<Location> options = new ArrayList<>(free);
-        Location next = options.get(new Random().nextInt(options.size()));
-        world.setTile(next, new Rabbit());
+boolean breed(World world, Object species){
+   if(world.isDay() && world.isOnTile(this)){
+         Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        if(super.breed(world, species)== true) {
+            if(age >5){
+            if(area.isEmpty()){
+                return false; // no room for a baby
+            } else {
+               List<Location> options = new ArrayList<>(area);
+                Location next = options.get(new Random().nextInt(options.size()));
+                world.setTile(next, new Rabbit());
+                return true;
+            }
+        } else {
+            return false; // too young to breed
+        }
+    } else { // No mates nearby, or failed the breeding chance
+        return false;
     }
-    }
-
+    
+}
+    return false;
+    
 }
     @Override
 void updateEnergy(World world){
@@ -185,11 +195,13 @@ void updateEnergy(World world){
 boolean eat(World world, Object target){
     if(world.isDay()){
         if(target instanceof Grass){
+            super.eat(world, target);
             if(hunger > 10){
                 hunger = 20;
             } else {
                 hunger = hunger + 10;
             }
+            
             return true;
         } else {
             return false;

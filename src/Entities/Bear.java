@@ -41,6 +41,10 @@ public Bear(){
 
     }
     @Override
+    Object species(World world){
+        return new Bear();
+    }
+    @Override
     Location actorLocation(World world){
         if(home == null){
             home = world.getLocation(this);
@@ -190,23 +194,30 @@ public Bear(){
             
         }
     }
-    void breed(World world){   
-    if(age >15){            
-    Location current = world.getLocation(this);
+    @Override 
+    boolean breed(World world, Object species){   
+        Location current = world.getLocation(this);
+        Set<Location> area = world.getSurroundingTiles(current);
+        if(super.breed(world, species )== true) {
+            if(age >15){
+            if(area.isEmpty()){
+                return false; // no room for a baby
+            } else {
+                List<Location> options = new ArrayList<>(area);
+                Location next = options.get(new Random().nextInt(options.size()));
+                world.setTile(next, new Bear());
+                return true;
+            }
+        }  else {
+            killBear(world);
+            
+        }      
+    
 
-    // find Bear on the tiles around this rabbit
-    Set<Bear> neighbours = world.getAll(Bear.class, world.getSurroundingTiles(current));
-    if (neighbours.isEmpty()) return;                  // no partner nearby
-
-    if (new Random().nextInt(100) < 5) {              // 5% chance to breed
-        Set<Location> free = world.getEmptySurroundingTiles(current);
-        if (free.isEmpty()) return;                    // no room for a baby
-        List<Location> options = new ArrayList<>(free);
-        Location next = options.get(new Random().nextInt(options.size()));
-        world.setTile(next, new Bear());
-     }
+   
 
     }
+    return false;
 }     
 
 

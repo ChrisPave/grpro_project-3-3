@@ -31,7 +31,8 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         }
        
         if(world.isOnTile(this)){
-           breed(world);
+            Object species = species(world);
+           breed(world, species);
            Object target = findTarget(world);
             eat(world, target);
          age++;
@@ -50,9 +51,28 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         
         
     }
+    abstract Object species(World world);
    abstract Object findTarget(World world);
     abstract Location actorLocation(World world);
-    abstract void breed(World world);
+
+    
+    boolean breed(World world, Object species){
+        if (new Random().nextInt(100) < 5) {   
+        Class<?> speciesClass = species.getClass();
+        Location current = world.getLocation(this);
+        Set<Location> surrounding = world.getSurroundingTiles(current);
+        for(Location loc: surrounding){
+            Object o = world.getTile(loc);
+            if(o != null && o.getClass() == speciesClass){
+                return true;
+            }
+            
+    }
+    } else {
+        return false;
+    }
+    return false;
+}
     
     
     void updateEnergy(World world){

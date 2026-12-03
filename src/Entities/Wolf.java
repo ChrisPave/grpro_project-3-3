@@ -1,5 +1,7 @@
 package Entities;
 import java.awt.Color;
+import java.io.ObjectInput;
+import java.io.ObjectInputFilter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -15,7 +17,7 @@ public class Wolf extends Animal{
     Pack pack;
 
     public Wolf(Pack pack) {
-    super(30);
+    super(30, 45);
     this.pack = pack;
     pack.addWolf(this);
 }
@@ -32,50 +34,52 @@ public void act(World world) {
         }
         return;                           // a wolf in the den does nothing else
     }
-        eat(world);
+       
         energyDecay();
-        updateEnergy(world);
+    
         wolfAge();
-        wolfDies(world, world.getLocation(this));
+       
         enterDen(world);
          if (!world.contains(this)) return;    // the wolf died
-        move(world);
+        ///move(world);
        
 }
-
+@Override
+ Object species(World world){
+        return new Wolf(pack);
+    }
+    
 
    
     
-     boolean eat(World world){
-            Location current = world.getLocation(this);
-            Set<Location> area = world.getSurroundingTiles(current);
-            for(Location l : area){
-                Object o = world.getTile(l);  
-                if(hunger <= 15 && o instanceof Bear){         
-             world.delete(o);                            
-            for(Wolf w : pack.getWolves()){             
-                if (w.hunger > 15) {
+     boolean eat(World world, Object target){
+        if(findTarget(world) instanceof Bear){
+            super.eat(world, target);
+            for(Wolf w : pack.getWolves()){
+                if(w.hunger > 15){
                     w.hunger = 30;
                 } else {
-                 w.hunger = w.hunger + 15;
-            }
-         }
-            return true;                              
+                    w.hunger = w.hunger + 15;
+                }
+           return true;
+        } 
+    } else if(findTarget(world) instanceof Rabbit){
+            super.eat(world, target);
+            for(Wolf w : pack.getWolves()){
+                if(w.hunger > 20){
+                    w.hunger = 30;
+                } else {
+                    w.hunger = w.hunger + 10;
+                }
+           return true;
         }
-            if(o instanceof Rabbit){         
-                world.delete(o);
-                 for(Wolf w : pack.getWolves()){
-                    if(w.hunger > 20){
-                        w.hunger = 30;
-                    } else {
-                        w.hunger = w.hunger + 10;
-                    }
-            }
-            return true;
-        }
+        
+       
     }
-    return false;    
-}
+     return false;
+     }
+            
+
 
         
      
@@ -84,17 +88,17 @@ public void act(World world) {
     
 
     // The leader walks around randomly, the other wolves follow the leader
-
-void move(World world) {
+@Override
+void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
     if (world.isNight() && pack.getDen() != null) {
-        moveTowardsTarget(world, pack.getDen());   // night: every wolf goes home
+        super.moveTowardsTarget(world, pack.getDen());   // night: every wolf goes home
         return;
     }
     Wolf leader = pack.getLeader();
     if (leader == null || !world.contains(leader)) return;
 
     if (leader != this) {
-        moveTowardsTarget(world, leader);      // The pack goes to the leader
+        super.moveTowardsTarget(world, leader);      // The pack goes to the leader
         return;
     }
     // From here on, this wolf is the leader
@@ -106,9 +110,9 @@ void move(World world) {
     }
     Object prey = findTarget(world);            // Hunts for prey if the pack is together
     if (prey != null) {
-        moveTowardsTarget(world, prey);
+        super.moveTowardsTarget(world, prey);
     } else {
-        moveAccordingToEnergy(world, energy, actorLocation(world));  //Nothing to hunt, move randomly
+        super.moveAccordingToEnergy(world, energy, actorLocation(world));  //Nothing to hunt, move randomly
     }
 }
     boolean isPackTogether(World world) {
@@ -167,18 +171,19 @@ void move(World world) {
             }
         }
        @Override
-        void breed(World world) {
-        if (pack.getLeader() != this) return;      // only the leader rolls the dice
+        boolean breed(World world, Object species) {
+        if (pack.getLeader() != this) return false;      // only the leader rolls the dice
             int wolvesInDen = 0;
             for (Wolf w : pack.getWolves()) {
             if (world.contains(w) && !world.isOnTile(w)) {
             wolvesInDen++;
         }
     }
-            if (wolvesInDen < 2) return;
-            if (new Random().nextInt(100) >= 5) return;  // 5% chance
+            if (wolvesInDen < 2) return false;
+            if (new Random().nextInt(100) >= 5) return false;  // 5% chance
 
             world.add(new Wolf(pack));                   // the pup is born inside the den
+            return true;
 }
            @Override
         Location actorLocation(World world) {
