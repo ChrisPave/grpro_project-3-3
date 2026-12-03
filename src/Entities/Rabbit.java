@@ -18,7 +18,7 @@ public class Rabbit extends Animal {
    
      // Called by itumulator once every step
      public Rabbit(){
-       super(20, 35);
+       super(40, 35);
         
      }
       Hole myHole;
@@ -28,6 +28,10 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
+        if(actorLocation(world) == null && world.getCurrentTime() == 0){
+            reappear(world);
+        }
+        
          super.act(world);
        if(!world.contains(this)|| !world.isOnTile(this)){
         return;
@@ -48,7 +52,7 @@ public class Rabbit extends Animal {
        @Override
     void moveAccordingToEnergy(World world, int energy, Location actorLocation){
          if(world.getCurrentTime()==0){
-            if(!world.isOnTile(this)){
+            if(actorLocation==null && world.getCurrentTime()== 0){
                reappear(world);
             } else {
                 
@@ -57,15 +61,23 @@ public class Rabbit extends Animal {
         } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
             super.moveAccordingToEnergy(world, energy, actorLocation(world));
         } else if (world.getCurrentTime() > 5 && world.getCurrentTime() <=9){
+            if(world.contains(Hole.class)){
+                flee(world);
+            } else {
+                super.moveAccordingToEnergy(world, energy, actorLocation(world));
+            }
             flee(world);
         } else if (world.getCurrentTime() > 9){
-             if(!world.isDay() && myHole!=null && world.isOnTile(this) && world.getLocation(this).equals(world.getLocation(myHole))){
-            hide(world);
+             if(world.isOnTile(this)){
+                 flee(world);
+             } else {
+                return;
+             }
         }
     }
        
         
-    }
+    
     //Rabbits have a higher chance of moving, if they are young
     //Rabbits only move during day-time
     //Rabbits only get hungry during day time
@@ -116,8 +128,10 @@ public class Rabbit extends Animal {
             super.moveTowardsTarget(world, myHole);
              Location current = world.getLocation(this);
              Location holeLocation = world.getLocation(myHole);
-             if(current.equals(holeLocation)&&world.isNight()){
+             Set<Location> surrounding = world.getSurroundingTiles(current);
+             if(surrounding.contains(holeLocation)&&world.isNight()){
                  world.remove(this);
+             
              }
             
     
@@ -230,7 +244,7 @@ void reappear(World world){
             newHole = FreeNonBlockingTiles.randomNonBlockingTile(world);
         }
          myHole = new Hole(this);
-        world.setTile(newHole, myHole);
+        
         world.setTile(newHole, this);
         
     }

@@ -23,6 +23,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         this.maxAge = maxAge;
     }
     public void act(World world){
+         age++;
         if(!world.contains(this)){
             return;
         }
@@ -37,14 +38,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
            breed(world, species);
            Object target = findTarget(world);
             eat(world, target);
-         age++;
+            hunger--;
         }
           
-        if(world.isDay()){
-            energy = energy -5;
-            hunger--;
-         
-        }
+       
       
         updateEnergy(world);
       
