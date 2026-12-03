@@ -43,10 +43,29 @@ public class ScannerHelper {
 
         }
         return 0;   
-        
+    }
+    // One amount per line with this type. "wolf 4" twice → [4, 4]
+    public ArrayList<Integer> amountsOf(String type) {
+         ArrayList<Integer> result = new ArrayList<>();
+         for (int i = 1; i < lines.size(); i++) {
+              String[] parts = lines.get(i).split("\\s+");
+                if (parts[0].equals(type) && parts.length < 3) {
+                String amount = parts[1];
+             if (amount.contains("-")) {
+                String[] bounds = amount.split("-");
+                int lower = Integer.parseInt(bounds[0]);
+                int upper = Integer.parseInt(bounds[1]);
+                result.add(r.nextInt(lower, upper + 1));   
+            } else {
+                result.add(Integer.parseInt(amount));      
+            }
+        }
+    }
+    return result;//alle linjer læst = return.
+}
 
                                             
-    }
+    
     public ArrayList<Location> locationOf(String type){
             ArrayList<Location> result = new ArrayList<>();
             for(int i = 1; i < lines.size(); i++){

@@ -27,7 +27,7 @@ public class Main {
     ScannerHelper input = new ScannerHelper("data/t0-0a.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
-    int amountOfWolfs   = input.amountOf("wolf");
+    ArrayList<Integer> wolfLines = input.amountsOf("wolf");
     int amountOfHoles   = input.amountOf("burrow");
     int amountOfGrass   = input.amountOf("grass");
     int amountOfBears = input.amountOf("bear");
@@ -66,18 +66,19 @@ for(int i = 0; i < amountOfBerryBushes; i++){
             }
             }
 
-        //Places the wolfs from the scanner in the simulation @Random
-        Pack pack = new Pack(); // Create a new pack for the wolves
-    for(int i = 0; i < amountOfWolfs; i++){
-        if(amountOfWolfs>size *size){
-            throw new IllegalArgumentException("Too many wolfs for this size");
+        //Places the wolves. Each "wolf" line in the file becomes its own pack
+        for (int amount : wolfLines) {             
+            Pack pack = new Pack();                 
+            for (int i = 0; i < amount; i++) {
+                if (amount > size * size) {
+                    throw new IllegalArgumentException("Too many wolfs for this size");
+                }
+                Location l = FreeBlockingTiles.randomBlockingTile(w);
+                if (l != null) {
+                    w.setTile(l, new Wolf(pack));   // all wolves from this line share this pack
+                }
+            }
         }
-            Location l = FreeBlockingTiles.randomBlockingTile(w);
-            if(l!=null){
-                w.setTile(l, new Wolf(pack));
-            }
-            }
-
 
 
 
