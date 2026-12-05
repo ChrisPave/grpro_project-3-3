@@ -45,8 +45,8 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
        
       
         updateEnergy(world);
-      
-        die(world);
+      Object species = species(world);
+        die(world, species);
       
         
         
@@ -121,9 +121,20 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
     }
 
         }
-        void die(World world){
+        void die(World world, Object species){
+            
             if(age >= maxAge || hunger <=0){
+                Location l = world.getLocation(this);
                 world.delete(this);
+                if(!world.isOnTile(this)){
+                    return;
+                }
+                if(species.equals(Bear.class) || species.equals(Wolf.class)){
+                    world.setTile(l, new Carcass());
+                } else {
+                    world.setTile(l, new SmallCarcass());
+                }
+
             }
         }
         boolean eat(World world, Object target){
@@ -133,16 +144,18 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 return false;
              } else {
                 world.delete(target);
-                if(target.equals(Rabbit.class) || target.equals(Wolf.class)){
-                     world.setTile(l, new Carcass()); //Small carcass
-                     return true;
-                } else if(target.equals(BerryBush.class)){
-                    return false;
+                if(target instanceof BerryBush || target instanceof Grass){
+                    return true;
+                } else if(target instanceof Rabbit){
+                    world.setTile(l, new SmallCarcass());
+                    return true;
                 } else {
-                world.setTile(l, new Carcass());
-                return true;
-             }
-        }
+                    world.setTile(l, new Carcass());
+                    return true;
+                }
+    }
+        
+        
+    }
     
-}
 }

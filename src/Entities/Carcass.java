@@ -6,7 +6,7 @@ import itumulator.executable.DisplayInformation;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
 
-class Carcass implements Actor{
+class Carcass extends Carcasses{
 int age = 0;
 @Override
 public  void act(World world){
@@ -18,6 +18,7 @@ public  void act(World world){
 void dissapear(World world){
     world.delete(this);
 }
+
  public DisplayInformation getInformation() {
         
         return new DisplayInformation(Color.white, "carcass");

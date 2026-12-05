@@ -23,7 +23,7 @@ public class Rabbit extends Animal {
         
      }
       Hole myHole;
-    
+    boolean hasFungi = false;
     
     
    
@@ -78,7 +78,12 @@ public class Rabbit extends Animal {
     //Rabbits only get hungry during day time
     @Override 
     Object species(World world){
+        if(hasFungi == false){
         return new Rabbit();
+        } else {
+            return new RabbitFungi();
+        }
+       
     }
         @Override
         Object findTarget(World world){
@@ -183,7 +188,7 @@ boolean breed(World world, Object species){
             } else {
                List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
-                world.setTile(next, RabbitType());
+                world.setTile(next, species);
                 return true;
             }
         }
@@ -262,13 +267,23 @@ void hide(World world){
 
 
 public DisplayInformation getInformation(){
-    if(age <= 5){
-            return new DisplayInformation(Color.white, "rabbit-small");
-        } else {
-            return new DisplayInformation(Color.white, "rabbit-large");
-        }
+    if(hasFungi == false && age <= 5){
+        return new DisplayInformation(Color.white, "rabbit-small");
+    } else if(hasFungi == false && age > 5){
+        return new DisplayInformation(Color.white, "rabbit-large");
+
+    } else if (hasFungi == true && age <= 5){
+            return new DisplayInformation(Color.white, "rabbit-fungi-small");
+
+    } else {
+             return new DisplayInformation(Color.white, "rabbit-fungi-large");
+
     }
 }
+}
+
+   
+
 
 
 

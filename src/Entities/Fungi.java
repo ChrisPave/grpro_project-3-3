@@ -8,29 +8,38 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-public class Fungi {
-  
-   int maxAge = Rabbit.maxAge();
-    
-    boolean spread(World world, int maxAge, int hunger){
-         if(new Random().nextInt(100) < 8) {
+public class Fungi extends Plants {
+  int age = 0;
+  @Override 
+  public void act(World world){
+    super.act(world);
+    die(world);
+  }
+   
+    @Override
+     void spread(World world, Object newObject){  
          Location current = world.getLocation(this);
     for (Location tile : world.getEmptySurroundingTiles(current)) {
-        if(!world.containsNonBlocking(tile) && world.isTileEmpty(tile)){
-            world.setTile(tile, new Fungi());
-            return true;                       
-        } else if(!world.isTileEmpty(tile)){
-            Object o = tile;
-            if(o instanceof Rabbit){
-                Object p =world.getTile(tile);
-                int maxAge = Rabbit.maxAge(world);
-                //world.setTile(tile, new FungiRabbit());
-            } 
+        Object o = world.getTile(tile);
+        if(!(o instanceof Carcass)){                              
+            return;                           
+        } else {
+            world.delete(o);
+            world.setTile(tile, new FungiCarcass());
+            age = 0;
         }
     }
 }
-
+@Override 
+Object newObject(){
+    return this;
+}
+void die(World world){
+    if(age > 10){
+        world.delete(this);
     }
+}
+       
 public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "fungi");
 
