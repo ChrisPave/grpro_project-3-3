@@ -182,7 +182,6 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
        
        @Override
         boolean breed(World world, Object species) {
-        if (pack.getLeader() != this) return false;      // only the leader rolls the dice
             int wolvesInDen = 0;
             for (Wolf w : pack.getWolves()) {
             if (world.contains(w) && !world.isOnTile(w)) {
@@ -190,7 +189,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
         }
     }
             if (wolvesInDen < 2) return false;
-            if (new Random().nextInt(100) >= 50) return false;  // 10% chance
+            if (new Random().nextInt(100) >= 5) return false;  // 5% chance
 
             world.add(new Wolf(pack));                   // the pup is born inside the den
             return true;
@@ -235,7 +234,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
             Object o = world.getTile(loc);
             if(o instanceof Wolf && this.pack != ((Wolf) o).pack){
                 Wolf otherWolf = (Wolf) o;
-               if(new Random().nextInt(100) < 10){
+               if(new Random().nextInt(100) < 50){
                    world.delete(this);
                    pack.removeWolf(this);
                    return;

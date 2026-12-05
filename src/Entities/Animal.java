@@ -18,11 +18,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    protected int age = 0;
     protected int energy;
     protected int maxAge;
-    protected int distance(Location a, Location b) {
-        int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
-        int yDistance = Math.abs(a.getY() - b.getY());   // steps up/down
-        return Math.max(xDistance, yDistance);           
-    }
+    
    protected Animal( int hunger, int maxAge){
         this.hunger = hunger;
         this.maxAge = maxAge;
@@ -59,9 +55,15 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    abstract Object findTarget(World world);
     abstract Location actorLocation(World world);
 
+    protected int distance(Location a, Location b) {
+        int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
+        int yDistance = Math.abs(a.getY() - b.getY());   // steps up/down
+        return Math.max(xDistance, yDistance);           
+    }
+
 
     boolean breed(World world, Object species){
-        if (new Random().nextInt(100) < 10) {   
+       
         Class<?> speciesClass = species.getClass();
         Location current = world.getLocation(this);
         Set<Location> surrounding = world.getSurroundingTiles(current);
@@ -72,9 +74,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
             }
             
     }
-    } else {
-        return false;
-    }
+    
     return false;
 }
     
@@ -85,7 +85,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
     void moveAccordingToEnergy(World world, int energy, Location actorLocation){
         if(energy > new Random().nextInt(100)){
             
-    Location current = world.getLocation(this);
+    Location current = actorLocation;
     Set<Location> free = world.getEmptySurroundingTiles(current);
     if (free.isEmpty()) return;                    // nowhere to go
     List<Location> options = new ArrayList<>(free);

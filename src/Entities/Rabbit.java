@@ -180,6 +180,7 @@ boolean breed(World world, Object species){
    if(world.isDay() && world.isOnTile(this)){
          Location current = world.getLocation(this);
         Set<Location> area = world.getEmptySurroundingTiles(current);
+        if(new Random().nextInt(100) < 15) { // 10% chance to breed
         if(super.breed(world, species)== true) {
             if(age >5){
             if(area.isEmpty()){
@@ -190,6 +191,8 @@ boolean breed(World world, Object species){
                 world.setTile(next, new Rabbit());
                 return true;
             }
+        }
+           
         } else {
             return false; // too young to breed
         }

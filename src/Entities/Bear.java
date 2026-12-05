@@ -17,6 +17,7 @@ import itumulator.world.World;
 public class Bear extends Animal{
 
 Location home;
+int mateRecently = 0;
 
 public Bear(){
     super(35, 50);
@@ -25,34 +26,30 @@ public Bear(){
 
     @Override
     public void act(World world) {
+        if(home == null){
+            home = world.getLocation(this);
+        }
           age++;
+          mateRecently++;
        super.act(world);
         if(!world.contains(this)){
             return;
         }
 
-        if(home == null){
-            home = world.getLocation(this);
-        } else {
-            moveAccordingToEnergy(world, energy, actorLocation(world));
-        }
+        
+        
     
         killBear(world);
-       
+        }
 
-    }
+    
     @Override
     Object species(World world){
         return new Bear();
     }
     @Override
     Location actorLocation(World world){
-        if(home == null){
-            home = world.getLocation(this);
-            return home;
-        } else {
-            return home;
-        }
+        return home;
     }
     @Override
     Object findTarget(World world){
@@ -106,8 +103,22 @@ public Bear(){
 
     
        
+    @Override
+    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
+        Location current = world.getLocation(this);
+        Set<Location> terretory =  world.getSurroundingTiles(home);
+        terretory.add(home);
+        Random r = new Random(terretory.size());
+        List<Location> options = new ArrayList<>(terretory);
+        Location next = options.get(r.nextInt(options.size()));
+        if(distance(current, next) > 1){
+            return;
+        }
+        world.setTile(next, this);
+        
+       
+    }
 
-    
     void killBear(World world){
         if(age <= 15){
          Location current = world.getLocation(this);
@@ -131,6 +142,9 @@ public Bear(){
     boolean breed(World world, Object species){   
         Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
+        if(mateRecently < 5){
+            return false; // too soon to breed again
+        }
         if(super.breed(world, species )== true) {
             if(age >15){
             if(area.isEmpty()){
@@ -139,6 +153,7 @@ public Bear(){
                 List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
                 world.setTile(next, new Bear());
+                mateRecently = 0; 
                 return true;
             }
         }  else {
