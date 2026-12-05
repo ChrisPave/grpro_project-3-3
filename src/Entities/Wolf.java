@@ -110,7 +110,7 @@ boolean isLeader(){
 
     // The leader walks around randomly, the other wolves follow the leader
 @Override
-void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
+void moveAccordingToEnergy(World world, int energy) {
     if (world.isNight() && pack.getDen() != null) {
         super.moveTowardsTarget(world, pack.getDen());   // night: every wolf goes home
         return;
@@ -120,7 +120,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
 
     if (leader != this) {
         if(!world.isOnTile(leader)){
-            super.moveAccordingToEnergy(world, energy, actorLocation(world));
+            super.moveAccordingToEnergy(world, energy);
             return;
         } 
         super.moveTowardsTarget(world, leader);      // The pack goes to the leader
@@ -137,7 +137,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
     if (prey != null) {
         super.moveTowardsTarget(world, prey);
     } else {
-        super.moveAccordingToEnergy(world, energy, actorLocation(world));  //Nothing to hunt, move randomly
+        super.moveAccordingToEnergy(world, energy);  //Nothing to hunt, move randomly
     }
 }
     boolean isPackTogether(World world) {
@@ -194,10 +194,7 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
             world.add(new Wolf(pack));                   // the pup is born inside the den
             return true;
 }
-           @Override
-        Location actorLocation(World world) {
-            return world.getLocation(this);
-    }
+          
        
     void buildDen(World world) {
         Location current = world.getLocation(this);
