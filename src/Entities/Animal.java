@@ -127,12 +127,22 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
             }
         }
         boolean eat(World world, Object target){
+           
+            Location l = world.getLocation(target);
              if(target == null || !world.contains(target)){
                 return false;
              } else {
                 world.delete(target);
+                if(target.equals(Rabbit.class) || target.equals(Wolf.class)){
+                     world.setTile(l, new Carcass()); //Small carcass
+                     return true;
+                } else if(target.equals(BerryBush.class)){
+                    return false;
+                } else {
+                world.setTile(l, new Carcass());
                 return true;
              }
         }
     
+}
 }
