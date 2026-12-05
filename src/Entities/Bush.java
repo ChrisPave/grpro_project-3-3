@@ -15,6 +15,7 @@ public class Bush extends Plants {
    
     @Override
     public  void act(World world){
+        
         super.act(world);
         if(age>10){
             growBerries(world);

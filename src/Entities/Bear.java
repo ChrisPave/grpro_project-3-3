@@ -103,21 +103,24 @@ public Bear(){
 
     
        
+    
     @Override
-    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
-        Location current = world.getLocation(this);
-        Set<Location> terretory =  world.getSurroundingTiles(home);
-        terretory.add(home);
-        Random r = new Random(terretory.size());
-        List<Location> options = new ArrayList<>(terretory);
-        Location next = options.get(r.nextInt(options.size()));
-        if(distance(current, next) > 1){
-            return;
+void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
+    Location current = world.getLocation(this);
+    List<Location> options = new ArrayList<>();
+    for (Location loc : world.getEmptySurroundingTiles(current)) {   // one step from the bear
+        if (distance(loc, home) <= 1) {                              // stays inside its territory
+            options.add(loc);
         }
-        world.setTile(next, this);
-        
-       
     }
+    if (options.isEmpty()) return;    
+    if(energy < new Random().nextInt(100)){
+        return;
+    }                               // nowhere to go this tick
+    world.move(this, options.get(new Random().nextInt(options.size())));
+}
+       
+    
 
     void killBear(World world){
         if(age <= 15){

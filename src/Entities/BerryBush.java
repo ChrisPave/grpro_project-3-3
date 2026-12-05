@@ -27,9 +27,12 @@ public class BerryBush extends Plants {
             world.delete(this);
             world.setTile(current , new Bush());
         } else if(age <= 15){
-            super.spread(world, newObject);
+            if(new Random().nextInt(100) < 8){
+                super.spread(world, newObject);
             world.delete(this);
             world.setTile(current, new Bush());
+            }
+            
         }
         }
     

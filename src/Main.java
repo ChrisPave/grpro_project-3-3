@@ -24,7 +24,7 @@ public class Main {
     public static void main(String[] args)throws FileNotFoundException {
    //Uses the ScannerHelper helper class, to read the files, and insert
    //The right amount of enteties, and set the world size
-    ScannerHelper input = new ScannerHelper("data/t2-4a.txt");
+    ScannerHelper input = new ScannerHelper("data/tf2-4.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
     ArrayList<Integer> wolfLines = input.amountsOf("wolf");
@@ -32,6 +32,11 @@ public class Main {
     int amountOfGrass   = input.amountOf("grass");
     int amountOfBears = input.amountOf("bear");
     int amountOfBerryBushes = input.amountOf("berry");
+    int amountOfCarcasses = input.amountOf("carcass");
+    int amountOfFungusCarcasses = input.amountOf("carcass fungi");
+
+   
+
     ArrayList<Location> bearLocation = input.locationOf("bear");
         //Parameters for the simulation
        

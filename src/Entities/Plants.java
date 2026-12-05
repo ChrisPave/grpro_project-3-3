@@ -17,8 +17,8 @@ public abstract class Plants implements Actor, NonBlocking, DynamicDisplayInform
     }
     abstract Object newObject();
      void spread(World world, Object newObject){  
-        if(new Random().nextInt(100) >= 8) return; // 8% chance to spread
-    Location current = world.getLocation(this);
+       if(new Random().nextInt(100) < 8) {
+         Location current = world.getLocation(this);
     for (Location tile : world.getEmptySurroundingTiles(current)) {
         if(!world.containsNonBlocking(tile)){
             world.setTile(tile, newObject);                               
@@ -26,5 +26,7 @@ public abstract class Plants implements Actor, NonBlocking, DynamicDisplayInform
         }
     }
 }
+       }
+   
     
 }
