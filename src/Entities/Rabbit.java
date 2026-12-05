@@ -30,7 +30,7 @@ public class Rabbit extends Animal {
     @Override
     public void act(World world) {
           age++;
-        if(actorLocation(world) == null && world.getCurrentTime() == 0){
+        if(world.getLocation(this) == null && world.getCurrentTime() == 0){
             reappear(world);
         }
         
@@ -41,32 +41,25 @@ public class Rabbit extends Animal {
        dig(world);
     }
     
-    @Override
-    Location actorLocation(World world){
-        if(!world.isOnTile(this)){
-            return null;
-        } else {
-            return world.getLocation(this);
-        }
-    }
+   
 
         
        @Override
-    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
+    void moveAccordingToEnergy(World world, int energy){
          if(world.getCurrentTime()==0){
-            if(actorLocation==null && world.getCurrentTime()== 0){
+            if(!world.isOnTile(this) && world.getCurrentTime()== 0){
                reappear(world);
             } else {
                 
-                 super.moveAccordingToEnergy(world, energy, actorLocation(world));
+                 super.moveAccordingToEnergy(world, energy);
             }
         } else if(world.getCurrentTime() > 0 && world.getCurrentTime() <= 5){
-            super.moveAccordingToEnergy(world, energy, actorLocation(world));
+            super.moveAccordingToEnergy(world, energy);
         } else if (world.getCurrentTime() > 5 && world.getCurrentTime() <=9){
             if(world.contains(Hole.class)){
                 flee(world);
             } else {
-                super.moveAccordingToEnergy(world, energy, actorLocation(world));
+                super.moveAccordingToEnergy(world, energy);
             }
             flee(world);
         } else if (world.getCurrentTime() > 9){
@@ -171,7 +164,9 @@ public class Rabbit extends Animal {
     }
        
      
-       
+    Rabbit RabbitType(){
+        return new Rabbit();
+    }
     
 
 //Rabbit breeds with another rabbit, and another rabbit gets placed
@@ -180,7 +175,7 @@ boolean breed(World world, Object species){
    if(world.isDay() && world.isOnTile(this)){
          Location current = world.getLocation(this);
         Set<Location> area = world.getEmptySurroundingTiles(current);
-        if(new Random().nextInt(100) < 15) { // 10% chance to breed
+        if(new Random().nextInt(100) < 15) { // 15% chance to breed
         if(super.breed(world, species)== true) {
             if(age >5){
             if(area.isEmpty()){
@@ -188,7 +183,7 @@ boolean breed(World world, Object species){
             } else {
                List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
-                world.setTile(next, new Rabbit());
+                world.setTile(next, RabbitType());
                 return true;
             }
         }

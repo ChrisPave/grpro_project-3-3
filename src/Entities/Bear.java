@@ -105,6 +105,7 @@ public Bear(){
        
     
     @Override
+<<<<<<< Updated upstream
 void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
     Location current = world.getLocation(this);
     List<Location> options = new ArrayList<>();
@@ -119,6 +120,30 @@ void moveAccordingToEnergy(World world, int energy, Location actorLocation) {
     }                               // nowhere to go this tick
     world.move(this, options.get(new Random().nextInt(options.size())));
 }
+=======
+    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
+        Location current = world.getLocation(this);
+        Set<Location> terretory =  world.getSurroundingTiles(home);
+        terretory.add(home);
+        
+        for(Location loc: terretory){
+            if(world.getTile(loc) == null){
+                if(distance(current, actorLocation) > 5){
+                    world.move(this, loc);
+                    return;
+                } else {
+                    world.move(this, actorLocation);
+                    return;
+                }
+            }
+        
+        
+
+       
+        }
+        
+        
+>>>>>>> Stashed changes
        
     
 

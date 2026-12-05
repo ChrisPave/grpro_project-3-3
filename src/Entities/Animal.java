@@ -28,10 +28,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         if(!world.contains(this)){
             return;
         }
-        if(actorLocation(world) == null){
+        if(world.getLocation(this) == null){
             return;
         } else {
-            moveAccordingToEnergy(world, energy, actorLocation(world));
+            moveAccordingToEnergy(world, energy);
         }
        
         if(world.isOnTile(this)){
@@ -53,7 +53,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
     }
     abstract Object species(World world);
    abstract Object findTarget(World world);
-    abstract Location actorLocation(World world);
+    
 
     protected int distance(Location a, Location b) {
         int xDistance = Math.abs(a.getX() - b.getX());   // steps sideways
@@ -82,10 +82,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
     void updateEnergy(World world){
         energy = 65 + hunger;
     }
-    void moveAccordingToEnergy(World world, int energy, Location actorLocation){
+    void moveAccordingToEnergy(World world, int energy){
         if(energy > new Random().nextInt(100)){
             
-    Location current = actorLocation;
+    Location current = world.getLocation(this);
     Set<Location> free = world.getEmptySurroundingTiles(current);
     if (free.isEmpty()) return;                    // nowhere to go
     List<Location> options = new ArrayList<>(free);
