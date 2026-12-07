@@ -8,7 +8,7 @@ import itumulator.world.World;
 public abstract class Carcasses implements Actor, DynamicDisplayInformationProvider {
     boolean fungi;
     int age = 0;
-    Carcasses(boolean fungi){
+    public Carcasses(boolean fungi){
         this.fungi=fungi;
     }
 

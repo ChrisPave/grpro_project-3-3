@@ -4,7 +4,7 @@ import java.awt.Color;
 
 import itumulator.executable.DisplayInformation;
 
-class SmallFungiCarcass extends FungiCarcass{
+public class SmallFungiCarcass extends FungiCarcass{
     SmallFungiCarcass(){
        
         fungi=true;

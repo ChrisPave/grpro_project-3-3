@@ -6,8 +6,8 @@ import itumulator.executable.DisplayInformation;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
 
-class Carcass extends Carcasses{
-Carcass(){
+public class Carcass extends Carcasses{
+public Carcass(){
     super(false);
 }
 

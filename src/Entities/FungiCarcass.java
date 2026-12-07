@@ -6,7 +6,7 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.World;
 
-class FungiCarcass extends Carcasses{
+public class FungiCarcass extends Carcasses{
    public FungiCarcass(){
        super(true);
        this.age=0;

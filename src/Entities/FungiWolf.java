@@ -1,5 +1,9 @@
 package Entities;
 
+import java.awt.Color;
+
+import itumulator.executable.DisplayInformation;
+
 public class FungiWolf extends Wolf{
     public FungiWolf(Pack pack){
         super(pack);
@@ -13,5 +17,19 @@ public class FungiWolf extends Wolf{
         this.energy=original.energy;
        
     }
+    public DisplayInformation getInformation(){
+   
+     if (isLeader() == true){
+            return new DisplayInformation(Color.white, "wolf-fungi-leader");
+
+    } else if(age <= 10 && isLeader() == false){
+             return new DisplayInformation(Color.white, "wolf-fungi-small");
+
+    } else {
+         return new DisplayInformation(Color.white, "wolf-fungi");
+
+    }
+
+}
 
 }

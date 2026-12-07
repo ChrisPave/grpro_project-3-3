@@ -1,10 +1,12 @@
 package Entities;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -24,6 +26,17 @@ public class FungiRabbit extends Rabbit {
             myHole.owner=this;
         }
     }
+    
+    public DisplayInformation getInformation(){
+   
+     if (age <= 5){
+            return new DisplayInformation(Color.white, "rabbit-fungi-small");
+
+    } else {
+             return new DisplayInformation(Color.white, "rabbit-large-fungi");
+
+    }
+}
    
    
 }

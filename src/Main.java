@@ -17,6 +17,11 @@ import itumulator.world.Location;
 import itumulator.world.World;
 import Entities.Bear;
 import Entities.BerryBush;
+import Entities.Carcass;
+import Entities.Carcasses;
+import Entities.FungiCarcass;
+import Entities.FungiRabbit;
+import Entities.FungiWolf;
 
 public class Main {
     //Remember to test the code b4 handing in assignment!!!!
@@ -24,7 +29,7 @@ public class Main {
     public static void main(String[] args)throws FileNotFoundException {
    //Uses the ScannerHelper helper class, to read the files, and insert
    //The right amount of enteties, and set the world size
-    ScannerHelper input = new ScannerHelper("data/t0-0a.txt");
+    ScannerHelper input = new ScannerHelper("data/tf3-3ab.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
     ArrayList<Integer> wolfLines = input.amountsOf("wolf");
@@ -33,7 +38,9 @@ public class Main {
     int amountOfBears = input.amountOf("bear");
     int amountOfBerryBushes = input.amountOf("berry");
     int amountOfCarcasses = input.amountOf("carcass");
-    int amountOfFungusCarcasses = input.amountOf("carcass fungi");
+    int amountOfFungusCarcasses = input.amountOfFungi("carcass fungi");
+    int fungiwolfLines = input.amountOfFungi("cordyceps wolf");
+    int amountOfFungiRabbits = input.amountOfFungi("cordyceps rabbit");
 
    
 
@@ -47,8 +54,48 @@ public class Main {
         Program p = new Program(size, delay, display_size);
 
         World w = p.getWorld();
+
+        for(int i = 0; i < amountOfFungusCarcasses; i++){
+        if(amountOfRabbits>size *size){
+            throw new IllegalArgumentException("Too many carcasses for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(w);
+            if(l!=null){
+                w.setTile(l, new FungiCarcass());
+            }
+            }
+            for(int i = 0; i < amountOfCarcasses; i++){
+        if(amountOfRabbits>size *size){
+            throw new IllegalArgumentException("Too many carcasses for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(w);
+            if(l!=null){
+                w.setTile(l, new Carcass());
+            }
+            }
+
+            for(int i = 0; i < amountOfFungiRabbits; i++){
+        if(amountOfRabbits>size *size){
+            throw new IllegalArgumentException("Too many rabbits for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(w);
+            if(l!=null){
+                w.setTile(l, new FungiRabbit());
+            }
+            }
        
-    
+       for (int i = 0; i < fungiwolfLines; i++) {             
+            Pack pack = new Pack();            
+                if (fungiwolfLines > size * size) {
+                    throw new IllegalArgumentException("Too many wolfs for this size");
+                }
+                Location l = FreeBlockingTiles.randomBlockingTile(w);
+                if (l != null) {
+                    w.setTile(l, new FungiWolf(pack));   // all wolves from this line share this pack
+                }
+            }
+        
+   
       
 //Places the rabbits from the scanner in the simulation @Random
 for(int i = 0; i < amountOfBerryBushes; i++){

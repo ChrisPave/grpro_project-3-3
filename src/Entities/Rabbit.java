@@ -279,16 +279,12 @@ void hide(World world){
 
 
 public DisplayInformation getInformation(){
-    if(fungi == false && age <= 5){
-        return new DisplayInformation(Color.white, "rabbit-small");
-    } else if(fungi == false && age > 5){
-        return new DisplayInformation(Color.white, "rabbit-large");
-
-    } else if (fungi == true && age <= 5){
-            return new DisplayInformation(Color.white, "rabbit-fungi-small");
+   
+     if (age <= 5){
+            return new DisplayInformation(Color.white, "rabbit-small");
 
     } else {
-             return new DisplayInformation(Color.white, "rabbit-fungi-large");
+             return new DisplayInformation(Color.white, "rabbit-large");
 
     }
 }
