@@ -7,17 +7,11 @@ import itumulator.simulator.Actor;
 import itumulator.world.World;
 
 class Carcass extends Carcasses{
-int age = 0;
-@Override
-public  void act(World world){
-    age++;
-    if(age > 10){
-        dissapear(world);
-    }
+Carcass(){
+    super(false);
+    this.age=0;
 }
-void dissapear(World world){
-    world.delete(this);
-}
+
 
  public DisplayInformation getInformation() {
         

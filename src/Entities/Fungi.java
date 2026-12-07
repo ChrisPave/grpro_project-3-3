@@ -9,7 +9,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Fungi extends Plants {
-  int age = 0;
+  
   @Override 
   public void act(World world){
     super.act(world);
@@ -19,13 +19,17 @@ public class Fungi extends Plants {
     @Override
      void spread(World world, Object newObject){  
          Location current = world.getLocation(this);
-    for (Location tile : world.getEmptySurroundingTiles(current)) {
+    for (Location tile : world.getSurroundingTiles(current)) {
         Object o = world.getTile(tile);
-        if(!(o instanceof Carcass)){                              
+        if(!(o instanceof Carcass || o instanceof SmallCarcass)){                              
             return;                           
-        } else {
+        } else if(o instanceof Carcass){
             world.delete(o);
             world.setTile(tile, new FungiCarcass());
+            age = 0;
+        } else {
+            world.delete(o);
+            world.setTile(tile, new SmallFungiCarcass());
             age = 0;
         }
     }

@@ -20,7 +20,7 @@ Location home;
 int mateRecently = 0;
 
 public Bear(){
-    super(35, 50);
+    super(35, 50, false);
 }
     
 
@@ -53,34 +53,53 @@ public Bear(){
          Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current);
         for(Location loc: area){
+            
             Object o = world.getTile(loc);
-            if(o instanceof Wolf){
+            if(o instanceof Carcass){
                 return o;
-            } else if(o instanceof Rabbit){
+        } else if(o instanceof SmallCarcass){
+            return o;
+            } else if(o instanceof FungiCarcass){
                 return o;
-            } else if(o instanceof BerryBush){
-                return o;
-            } 
-        }
-        return null;
+                } else if(o instanceof SmallFungiCarcass){
+                    return o;
+                    }else if(o instanceof Wolf){
+                        return o;
+                        } else if(o instanceof Rabbit){
+                            return o;
+                            } else if(o instanceof BerryBush){
+                                return o;
+                    } 
+                }
+                return null;
     }
     //Opdater eat så den gør det samme som wolf for de andre dyr
     @Override
     boolean eat(World world, Object target){
-        if(findTarget(world) instanceof Wolf){
+        Location current = world.getLocation(this);
+        if(findTarget(world) instanceof Carcass || findTarget(world) instanceof FungiCarcass){
             super.eat(world, target);
             if(hunger > 15){
                 hunger = 35;
             } else {
                 hunger = hunger + 20;
             }
+            if(findTarget(world) instanceof FungiCarcass){
+                
+                world.delete(this);
+                world.setTile(current, new FungiBear(this));
+            }
             return true;
-        } else if(findTarget(world) instanceof Rabbit){
+        } else if(findTarget(world) instanceof SmallCarcass || findTarget(world) instanceof SmallFungiCarcass){
             super.eat(world, target);
             if(hunger > 25){
                 hunger = 35;
             } else {
                 hunger = hunger + 10;
+            }
+            if(findTarget(world) instanceof SmallFungiCarcass){
+                world.delete(this);
+                world.setTile(current, new FungiBear(this));
             }
             return true;
     } else if(findTarget(world) instanceof BerryBush){
@@ -93,10 +112,15 @@ public Bear(){
             hunger = hunger + 5;
         }
         return true;
+    } else if(findTarget(world) instanceof Rabbit || findTarget(world) instanceof Wolf){
+        super.eat(world, target);
+        return true;
     } else {
-        return false;
+             return false;
+        }
+       
     }
-    }
+    
 
     
        
@@ -141,31 +165,24 @@ void moveAccordingToEnergy(World world, int energy) {
     @Override 
     boolean breed(World world, Object species){   
         Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
+        Set<Location> area = world.getEmptySurroundingTiles(current);
         if(mateRecently < 5){
             return false; // too soon to breed again
         }
         if(super.breed(world, species )== true) {
             if(age >15){
-            if(area.isEmpty()){
-                return false; // no room for a baby
-            } else {
+            
                 List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
                 world.setTile(next, new Bear());
                 mateRecently = 0; 
                 return true;
+            } else {
+                killBear(world);
+                return true;
             }
-        }  else {
-            killBear(world);
-            
-        }      
-    
-
-   
-
-    }
-    return false;
+        }   
+        return false;
 }     
 
 
@@ -176,7 +193,11 @@ void moveAccordingToEnergy(World world, int energy) {
 
     @Override
     public DisplayInformation getInformation() {
-        if(age <= 15){
+        if(age <= 15 && fungi == true){
+            return new DisplayInformation(Color.white, "bear-fungi-small");
+        } else if(age > 15 && fungi == true){
+            return new DisplayInformation(Color.white, "bear-fungi");
+        } else if(age <= 15 && fungi == false){
             return new DisplayInformation(Color.white, "bear-small");
         } else {
             return new DisplayInformation(Color.white, "bear");

@@ -24,7 +24,7 @@ public class Main {
     public static void main(String[] args)throws FileNotFoundException {
    //Uses the ScannerHelper helper class, to read the files, and insert
    //The right amount of enteties, and set the world size
-    ScannerHelper input = new ScannerHelper("data/t1-1c.txt");
+    ScannerHelper input = new ScannerHelper("data/t0-0a.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
     ArrayList<Integer> wolfLines = input.amountsOf("wolf");
@@ -55,7 +55,7 @@ for(int i = 0; i < amountOfBerryBushes; i++){
     if(amountOfBerryBushes > size*size){
         throw new IllegalArgumentException("Too many bushes for this size");
     }
-    Location l = FreeBlockingTiles.randomBlockingTile(w);
+    Location l = FreeNonBlockingTiles.randomNonBlockingTile(w);
             if(l!=null){
                 w.setTile(l, new BerryBush());
             }

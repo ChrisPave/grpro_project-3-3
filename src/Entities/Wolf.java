@@ -20,7 +20,7 @@ public class Wolf extends Animal{
     
 
     public Wolf(Pack pack) {
-    super(30, 45);
+    super(30, 45, false);
     this.pack = pack;
     pack.addWolf(this);
 }
@@ -55,6 +55,24 @@ public void act(World world) {
         
        
 }
+@Override 
+void updateEnergy(World world){
+    energy = 70 + hunger;
+}
+void becomeInfected(World world){
+    FungiWolf infected = new FungiWolf(this);
+    pack.replaceWolf(this, infected);
+    if(world.isOnTile(this)){
+         Location l = world.getLocation(this);
+         world.delete(this);
+         world.setTile(l, infected);
+    } else {
+        world.delete(this);
+        world.add(infected);
+    }
+   
+
+}
 boolean isLeader(){
     if(pack.getLeader() == this){
         return true;
@@ -73,27 +91,60 @@ boolean isLeader(){
      boolean eat(World world, Object target){
         if(target == null ||!world.contains(target) || !world.isOnTile(target)) return false;
         if(distance(world.getLocation(this), world.getLocation(target)) > 1) return false;  // target is too far away
-        if(findTarget(world) instanceof Bear){
+        if(findTarget(world) instanceof Rabbit || findTarget(world) instanceof FungiRabbit){
             super.eat(world, target);
-            for(Wolf w : pack.getWolves()){
-                if(w.hunger > 15){
-                    w.hunger = 30;
-                } else {
-                    w.hunger = w.hunger + 15;
-                }
-           
-        } 
-        return true;
-    } else if(findTarget(world) instanceof Rabbit){
-            super.eat(world, target);
-            for(Wolf w : pack.getWolves()){
-                if(w.hunger > 20){
-                    w.hunger = 30;
-                } else {
-                    w.hunger = w.hunger + 10;
-                }
-           
-        }
+            return true;   
+                } else if(findTarget(world) instanceof Bear || findTarget(world) instanceof FungiBear){
+                    if(pack.packSize() > 5){
+                        super.eat(world, target);
+                    }
+                    } else if(findTarget(world) instanceof Carcass || findTarget(world) instanceof FungiCarcass){
+                        super.eat(world, target);
+                        if(hunger > 10){
+                            for(Wolf w : pack.getWolves()){
+                                w.hunger = 30;
+                            }
+                        } else {
+                            for(Wolf w : pack.getWolves()){
+                                w.hunger = hunger + 20;
+                            }
+                        }
+                        if(findTarget(world) instanceof FungiCarcass){
+                           int r = new Random().nextInt(pack.packSize());
+                           List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
+                          for(int i = 0; i <= r; i++){
+                             int random = new Random().nextInt(pack.packSize());
+                             Wolf x = w.get(random);
+                             x.becomeInfected(world);
+                          }
+
+                            return true;
+                           }
+                          
+                        
+                    } else if(findTarget(world) instanceof SmallCarcass || findTarget(world) instanceof SmallFungiCarcass){
+                        super.eat(world, target);
+                        if(hunger > 20){
+                            for(Wolf w : pack.getWolves()){
+                                w.hunger = 30;
+                            }
+                        } else {
+                            for(Wolf w : pack.getWolves()){
+                                w.hunger = hunger + 10;
+                            }
+                        }
+                        if(findTarget(world) instanceof SmallFungiCarcass){
+                             int r = new Random().nextInt(pack.packSize());
+                           List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
+                           for(int i = 0; i<= r; i++){
+                             int random = new Random().nextInt(pack.packSize());
+                             Wolf x = w.get(random);
+                            x. becomeInfected(world);
+                        }
+                    }
+
+               
+        
         return true;
        
     }
@@ -223,7 +274,7 @@ void moveAccordingToEnergy(World world, int energy) {
     }
 
     void wolfFight(World world){
-        //If there is a smaller wolf pack nearby, the wolf pack will attack it and kill the smaller pack
+        //If there is a wolf from another pack nearby, they fight
         if(world.isDay()==true){
               Location current = world.getLocation(this);
         Set<Location> area = world.getSurroundingTiles(current, 1);
@@ -232,12 +283,16 @@ void moveAccordingToEnergy(World world, int energy) {
             if(o instanceof Wolf && this.pack != ((Wolf) o).pack){
                 Wolf otherWolf = (Wolf) o;
                if(new Random().nextInt(100) < 50){
+                
                    world.delete(this);
                    pack.removeWolf(this);
+                   world.setTile(current, new Carcass());
+                   
                    return;
                } else {
                      world.delete(otherWolf);
                      otherWolf.pack.removeWolf(otherWolf);
+                     world.setTile(loc, new Carcass());
                }
             }
                }
@@ -245,9 +300,9 @@ void moveAccordingToEnergy(World world, int energy) {
                       
         }
         @Override
-        void die(World world){
+        void die(World world, Object species){
             if(age >= maxAge || hunger <= 0){
-            super.die(world);
+            super.die(world, species);
             pack.removeWolf(this);
             }
         }

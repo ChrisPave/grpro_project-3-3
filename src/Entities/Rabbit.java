@@ -19,18 +19,18 @@ public class Rabbit extends Animal {
      // Called by itumulator once every step
      public Rabbit(){
         
-       super(40, 35);
+       super(20, 35, false);
         
      }
       Hole myHole;
-    boolean hasFungi = false;
+   
     
     
    
     @Override
     public void act(World world) {
           age++;
-        if(world.getLocation(this) == null && world.getCurrentTime() == 0){
+        if(!world.isOnTile(this) && world.getCurrentTime() == 0){
             reappear(world);
         }
         
@@ -78,11 +78,7 @@ public class Rabbit extends Animal {
     //Rabbits only get hungry during day time
     @Override 
     Object species(World world){
-        if(hasFungi == false){
-        return new Rabbit();
-        } else {
-            return new RabbitFungi();
-        }
+        return this;
        
     }
         @Override
@@ -97,6 +93,8 @@ public class Rabbit extends Animal {
             Object o = world.getTile(loc);
             if(o instanceof Grass){
                 return o;
+            } else if(o instanceof Fungi){
+                return fungi;
             }
            
     }
@@ -170,7 +168,12 @@ public class Rabbit extends Animal {
        
      
     Rabbit RabbitType(){
+        if(fungi == false){
         return new Rabbit();
+        } else {
+            return new FungiRabbit();
+        }
+        
     }
     
 
@@ -183,9 +186,7 @@ boolean breed(World world, Object species){
         if(new Random().nextInt(100) < 15) { // 15% chance to breed
         if(super.breed(world, species)== true) {
             if(age >5){
-            if(area.isEmpty()){
-                return false; // no room for a baby
-            } else {
+           
                List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
                 world.setTile(next, species);
@@ -193,16 +194,17 @@ boolean breed(World world, Object species){
             }
         }
            
-        } else {
+         else {
             return false; // too young to breed
         }
     } else { // No mates nearby, or failed the breeding chance
         return false;
     }
     
+
+   
 }
-    return false;
-    
+    return false; 
 }
     @Override
 void updateEnergy(World world){
@@ -221,12 +223,21 @@ boolean eat(World world, Object target){
             }
             
             return true;
-        } else {
-            return false;
+        } else if(target instanceof Fungi){
+            if(hunger > 10){
+                hunger = 20;
+            } else {
+                hunger = hunger + 10;
+            }
+            Location current = world.getLocation(this);
+            world.delete(this);
+            world.setTile(current, new FungiRabbit(this));
+            return true;
         }
     } else {
         return false;
     }
+    return false;
     }
 
 
@@ -267,12 +278,12 @@ void hide(World world){
 
 
 public DisplayInformation getInformation(){
-    if(hasFungi == false && age <= 5){
+    if(fungi == false && age <= 5){
         return new DisplayInformation(Color.white, "rabbit-small");
-    } else if(hasFungi == false && age > 5){
+    } else if(fungi == false && age > 5){
         return new DisplayInformation(Color.white, "rabbit-large");
 
-    } else if (hasFungi == true && age <= 5){
+    } else if (fungi == true && age <= 5){
             return new DisplayInformation(Color.white, "rabbit-fungi-small");
 
     } else {

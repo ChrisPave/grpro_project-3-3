@@ -18,17 +18,19 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
    protected int age = 0;
     protected int energy;
     protected int maxAge;
+    protected boolean fungi;
     
-   protected Animal( int hunger, int maxAge){
+   protected Animal( int hunger, int maxAge, boolean fungi){
         this.hunger = hunger;
         this.maxAge = maxAge;
+        this.fungi=fungi;
     }
     public void act(World world){
        
         if(!world.contains(this)){
             return;
         }
-        if(world.getLocation(this) == null){
+        if(!world.isOnTile(this)){
             return;
         } else {
             moveAccordingToEnergy(world, energy);
@@ -39,6 +41,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
            breed(world, species);
            Object target = findTarget(world);
             eat(world, target);
+            if(!world.contains(this)) return;
             hunger--;
         }
           
@@ -69,7 +72,7 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         Set<Location> surrounding = world.getSurroundingTiles(current);
         for(Location loc: surrounding){
             Object o = world.getTile(loc);
-            if(o != null && o.getClass() == speciesClass){
+            if(o != null && (speciesClass.isInstance(o) || o.getClass().isInstance(species))){
                 return true;
             }
             
@@ -124,12 +127,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
         void die(World world, Object species){
             
             if(age >= maxAge || hunger <=0){
+
                 Location l = world.getLocation(this);
                 world.delete(this);
-                if(!world.isOnTile(this)){
-                    return;
-                }
-                if(species.equals(Bear.class) || species.equals(Wolf.class)){
+                if(species instanceof Bear || species instanceof Wolf){
                     world.setTile(l, new Carcass());
                 } else {
                     world.setTile(l, new SmallCarcass());
@@ -144,9 +145,14 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 return false;
              } else {
                 world.delete(target);
-                if(target instanceof BerryBush || target instanceof Grass){
+                if(target instanceof Carcass || target instanceof SmallCarcass){
                     return true;
-                } else if(target instanceof Rabbit){
+                } else if(target instanceof SmallFungiCarcass || target instanceof FungiCarcass){
+                    return true;
+                } else if(target instanceof BerryBush || target instanceof Grass){
+                    return true;
+                }
+                 else if(target instanceof Rabbit){
                     world.setTile(l, new SmallCarcass());
                     return true;
                 } else {

@@ -9,8 +9,9 @@ public class Pack {
     private WolfDen den;
     // Constructor to initialize the pack with an empty list of wolves
     public Pack() {
-        this.wolves = new ArrayList<>();
+        this.wolves = new ArrayList <>();
     }
+    
     // Add a wolf to the pack
     public void addWolf(Wolf wolf) {
         wolves.add(wolf);
@@ -18,6 +19,14 @@ public class Pack {
     // Remove a wolf from the pack
     public void removeWolf(Wolf wolf) {
         wolves.remove(wolf);
+    }
+    public void replaceWolf(Wolf newWolf, Wolf oldWolf){
+
+    wolves.remove(newWolf);             
+    int i = wolves.indexOf(oldWolf);
+    if (i >= 0) wolves.set(i, newWolf);  // same position, so a leader stays leader
+    else wolves.add(newWolf);
+
     }
     // Get the list of wolves in the pack
     public List<Wolf> getWolves() {
@@ -32,6 +41,9 @@ public class Pack {
     }
     public void setDen(WolfDen den) {
     this.den = den;
+    }
+    protected int packSize(){
+        return wolves.size();
     }
 }
 

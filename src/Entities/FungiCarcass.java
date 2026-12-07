@@ -7,12 +7,12 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.World;
 
 class FungiCarcass extends Carcasses{
-    int age = 0;
-    boolean hasFungi = true;
-    @Override
-    public void act(World world){
-
+   public FungiCarcass(){
+       super(true);
+       this.age=0;
+        
     }
+   
     
     public DisplayInformation getInformation() {
         
