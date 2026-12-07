@@ -7,9 +7,8 @@ import itumulator.world.World;
 
 public abstract class Carcasses implements Actor, DynamicDisplayInformationProvider {
     boolean fungi;
-    int age;
+    int age = 0;
     Carcasses(boolean fungi){
-        this.age=0;
         this.fungi=fungi;
     }
 
@@ -23,7 +22,7 @@ public abstract class Carcasses implements Actor, DynamicDisplayInformationProvi
 
 void dissapear(World world){
     if(fungi == true){
-        if(age >=3){
+        if(age >=6){
             world.delete(this);
             Location current = world.getLocation(this);
             world.setTile(current, new Fungi());

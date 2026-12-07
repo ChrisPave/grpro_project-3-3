@@ -132,6 +132,10 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 world.delete(this);
                 if(species instanceof Bear || species instanceof Wolf){
                     world.setTile(l, new Carcass());
+                } else if(species instanceof FungiBear || species instanceof FungiWolf){
+                    world.setTile(l, new FungiCarcass());
+                } else if(species instanceof FungiRabbit){
+                    world.setTile(l, new SmallFungiCarcass());
                 } else {
                     world.setTile(l, new SmallCarcass());
                 }
@@ -147,7 +151,8 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 world.delete(target);
                 if(target instanceof Carcass || target instanceof SmallCarcass){
                     return true;
-                } else if(target instanceof SmallFungiCarcass || target instanceof FungiCarcass){
+                } else if(target instanceof SmallFungiCarcass || target instanceof FungiCarcass || target instanceof Fungi){
+                    fungi=true;
                     return true;
                 } else if(target instanceof BerryBush || target instanceof Grass){
                     return true;

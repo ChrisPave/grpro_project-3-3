@@ -9,7 +9,6 @@ import itumulator.world.World;
 class Carcass extends Carcasses{
 Carcass(){
     super(false);
-    this.age=0;
 }
 
 
