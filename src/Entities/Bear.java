@@ -85,7 +85,7 @@ public Bear(){
                 hunger = hunger + 20;
             }
             if(findTarget(world) instanceof FungiCarcass){
-                
+                if(fungi == true) return true;
                 world.delete(this);
                 world.setTile(current, new FungiBear(this));
             }
@@ -98,6 +98,7 @@ public Bear(){
                 hunger = hunger + 10;
             }
             if(findTarget(world) instanceof SmallFungiCarcass){
+                if(fungi == true) return true;
                 world.delete(this);
                 world.setTile(current, new FungiBear(this));
             }
@@ -116,7 +117,7 @@ public Bear(){
         super.eat(world, target);
         return true;
     } else {
-             return false;
+         return false;
         }
        
     }

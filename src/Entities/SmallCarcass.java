@@ -6,7 +6,6 @@ import itumulator.executable.DisplayInformation;
 
 public class SmallCarcass extends Carcass{
     SmallCarcass(){
-        this.age=0;
         fungi=false;
     }
     @Override 

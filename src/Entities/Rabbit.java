@@ -229,6 +229,7 @@ boolean eat(World world, Object target){
             } else {
                 hunger = hunger + 10;
             }
+            if(fungi == true) return true;
             Location current = world.getLocation(this);
             world.delete(this);
             world.setTile(current, new FungiRabbit(this));

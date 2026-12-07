@@ -6,7 +6,7 @@ import itumulator.executable.DisplayInformation;
 
 class SmallFungiCarcass extends FungiCarcass{
     SmallFungiCarcass(){
-        this.age=0;
+       
         fungi=true;
     }
 

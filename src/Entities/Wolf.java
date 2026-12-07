@@ -97,6 +97,7 @@ boolean isLeader(){
                 } else if(findTarget(world) instanceof Bear || findTarget(world) instanceof FungiBear){
                     if(pack.packSize() > 5){
                         super.eat(world, target);
+                        return true;
                     }
                     } else if(findTarget(world) instanceof Carcass || findTarget(world) instanceof FungiCarcass){
                         super.eat(world, target);
@@ -110,6 +111,7 @@ boolean isLeader(){
                             }
                         }
                         if(findTarget(world) instanceof FungiCarcass){
+                            if(fungi == true) return true;
                            int r = new Random().nextInt(pack.packSize());
                            List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
                           for(int i = 0; i <= r; i++){
@@ -134,6 +136,7 @@ boolean isLeader(){
                             }
                         }
                         if(findTarget(world) instanceof SmallFungiCarcass){
+                            if(fungi == true) return true;
                              int r = new Random().nextInt(pack.packSize());
                            List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
                            for(int i = 0; i<= r; i++){
