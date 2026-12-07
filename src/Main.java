@@ -29,7 +29,7 @@ public class Main {
     public static void main(String[] args)throws FileNotFoundException {
    //Uses the ScannerHelper helper class, to read the files, and insert
    //The right amount of enteties, and set the world size
-    ScannerHelper input = new ScannerHelper("data/tf3-3ab.txt");
+    ScannerHelper input = new ScannerHelper("data/t0-0a.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
     ArrayList<Integer> wolfLines = input.amountsOf("wolf");
@@ -39,7 +39,7 @@ public class Main {
     int amountOfBerryBushes = input.amountOf("berry");
     int amountOfCarcasses = input.amountOf("carcass");
     int amountOfFungusCarcasses = input.amountOfFungi("carcass fungi");
-    int fungiwolfLines = input.amountOfFungi("cordyceps wolf");
+    ArrayList<Integer> fungiwolfLines = input.amountsOfF("cordyceps wolf");
     int amountOfFungiRabbits = input.amountOfFungi("cordyceps rabbit");
 
    
@@ -84,9 +84,10 @@ public class Main {
             }
             }
        
-       for (int i = 0; i < fungiwolfLines; i++) {             
-            Pack pack = new Pack();            
-                if (fungiwolfLines > size * size) {
+       for (int amount : fungiwolfLines) {             
+            Pack pack = new Pack();                 
+            for (int i = 0; i < amount; i++) {
+                if (amount > size * size) {
                     throw new IllegalArgumentException("Too many wolfs for this size");
                 }
                 Location l = FreeBlockingTiles.randomBlockingTile(w);
@@ -94,6 +95,7 @@ public class Main {
                     w.setTile(l, new FungiWolf(pack));   // all wolves from this line share this pack
                 }
             }
+        }
         
    
       

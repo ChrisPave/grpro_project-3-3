@@ -13,6 +13,7 @@ public abstract class Carcasses implements Actor, DynamicDisplayInformationProvi
     }
 
     public void act(World world){
+
         age++;
         dissapear(world);
 
@@ -22,9 +23,10 @@ public abstract class Carcasses implements Actor, DynamicDisplayInformationProvi
 
 void dissapear(World world){
     if(fungi == true){
-        if(age >=6){
+         Location current = world.getLocation(this);
+        if(age >=3){
             world.delete(this);
-            Location current = world.getLocation(this);
+           
             world.setTile(current, new Fungi());
         }
     } else if(fungi == false){

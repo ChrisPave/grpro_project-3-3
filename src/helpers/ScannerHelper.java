@@ -33,7 +33,7 @@ public class ScannerHelper {
     public int amountOfFungi(String type){
         for (int i = 1; i < lines.size(); i++){
              String[] parts = lines.get(i).split("\\s+");  
-            if (parts[0].equals("cordyceps") && parts.length >2) {
+            if (parts.length > 2 && (parts[0] + " " + parts[1]).equals(type))  {
                 String amount = parts[2];
                 if(amount.contains("-")){
                     String[] bounds = amount.split("-");
@@ -47,6 +47,24 @@ public class ScannerHelper {
     }
     return 0;
     }
+    public ArrayList<Integer> amountsOfF(String type) {
+         ArrayList<Integer> result = new ArrayList<>();
+         for (int i = 1; i < lines.size(); i++) {
+              String[] parts = lines.get(i).split("\\s+");
+                if (parts[0].equals("cordyceps") && parts[1].equals("wolf")) {
+                String amount = parts[2];
+             if (amount.contains("-")) {
+                String[] bounds = amount.split("-");
+                int lower = Integer.parseInt(bounds[0]);
+                int upper = Integer.parseInt(bounds[1]);
+                result.add(r.nextInt(lower, upper + 1));  
+            } else {
+                result.add(Integer.parseInt(amount));      
+            }
+        }
+    }
+    return result;//alle linjer læst = return.
+}
    
     public int amountOf(String type) {
         for (int i = 1; i < lines.size(); i++) {

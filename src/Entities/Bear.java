@@ -86,6 +86,7 @@ public Bear(){
             }
             if(findTarget(world) instanceof FungiCarcass){
                 if(fungi == true) return true;
+                fungi = true;
                 world.delete(this);
                 world.setTile(current, new FungiBear(this));
             }
@@ -99,6 +100,7 @@ public Bear(){
             }
             if(findTarget(world) instanceof SmallFungiCarcass){
                 if(fungi == true) return true;
+                fungi = true;
                 world.delete(this);
                 world.setTile(current, new FungiBear(this));
             }

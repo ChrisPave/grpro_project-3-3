@@ -131,14 +131,20 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 Location l = world.getLocation(this);
                 world.delete(this);
                 if(species instanceof Bear || species instanceof Wolf){
-                    world.setTile(l, new Carcass());
-                } else if(species instanceof FungiBear || species instanceof FungiWolf){
-                    world.setTile(l, new FungiCarcass());
-                } else if(species instanceof FungiRabbit){
-                    world.setTile(l, new SmallFungiCarcass());
-                } else {
-                    world.setTile(l, new SmallCarcass());
-                }
+                    if(fungi == true){
+                        world.setTile(l, new FungiCarcass());
+                    } else {
+                            world.setTile(l, new Carcass());
+                    }
+               
+                } else if(species instanceof Rabbit){
+                    if(fungi == true){
+                         world.setTile(l, new SmallFungiCarcass());
+                    } else {
+                            world.setTile(l, new SmallCarcass());
+                    }
+                   
+                } 
 
             }
         }
@@ -149,24 +155,24 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 return false;
              } else {
                 world.delete(target);
-                if(target instanceof Carcass || target instanceof SmallCarcass){
-                    return true;
-                } else if(target instanceof SmallFungiCarcass || target instanceof FungiCarcass || target instanceof Fungi){
-                    fungi=true;
-                    return true;
-                } else if(target instanceof BerryBush || target instanceof Grass){
-                    return true;
-                }
-                 else if(target instanceof Rabbit){
-                    world.setTile(l, new SmallCarcass());
-                    return true;
+               if(target instanceof Bear || target instanceof Wolf){
+                if(fungi == true){
+                    world.setTile(l, new FungiCarcass());
                 } else {
                     world.setTile(l, new Carcass());
-                    return true;
                 }
+               } else if(target instanceof Rabbit){
+                if(fungi == true){
+                    world.setTile(l, new SmallFungiCarcass());
+                } else {
+                    world.setTile(l, new SmallCarcass());
+                }
+               
     }
-        
-        
-    }
-    
+     
+
 }
+  return true;  
+        }
+    }
+   

@@ -112,6 +112,7 @@ boolean isLeader(){
                         }
                         if(findTarget(world) instanceof FungiCarcass){
                             if(fungi == true) return true;
+                            fungi = true;
                            int r = new Random().nextInt(pack.packSize());
                            List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
                           for(int i = 0; i <= r; i++){
@@ -137,6 +138,7 @@ boolean isLeader(){
                         }
                         if(findTarget(world) instanceof SmallFungiCarcass){
                             if(fungi == true) return true;
+                            fungi = true;
                              int r = new Random().nextInt(pack.packSize());
                            List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
                            for(int i = 0; i<= r; i++){
@@ -205,6 +207,7 @@ void moveAccordingToEnergy(World world, int energy) {
         }
     return true;
     }
+   
         @Override
         Object findTarget(World world) {
         Location current = world.getLocation(this);
@@ -213,7 +216,7 @@ void moveAccordingToEnergy(World world, int energy) {
             int best = Integer.MAX_VALUE;
             for (Location l : area) {
                 Object o = world.getTile(l);
-                if (o instanceof Rabbit || (hunger <= 15 && o instanceof Bear)) {
+                if (o instanceof Carcass || o instanceof SmallCarcass || o instanceof FungiCarcass || o instanceof SmallFungiCarcass || o instanceof Rabbit || (hunger <= 15 && o instanceof Bear)) {
                     int d = distance(l, current);
                     if (d < best) {
                         best = d;

@@ -1,4 +1,5 @@
-15
-rabbit 7
+25
+cordyceps rabbit 7
+cordyceps wolf 3
 bear 5
 grass 10

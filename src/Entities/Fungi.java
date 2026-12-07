@@ -19,7 +19,7 @@ public class Fungi extends Plants {
     @Override
      void spread(World world, Object newObject){  
          Location current = world.getLocation(this);
-    for (Location tile : world.getSurroundingTiles(current)) {
+    for (Location tile : world.getSurroundingTiles(current, 5)) {
         Object o = world.getTile(tile);
         if(!(o instanceof Carcass || o instanceof SmallCarcass)){                              
             return;                           
@@ -27,10 +27,17 @@ public class Fungi extends Plants {
             world.delete(o);
             world.setTile(tile, new FungiCarcass());
             age = 0;
+            return;
         } else {
             world.delete(o);
             world.setTile(tile, new SmallFungiCarcass());
-            age = 0;
+            if(age < 5){
+                age = 0;
+            } else {
+                age = age - 5;
+            }
+            return;
+
         }
     }
 }
