@@ -12,13 +12,22 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 
 public class Bush extends Plants {
-   
+   public int ageSinceLastBerry = 0;
+    Bush(){
+        super(25);
+        this.ageSinceLastBerry = 0;
+    }
+    Bush(BerryBush original){
+        super(original.maxAge);
+        this.ageSinceLastBerry = original.ageSinceLastBerry;
+    }
     @Override
     public  void act(World world){
-        
+        ageSinceLastBerry++;
         super.act(world);
-        if(age>10){
-            growBerries(world);
+        if(ageSinceLastBerry >= 10 ){
+                growBerries(world);
+                ageSinceLastBerry = 0;
         }
     }
     //Spreads a new bush to a surrounding empty tile
@@ -30,7 +39,7 @@ public class Bush extends Plants {
     void growBerries(World world){
         Location current =world.getLocation(this);
         world.delete(this);
-        world.setTile(current, new BerryBush());
+        world.setTile(current, new BerryBush(this));
     }
     public DisplayInformation getInformation(){
             return new DisplayInformation( Color.black,"bush");
