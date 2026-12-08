@@ -155,24 +155,35 @@ public abstract class Animal implements Actor, DynamicDisplayInformationProvider
                 return false;
              } else {
                 world.delete(target);
-               if(target instanceof Bear || target instanceof Wolf){
-                if(fungi == true){
+               if(target instanceof Bear || target instanceof FungiBear){
+                if(target instanceof FungiBear){
                     world.setTile(l, new FungiCarcass());
+                } else {
+                     world.setTile(l, new Carcass());
+                }
+               
+            } else if(target instanceof Wolf || target instanceof FungiWolf){
+                if(target instanceof FungiWolf){
+                    world.setTile(l, new FungiCarcass());
+
+                    
                 } else {
                     world.setTile(l, new Carcass());
                 }
-               } else if(target instanceof Rabbit){
-                if(fungi == true){
-                    world.setTile(l, new SmallFungiCarcass());
+            } else if(target instanceof Rabbit || target instanceof FungiRabbit){
+                if(target instanceof FungiRabbit){
+                    world.setTile(l,new SmallCarcass());
                 } else {
                     world.setTile(l, new SmallCarcass());
                 }
-               
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
+}
      
 
-}
-  return true;  
-        }
-    }
+
    

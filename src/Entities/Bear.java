@@ -84,7 +84,7 @@ public Bear(){
             } else {
                 hunger = hunger + 20;
             }
-            if(findTarget(world) instanceof FungiCarcass){
+            if(target instanceof FungiCarcass){
                 if(fungi == true) return true;
                 fungi = true;
                 world.delete(this);
@@ -98,7 +98,7 @@ public Bear(){
             } else {
                 hunger = hunger + 10;
             }
-            if(findTarget(world) instanceof SmallFungiCarcass){
+            if(target instanceof SmallFungiCarcass){
                 if(fungi == true) return true;
                 fungi = true;
                 world.delete(this);
@@ -169,6 +169,7 @@ void moveAccordingToEnergy(World world, int energy) {
     boolean breed(World world, Object species){   
         Location current = world.getLocation(this);
         Set<Location> area = world.getEmptySurroundingTiles(current);
+        if(area.isEmpty()) return false;
         if(mateRecently < 5){
             return false; // too soon to breed again
         }

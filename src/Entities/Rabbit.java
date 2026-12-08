@@ -78,7 +78,11 @@ public class Rabbit extends Animal {
     //Rabbits only get hungry during day time
     @Override 
     Object species(World world){
-        return this;
+        if(fungi == false){
+            return new Rabbit();
+        } else {
+            return new FungiRabbit();
+        }
        
     }
         @Override
@@ -94,7 +98,7 @@ public class Rabbit extends Animal {
             if(o instanceof Grass){
                 return o;
             } else if(o instanceof Fungi){
-                return fungi;
+                return o;
             }
            
     }
