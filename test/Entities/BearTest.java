@@ -92,18 +92,19 @@ public void bearEat() {
         Bear bear = new Bear();
         world.setTile(l, bear);
         bear.home = l;
+        bear.moveAccordingToEnergy(world, energy);
         return !world.getLocation(bear).equals(l);
 
     }
     @RepeatedTest(1000)
     //Rykker bjørnen sig med 0 energi?
     public void bearNeverMovesWithZeroEnergy(){
-        bearMoves(0);
+        assertFalse(bearMoves(0));
     }
     @RepeatedTest(1000)
     //Rykker bjørnen sig med 100 energi?
     public void bearAlwaysMovesWithHundredEnergy(){
-        bearMoves(100);
+        assertTrue(bearMoves(100));
     }
     @Test 
     public void bearNoFreeTilesMove(){

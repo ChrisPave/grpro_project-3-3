@@ -82,7 +82,11 @@ boolean isLeader(){
 }
 @Override
  Object species(World world){
-        return this;
+        if(fungi == false){
+            return new Wolf(pack);
+        } else {
+            return new FungiWolf(pack);
+        }
     }
     
 

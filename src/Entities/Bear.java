@@ -51,7 +51,7 @@ public Bear(){
     @Override
     Object findTarget(World world){
          Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current);
+        Set<Location> area = world.getSurroundingTiles(current, 2);
         for(Location loc: area){
             
             Object o = world.getTile(loc);
@@ -72,6 +72,16 @@ public Bear(){
                     } 
                 }
                 return null;
+    }
+
+    
+    @Override
+    void moveTowardsTarget(World world, Object target) {
+        //Bear is not allowed to leave terretory
+        //If the bear is close to dying, it may leave it's terretory
+       Location targetLocation = world.getLocation(target);
+        if(distance(home, targetLocation) > 1 && hunger < 30 ) return;  
+        super.moveTowardsTarget(world, target);
     }
     //Opdater eat så den gør det samme som wolf for de andre dyr
     @Override
@@ -138,7 +148,7 @@ void moveAccordingToEnergy(World world, int energy) {
         }
     }
     if (options.isEmpty()) return;    
-    if(energy < new Random().nextInt(100)){
+    if(energy <= new Random().nextInt(100)){
         return;
     }                               // nowhere to go this tick
     world.move(this, options.get(new Random().nextInt(options.size())));
