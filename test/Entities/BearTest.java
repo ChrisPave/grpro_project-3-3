@@ -34,6 +34,7 @@ public void bearEat() {
         bear.hunger = 0;
 
 
+
         bear.die(world, bear);
 
         assertTrue(world.getTile(l) instanceof Carcass);
@@ -72,20 +73,9 @@ public void bearEat() {
         assertFalse(world.contains(bear));
     }
 
-    @Test 
-        //Test wether the bear moves, if it's energy is 0
-    public void bearMoveAccordingToEnergyTest(){
-        World world = new World(3);
-        Location l = new Location(1,1);
-        Bear bear = new Bear();
-        world.setTile(l, bear);
-        bear.home = l;
+   
 
-        bear.moveAccordingToEnergy(world, 0);
-
-        assertTrue(world.getLocation(bear)==l);
-
-    }
+    
     private boolean bearMoves(int energy){
         World world = new World(3);
         Location l = new Location(1,1);

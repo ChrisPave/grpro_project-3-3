@@ -272,7 +272,7 @@ void reappear(World world){
 }
         }
     
-        
+         
      
 void hide(World world){
     if(world.isOnTile(this)){
