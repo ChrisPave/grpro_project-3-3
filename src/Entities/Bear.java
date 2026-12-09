@@ -110,7 +110,7 @@ public Bear(){
         //Bear is not allowed to leave terretory
         //If the bear is close to dying, it may leave it's terretory
        Location targetLocation = world.getLocation(target);
-        if(distance(home, targetLocation) > 1 && hunger < 30 ) return;  
+        if(distance(home, targetLocation) > 1 ) return;  
         super.moveTowardsTarget(world, target);
     }
    

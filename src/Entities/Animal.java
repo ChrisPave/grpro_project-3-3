@@ -17,10 +17,10 @@ public abstract class Animal extends Entities{
     protected int hunger;
     protected int energy;
     protected boolean fungi;
-    // age and maxAge are inherited from Entities
+    
 
     protected Animal(int hunger, int maxAge, boolean fungi){
-        super(maxAge);          // Entities sets maxAge
+        super(maxAge);          
         this.hunger = hunger;
         this.fungi = fungi;
     }
@@ -32,6 +32,7 @@ public abstract class Animal extends Entities{
         if(!world.isOnTile(this)){
             return;
         } else {
+            updateEnergy(world);
             moveAccordingToEnergy(world, energy);
         }
        
@@ -46,7 +47,7 @@ public abstract class Animal extends Entities{
           
        
       
-        updateEnergy(world);
+        
       Object species = species(world);
         die(world, species);
       

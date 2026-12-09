@@ -1,6 +1,7 @@
 
 import org.junit.jupiter.api.Test;
 
+import Entities.Bear;
 import Entities.Grass;
 import Entities.Hole;
 import Entities.Pack;
@@ -8,9 +9,11 @@ import Entities.Rabbit;
 import Entities.Wolf;
 import helpers.FreeBlockingTiles;
 import helpers.FreeNonBlockingTiles;
+import helpers.ScannerHelper;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -114,6 +117,37 @@ private Location placeOneHole(int size) {
             used.add(placeOneHole(10));
         }
         assertTrue(used.size() > 50);
+}
+
+private Location placeOneBear(int size) {
+        World world = new World(size);
+        Location l = FreeBlockingTiles.randomBlockingTile(world);
+        world.setTile(l, new Bear());
+        return world.getLocation(world.getTile(l));
+    }
+    
+
+@Test
+    public void placementIsNotAlwaysTheSameTileBear() {
+        // 200 placements in a 10x10 world. With random placement about 86 of the
+        // 100 tiles get used. A fixed placement would use 1 tile.
+        Set<Location> used = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            used.add(placeOneBear(10));
+        }
+        assertTrue(used.size() > 50);
+}
+@Test 
+public void BearCanBePlacedOnSetTileTest(){
+    World world = new World(10);
+    ArrayList<Location> bearLocation = new ArrayList<Location>();
+    Location l = new Location (8,3);
+    bearLocation.add(l);
+    for(Location loc : bearLocation){
+      world.setTile(loc, new Bear());
+    }
+    Object o = world.getTile(l);
+    assertTrue(o instanceof Bear);
 }
 
 }

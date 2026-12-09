@@ -9,7 +9,7 @@ import itumulator.world.Location;
 public class BearTest {
   
         @Test
-public void bearEat() {
+public void bearEatCarcass() {
     // Arrange
     World world = new World(3);
     Bear bear = new Bear();
@@ -24,6 +24,40 @@ public void bearEat() {
     // Assert
     assertEquals(25, bear.hunger);
     assertFalse(world.contains(carcass));
+}
+@Test
+public void bearEatSmallCarcass() {
+    // Arrange
+    World world = new World(3);
+    Bear bear = new Bear();
+    Carcass carcass = new SmallCarcass();
+    world.setTile(new Location(1, 1), bear);
+    world.setTile(new Location(1, 2), carcass); // next to the bear
+    bear.hunger = 5;
+
+    // Act
+    bear.eat(world, carcass);
+
+    // Assert
+    assertEquals(25, bear.hunger);
+    assertFalse(world.contains(carcass));
+}
+@Test
+public void bearEatBerry() {
+    // Arrange
+    World world = new World(3);
+    Bear bear = new Bear();
+  BerryBush berry= new BerryBush();
+    world.setTile(new Location(1, 1), bear);
+    world.setTile(new Location(1, 2), berry); // next to the bear
+    bear.hunger = 5;
+
+    // Act
+    bear.eat(world, berry);
+
+    // Assert
+    assertEquals(10, bear.hunger);
+    assertFalse(world.contains(berry));
 }
     @Test 
     public void bearDieOfHunger() {
@@ -121,6 +155,37 @@ public void bearEat() {
     }
 
     @Test 
+    public void doesBearMoveOutSideOfTerretory(){
+        World world = new World(5);
+        Bear bear = new Bear();
+        
+        Location l = new Location(1,1);
+        world.setTile(l, bear);
+        bear.home = l;
+        for(int i = 0; i<100; i++){
+            bear.moveAccordingToEnergy(world, 100);
+        }
+        assertTrue(bear.distance(bear.home, world.getLocation(bear)) < 2);
+    }
+
+    @Test 
+    public void isBearPlacementHomeTest(){
+        World world = new World(3);
+        Bear bear = new Bear();
+        Location l = new Location(1,1);
+        world.setTile(l, bear);
+        for(int i = 0; i < 100; i++){
+            bear.act(world);
+
+        }
+       
+        assertTrue(bear.home == l);
+    }
+
+  
+
+
+    @Test 
     public void bearBreedTest(){
         //Tests the breed method
         World world = new World(3);
@@ -181,5 +246,26 @@ public void bearEat() {
     }
     //MOVEOUTSIDETERRETORY TEST. BOTH IF HUNGER > 5 and <5
     //IF BEAR MOVES OUTSIDE TERRETORY, AND GAINS HUNGER TEST
+
+    @Test 
+    public void doesBearHuntTest(){
+        World world = new World(5);
+        world.setDay();
+        Bear bear = new Bear();
+        bear.energy=100;
+        Rabbit r = new Rabbit();
+        Location bl = new Location(1,1);
+        Location rl = new Location(1,3);
+        world.setTile(bl, bear);
+        world.setTile(rl, r);
+        int currentDistance = bear.distance(bl, rl);
+
+        bear.act(world);
+        Location newBearLocation = world.getLocation(bear);
+
+        assertTrue(bear.distance(newBearLocation, rl) < currentDistance);
+
+
+    }
 }
 

@@ -25,6 +25,18 @@ public class HoleTest {
     }
     @Test 
     public void canHolesBeDugByRabbits(){
-        
+        int dug = 0;
+        for(int i = 0; i < 1000; i++){
+            World world = new World(1);
+            Location l = new Location(0,0);
+            Rabbit r = new Rabbit();
+            world.setTile(l, r);
+            r.dig(world);
+            if(world.getNonBlocking(l) instanceof Hole){
+                dug++;
+            }
+            
+        }
+        assertTrue(dug>20 && 80 > dug);
     }
 }

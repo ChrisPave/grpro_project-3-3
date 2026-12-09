@@ -37,6 +37,7 @@ public class Bush extends Plants {
     }
     //Deletes the bush, and places a new berry bush
     void growBerries(World world){
+        if(ageSinceLastBerry <= 9) return;
         Location current =world.getLocation(this);
         world.delete(this);
         world.setTile(current, new BerryBush(this));
