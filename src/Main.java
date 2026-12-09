@@ -9,6 +9,7 @@ import helpers.ScannerHelper;
 import Entities.Grass;
 import Entities.Hole;
 import Entities.Rabbit;
+import Entities.Racoon;
 import Entities.Wolf;
 import Entities.Pack;
 import itumulator.executable.DisplayInformation;
@@ -21,6 +22,7 @@ import Entities.Carcass;
 import Entities.Carcasses;
 import Entities.FungiCarcass;
 import Entities.FungiRabbit;
+import Entities.FungiRacoon;
 import Entities.FungiWolf;
 
 public class Main {
@@ -41,9 +43,8 @@ public class Main {
     int amountOfFungusCarcasses = input.amountOfFungi("carcass fungi");
     ArrayList<Integer> fungiwolfLines = input.amountsOfF("cordyceps wolf");
     int amountOfFungiRabbits = input.amountOfFungi("cordyceps rabbit");
-
-   
-
+    int amountOfRaccoons = input.amountOf("raccoon");
+    int amountOfFungiRaccoons = input.amountOfFungi("cordyceps raccoon");
     ArrayList<Location> bearLocation = input.locationOf("bear");
         //Parameters for the simulation
        
@@ -56,12 +57,30 @@ public class Main {
         World w = p.getWorld();
 
         for(int i = 0; i < amountOfFungusCarcasses; i++){
-        if(amountOfRabbits>size *size){
+        if(amountOfFungusCarcasses>size *size){
             throw new IllegalArgumentException("Too many carcasses for this size");
         }
             Location l = FreeBlockingTiles.randomBlockingTile(w);
             if(l!=null){
                 w.setTile(l, new FungiCarcass());
+            }
+            }
+             for(int i = 0; i < amountOfRaccoons; i++){
+        if(amountOfRaccoons>size *size){
+            throw new IllegalArgumentException("Too many Raccoons for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(w);
+            if(l!=null){
+                w.setTile(l, new Racoon());
+            }
+            }
+             for(int i = 0; i < amountOfFungiRaccoons; i++){
+        if(amountOfFungiRaccoons>size *size){
+            throw new IllegalArgumentException("Too many FungiRaccoons for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(w);
+            if(l!=null){
+                w.setTile(l, new FungiRacoon());
             }
             }
             for(int i = 0; i < amountOfCarcasses; i++){

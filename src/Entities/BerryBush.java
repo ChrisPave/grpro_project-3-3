@@ -13,37 +13,37 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 
 //Methods: spread(), dropBerries()
 
-public class BerryBush extends Plants {
+public class BerryBush extends Bush {
     public int ageSinceLastBerry;
 
 
 
    public  BerryBush(){
-        super(25);
+        super();
         this.ageSinceLastBerry = 0;
     }
    public  BerryBush(Bush original){
-        super(original.maxAge);
+        super();
+        this.maxAge=original.maxAge;
         this.ageSinceLastBerry = original.ageSinceLastBerry;
     }
     @Override 
     public void act(World world){
         ageSinceLastBerry++;
-        super.act(world);
-
+       if(ageSinceLastBerry>=10){
+        dropBerries(world);
+       }
+       if(age>=maxAge){
+        super.die(world);
+       }
     }
    @Override 
     Object newObject(){
         return new Bush();
     }
-    @Override
-    void spread(World world, Object newObject){
-        if(ageSinceLastBerry >= 10){
-            dropBerries(world);
-        }
-      
+    
             
-        }
+        
         
         void dropBerries(World world){
             Location current = world.getLocation(this);
