@@ -29,7 +29,7 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
-          age++;
+          
         if(!world.isOnTile(this) && world.getCurrentTime() == 0){
             reappear(world);
         }
@@ -132,7 +132,7 @@ public class Rabbit extends Animal {
              Location holeLocation = world.getLocation(myHole);
              
              if(world.isNight() && distance(current, holeLocation) <= 1){
-                 world.remove(this);
+                 world.remove(this); 
              }
             
     

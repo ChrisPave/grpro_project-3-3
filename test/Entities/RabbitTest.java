@@ -171,8 +171,28 @@ public class RabbitTest {
         assertTrue(!world.getLocation(rabbit).equals(l));
         assertFalse(beforeMove < afterMove);
     }
+    
+    @Test
+    public void energiDeterminedByAge(){
+        World world = new World(3);
+        Location l = new Location (2,2);
+        Rabbit rabbit = new Rabbit();
+        rabbit.age = 0;
+        rabbit.energy = 100;
+
+        rabbit.incrementAge();
+
+
+    }
+    incrementAge
+
+
+
+
+
+
+    }
   
 
 
-}
 

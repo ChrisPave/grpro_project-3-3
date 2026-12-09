@@ -5,3 +5,8 @@ rabbit 10
 carcass fungi 5-8
 cordyceps wolf 4
 cordyceps rabbit 4
+raccoon 4
+cordyceps racoon 4
+berry 8
+grass 10
+carcass 4

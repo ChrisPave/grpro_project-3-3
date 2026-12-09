@@ -13,16 +13,14 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
-public abstract class Animal implements Actor, DynamicDisplayInformationProvider{
+public abstract class Animal extends Entities{
    protected int hunger;
-   protected int age = 0;
     protected int energy;
-    protected int maxAge;
     protected boolean fungi;
     
    protected Animal( int hunger, int maxAge, boolean fungi){
+        super(maxAge);
         this.hunger = hunger;
-        this.maxAge = maxAge;
         this.fungi=fungi;
     }
     public void act(World world){
