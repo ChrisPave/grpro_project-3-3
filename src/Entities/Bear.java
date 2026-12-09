@@ -63,7 +63,7 @@ public Bear(){
                         avalible.add(o);
                         } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
                             avalible.add(o);
-                        }
+                        } else if(o instanceof BerryBush);
                             
         }
         return avalible;

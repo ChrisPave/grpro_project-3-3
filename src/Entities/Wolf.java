@@ -13,7 +13,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 
-public class Wolf extends Animal{
+public class Wolf extends Predator{
     Pack pack;
     boolean isLeader;
     
@@ -29,10 +29,8 @@ public class Wolf extends Animal{
    @Override
 public void act(World world) {
       age++;
-    if (!world.contains(this)&& Pack.containsWOlf(this)){
-        pack.removeWolf(this);
-        return;
-    }
+    if (!world.contains(this)) return;
+    
     isLeader();
     if (!world.isOnTile(this)) {         // is the wolf inside the den?
         if (world.isDay()) {
@@ -55,15 +53,12 @@ public void act(World world) {
        
        
     
-       
+   
         
        
 }
 @Override 
-void updateEnergy(World world){
-    energy = 70 + hunger;
-}
-void becomeInfected(World world){
+void turn(World world){
     FungiWolf infected = new FungiWolf(this);
     pack.replaceWolf(this, infected);
     if(world.isOnTile(this)){
@@ -77,6 +72,14 @@ void becomeInfected(World world){
    
 
 }
+@Override 
+void updateEnergy(World world){
+    energy = 70 + hunger;
+}
+
+   
+
+
 boolean isLeader(){
     if(pack.getLeader() == this){
         return true;
@@ -94,75 +97,28 @@ boolean isLeader(){
     }
     
 
-   
-    @Override
-     boolean eat(World world, Object target){
-        if(target == null ||!world.contains(target) || !world.isOnTile(target)) return false;
-        if(distance(world.getLocation(this), world.getLocation(target)) > 1) return false;  // target is too far away
-        if(findTarget(world) instanceof Rabbit || findTarget(world) instanceof FungiRabbit){
-            super.eat(world, target);
-            return true;   
-                } else if(findTarget(world) instanceof Bear || findTarget(world) instanceof FungiBear){
-                    if(pack.packSize() > 5){
-                        super.eat(world, target);
-                        return true;
-                    }
-                    } else if(findTarget(world) instanceof Carcass || findTarget(world) instanceof FungiCarcass){
-                        super.eat(world, target);
-                        if(hunger > 10){
-                            for(Wolf w : pack.getWolves()){
-                                w.hunger = 30;
-                            }
-                        } else {
-                            for(Wolf w : pack.getWolves()){
-                                w.hunger = hunger + 20;
-                            }
+   @Override 
+    List<Object> targets(World world){
+        Location current = world.getLocation(this);
+        Set<Location> surrounding = world.getSurroundingTiles(current, 2);
+        List<Object> avalible = new ArrayList<Object>();
+        for(Location loc : surrounding){
+            Object o = world.getTile(loc);
+            if((o instanceof Bear || o instanceof FungiBear) && pack.packSize()>4){
+                avalible.add(o);
+                } else if(o instanceof Rabbit|| o instanceof FungiRabbit){
+                    avalible.add(o);
+                    }   else if(o instanceof Carcass || o instanceof FungiCarcass){
+                        avalible.add(o);
+                        } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
+                            avalible.add(o);
                         }
-                        if(findTarget(world) instanceof FungiCarcass){
-                            if(fungi == true) return true;
-                            fungi = true;
-                           int r = new Random().nextInt(pack.packSize());
-                           List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
-                          for(int i = 0; i <= r; i++){
-                             int random = new Random().nextInt(pack.packSize());
-                             Wolf x = w.get(random);
-                             x.becomeInfected(world);
-                          }
+                            
+        }
+        return avalible;
 
-                            return true;
-                           }
-                          
-                        
-                    } else if(findTarget(world) instanceof SmallCarcass || findTarget(world) instanceof SmallFungiCarcass){
-                        super.eat(world, target);
-                        if(hunger > 20){
-                            for(Wolf w : pack.getWolves()){
-                                w.hunger = 30;
-                            }
-                        } else {
-                            for(Wolf w : pack.getWolves()){
-                                w.hunger = hunger + 10;
-                            }
-                        }
-                        if(findTarget(world) instanceof SmallFungiCarcass){
-                            if(fungi == true) return true;
-                            fungi = true;
-                             int r = new Random().nextInt(pack.packSize());
-                           List<Wolf> w = new ArrayList<Wolf>(pack.getWolves());
-                           for(int i = 0; i<= r; i++){
-                             int random = new Random().nextInt(pack.packSize());
-                             Wolf x = w.get(random);
-                            x. becomeInfected(world);
-                        }
-                    }
-
-               
-        
-        return true;
-       
     }
-     return false;
-     }
+   
             
 
 
@@ -174,7 +130,7 @@ boolean isLeader(){
 
     // The leader walks around randomly, the other wolves follow the leader
 @Override
-void moveAccordingToEnergy(World world, int energy) {
+public void moveAccordingToEnergy(World world, int energy) {
     if (world.isNight() && pack.getDen() != null) {
         super.moveTowardsTarget(world, pack.getDen());   // night: every wolf goes home
         return;
@@ -197,12 +153,7 @@ void moveAccordingToEnergy(World world, int energy) {
      if (pack.getDen() == null) {               // NEW: no den yet → build one
         buildDen(world);
     }
-    Object prey = findTarget(world);            // Hunts for prey if the pack is together
-    if (prey != null) {
-        super.moveTowardsTarget(world, prey);
-    } else {
-        super.moveAccordingToEnergy(world, energy);  //Nothing to hunt, move randomly
-    }
+    super.moveAccordingToEnergy(world, energy);
 }
     boolean isPackTogether(World world) {
         Location leaderLocation = world.getLocation(this);

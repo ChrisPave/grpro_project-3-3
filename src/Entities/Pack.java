@@ -5,7 +5,7 @@ import java.util.*;
 
 
 public class Pack {
-    private static List<Wolf> wolves;
+    private  List<Wolf> wolves;
     private WolfDen den;
     // Constructor to initialize the pack with an empty list of wolves
     public Pack() {
@@ -20,21 +20,17 @@ public class Pack {
     public void removeWolf(Wolf wolf) {
         wolves.remove(wolf);
     }
-    public void replaceWolf(Wolf newWolf, Wolf oldWolf){
+    public void replaceWolf(Wolf oldWolf, Wolf newWolf){
 
-    wolves.remove(newWolf);             
+               
     int i = wolves.indexOf(oldWolf);
+     wolves.remove(oldWolf); 
     if (i >= 0) wolves.set(i, newWolf);  // same position, so a leader stays leader
     else wolves.add(newWolf);
 
     }
-    public static boolean containsWOlf(Wolf wolf){
-        if(wolves.contains(wolf)){
-            return true;
-        } else {
-            return false;
-        }
-    }
+    
+    
     // Get the list of wolves in the pack
     public List<Wolf> getWolves() {
         return wolves;
