@@ -175,20 +175,85 @@ public class RabbitTest {
     @Test
     public void energiDeterminedByAge(){
         World world = new World(3);
-        Location l = new Location (2,2);
         Rabbit rabbit = new Rabbit();
         rabbit.age = 0;
         rabbit.energy = 100;
 
-        rabbit.incrementAge();
-
-
+        rabbit.incrementAge(world);
+        rabbit.updateEnergy(world);
+        assertTrue(rabbit.energy == 99);
     }
-    incrementAge
+    
+    @Test
+    public void rabbitsBreed(){
+        int babies = 0;
+        for(int i = 0; i < 200; i++){
+        World world = new World(2);
+        Location l = new Location(0,0);
+        Location ll = new Location (1,1);
+        Rabbit a = new Rabbit();
+        Rabbit b = new Rabbit();
+        a.age = 6;
+        b.age = 6;
+        world.setTile(l,a);
+        world.setTile(ll,b);
+        if(a.breed(world, a.species(world))){
+             babies++;
+        }
+        }
+        assertTrue(babies > 10 && babies < 50);
+    }
+    @Test
+    public void canRabbitShareHole(){
+        World world = new World(3);
+        Location midten = new Location(1,1);
+        Location l = new Location(1,1);
+        Location ll = new Location(0,0);
+        Rabbit a = new Rabbit();
+        Rabbit b = new Rabbit();
+        Hole hole = new Hole(a);
+        a.myHole = hole;
+        b.myHole = null;
+        world.setTile(midten,hole);
+        world.setTile(l,a);
+        world.setTile(ll,b);
 
+        world.setNight();
+        a.flee(world);
+        b.flee(world);
 
+        assertSame(hole, b.myHole); 
+        assertTrue(world.contains(b));
+        assertFalse(world.isOnTile(a) && world.isOnTile(b));
+    }
+    @Test
+    public void rabbitOnlyOwnsOneHole(){
+        World world = new World(3);
+        Rabbit rabbit = new Rabbit();
+        Hole hole = new Hole(rabbit);
+        rabbit.myHole = hole;
+        Location l = new Location(2,2);
+        Location ll = new Location(0,0);
+        world.setTile(l, hole);
+        world.setTile(ll, rabbit);
 
+       
+        for(int i = 0; i < 200; i++){
+            rabbit.dig(world);
+        }
 
+       
+       int ownedHoles = 0;
+
+        for(Object o : world.getEntities().keySet()){
+            if(o instanceof Hole h){
+                if(h.owner == rabbit){
+                    ownedHoles++;
+                }
+            }
+        }
+         assertEquals(1, ownedHoles);
+    }
 
 
     }

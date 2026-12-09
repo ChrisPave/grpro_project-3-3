@@ -112,6 +112,9 @@ public class Rabbit extends Animal {
             if(world.containsNonBlocking(loc)) {
                return; // Can't dig a hole if there's already a non-blocking object
             }
+            if(myHole != null){
+                myHole.owner = null;
+            }
             myHole = new Hole(this);
             world.setTile(loc, myHole);
            
