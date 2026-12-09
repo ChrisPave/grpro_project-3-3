@@ -49,7 +49,7 @@ public abstract class Predator extends Animal{
                 if(nearest == null) return;
                 Location nearestLocation = world.getLocation(nearest);
                 if(distance(current, nearestLocation) > 1){
-                    super.moveTowardsTarget(world, nearestLocation);
+                    moveTowardsTarget(world, nearest);
                 } else {
                     super.eat(world, nearest);
                 }
