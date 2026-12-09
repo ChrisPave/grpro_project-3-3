@@ -71,13 +71,17 @@ public Bear(){
     }
     @Override
     Object species(World world){
-        return new Bear();
+        if(fungi == false){
+            return new Bear();
+        } else {
+            return new FungiBear();
+        }
     }
     
     @Override
     Object findTarget(World world){
          Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current, 2);
+        Set<Location> area = world.getSurroundingTiles(current);
         for(Location loc: area){
             
             Object o = world.getTile(loc);
@@ -110,14 +114,14 @@ public Bear(){
         super.moveTowardsTarget(world, target);
     }
    
-    
-    
+
 
     
        
     
     @Override
 public void moveAccordingToEnergy(World world, int energy) {
+    if(world.isNight()) return; // Bears are only active during the day
     Location current = world.getLocation(this);
     List<Location> options = new ArrayList<>();
     for (Location loc : world.getEmptySurroundingTiles(current)) {   // one step from the bear

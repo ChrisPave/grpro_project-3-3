@@ -11,30 +11,52 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Racoon extends Predator {
-    Bush myBush;
-   public Racoon(){
+    Location bushLocation;   
+       public Racoon(){
         super(20, 40, false);
     }
 
-@Override 
-public void moveAccordingToEnergy(World world, int energy){
-    if(isPredatorNearby(world) == true && jump(world) != null){
-        world.move(this, jump(world));
+    // A raccoon hiding in its bush is not on a tile, so Animal.act() would skip it forever.
+    // Here it gets a chance to come out again when night starts.
+    @Override
+    public void act(World world) {
+        if (!world.contains(this)) return;
+        if (!world.isOnTile(this)) {
+            int time = world.getCurrentTime();
+            if (time >= 10 && time <= 17) {
+                reappear(world);           // night: leave the bush (retries if there is no room)
+            }
+            return;                        // still hiding
+        }
+        super.act(world);
     }
-    if(world.getCurrentTime()==10 ){
-       if(!world.isOnTile(this)){
-            reappear(world);
-        } else {
-            super.hunt(world, (world.getSize() * world.getSize()));
-        } 
-            } else if(world.getCurrentTime() > 10 && world.getCurrentTime()< 15){
-                super.hunt(world, (world.getSize()*world.getSize()));
-                    } else if(world.getCurrentTime() > 15 && world.getCurrentTime() <= 20){
-                        flee(world);
-                        } else if(world.isDay()){
-                                return; //Raccoons are not active during the day
-                        }
+
+    // Time: 0-9 is day, 10-19 is night (the clock never reaches 20)
+    // Raccoons ONLY move at night. During the day they never move, not even to flee.
+    @Override
+    public void moveAccordingToEnergy(World world, int energy) {
+        if (world.isDay()) return;                 // day: no movement at all
+
+        if (isPredatorNearby(world)) {
+            Location current = world.getLocation(this);
+            Location safe = jump(world);
+            if (safe != null && !safe.equals(current)) {
+                world.move(this, safe);    // jump away from the predator
+                return;
+            }
+        }
+        int time = world.getCurrentTime();
+        if (time <= 15) {                          // night 10-17: hunt or walk around
+            if (!targets(world).isEmpty()) {
+                super.hunt(world, world.getSize() * world.getSize());
+            } else {
+                super.moveAccordingToEnergy(world, energy);   // nothing to eat: walk around
+            }
+        } else {                                   // night 18-19: go home to the bush and hide
+            flee(world);
+        }
     }
+
     boolean isPredatorNearby(World world){
          Location current = world.getLocation(this);
     Set<Location> surrounding = world.getSurroundingTiles(current, 2);
@@ -42,8 +64,6 @@ public void moveAccordingToEnergy(World world, int energy){
        Object o = world.getTile(loc);
        if(o instanceof Bear || o instanceof Wolf){
         return true;
-       } else {
-        return false;
        }
         }
             return false;
@@ -100,54 +120,49 @@ public void moveAccordingToEnergy(World world, int energy){
                 }
                 return null;
     }
+    // Go to the nearest bush and hide in it
     void flee(World world){
         Location current = world.getLocation(this);
-        if(myBush!=null){
-            Location bushLocation=world.getLocation(myBush);
-            if(distance(current, bushLocation)>1){
-                super.moveTowardsTarget(world, bushLocation);
-            } else {
-                world.remove(this);
-            }
-        } else {
-           Bush nearest = null;
-           int best = Integer.MAX_VALUE;
-           for(Location loc : world.getSurroundingTiles(current, (world.getSize() * world.getSize()))){
-            Object o = world.getTile(loc);
-            if(o instanceof Bush){
-               int d = Math.max(Math.abs(loc.getX() - current.getX()),
-                             Math.abs(loc.getY() - current.getY()));
-            if (d < best) {
-                best = d; 
-                nearest = (Bush) o;
-            }
-            
-           }
-            
+        if(bushLocation == null || !isBush(world.getTile(bushLocation))){
+            bushLocation = findNearestBush(world, current);   // no bush yet, or it is gone
+            if(bushLocation == null) return;                  // no bushes in the world
         }
-        myBush = nearest;
-        if(myBush == null){
-            return;
+        if(distance(current, bushLocation) > 1){
+            super.moveTowardsTarget(world, world.getTile(bushLocation));
+            current = world.getLocation(this);
         }
-    super.moveTowardsTarget(world, myBush);
-          Location currentLocation = world.getLocation(this);
-             Location currentBushLocation = world.getLocation(myBush);
-             Set<Location> surrounding = world.getSurroundingTiles(currentLocation);
-             for(Location loc : surrounding){
-                if(loc.equals(currentBushLocation) && world.isDay()){
-                    world.remove(this);
-                }
-             }       
-       }
+        if(distance(current, bushLocation) <= 1){
+            world.remove(this);                               // next to the bush: hide
+        }
     }
-    void reappear(World world){
-        Location bushLocation = world.getLocation(myBush);
-        Set<Location> free = world.getEmptySurroundingTiles(bushLocation);
-        List<Location> freeTiles = new ArrayList(free);
-        int r = new Random().nextInt(freeTiles.size());
-        Location next = freeTiles.get(r);
-        world.setTile(next, this);
 
+    boolean isBush(Object o){
+        return o instanceof Bush || o instanceof BerryBush;
+    }
+
+    Location findNearestBush(World world, Location current){
+        Location nearest = null;
+        int best = Integer.MAX_VALUE;
+        for(Location loc : world.getSurroundingTiles(current, world.getSize())){
+            if(isBush(world.getTile(loc))){
+                int d = distance(current, loc);
+                if(d < best){
+                    best = d;
+                    nearest = loc;
+                }
+            }
+        }
+        return nearest;
+    }
+
+    // Come out of the bush onto a free tile next to it
+    void reappear(World world){
+        if(bushLocation == null) return;
+        Set<Location> free = world.getEmptySurroundingTiles(bushLocation);
+        if(free.isEmpty()) return;         // no room, try again next step
+        List<Location> freeTiles = new ArrayList<>(free);
+        Location next = freeTiles.get(new Random().nextInt(freeTiles.size()));
+        world.setTile(next, this);
     }
     public Location jump(World world){
         Location current = world.getLocation(this);

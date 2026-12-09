@@ -179,5 +179,7 @@ public void bearEat() {
 
         assertFalse(world.getTile(loc) instanceof Bear);
     }
+    //MOVEOUTSIDETERRETORY TEST. BOTH IF HUNGER > 5 and <5
+    //IF BEAR MOVES OUTSIDE TERRETORY, AND GAINS HUNGER TEST
 }
 
