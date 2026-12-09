@@ -1,10 +1,19 @@
 
 import org.junit.jupiter.api.Test;
 
+import Entities.Grass;
+import Entities.Hole;
+import Entities.Pack;
 import Entities.Rabbit;
+import Entities.Wolf;
 import helpers.FreeBlockingTiles;
+import helpers.FreeNonBlockingTiles;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
 import itumulator.world.World;
 import itumulator.world.Location;
 
@@ -28,4 +37,84 @@ public class ScannerTest {
 
 
     }
+
+    private Location placeOneGrass(int size) {
+        World world = new World(size);
+        Location l = FreeNonBlockingTiles.randomNonBlockingTile(world);
+        world.setTile(l, new Grass());
+        return world.getLocation(world.getTile(l));
+    }
+    
+
+@Test
+    public void placementIsNotAlwaysTheSameTileGrass() {
+        // 200 placements in a 10x10 world. With random placement about 86 of the
+        // 100 tiles get used. A fixed placement would use 1 tile.
+        Set<Location> used = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            used.add(placeOneGrass(10));
+        }
+        assertTrue(used.size() > 50);
 }
+
+private Location placeOneRabbit(int size) {
+        World world = new World(size);
+        Location l = FreeBlockingTiles.randomBlockingTile(world);
+        world.setTile(l, new Rabbit());
+        return world.getLocation(world.getTile(l));
+    }
+    
+
+@Test
+    public void placementIsNotAlwaysTheSameTileRabbit() {
+        // 200 placements in a 10x10 world. With random placement about 86 of the
+        // 100 tiles get used. A fixed placement would use 1 tile.
+        Set<Location> used = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            used.add(placeOneRabbit(10));
+        }
+        assertTrue(used.size() > 50);
+}
+
+
+private Location placeOneWolf(int size) {
+        World world = new World(size);
+        Pack pack = new Pack();  
+        Location l = FreeBlockingTiles.randomBlockingTile(world);
+        world.setTile(l, new Wolf(pack));
+        return world.getLocation(world.getTile(l));
+    }
+    
+
+@Test
+    public void placementIsNotAlwaysTheSameTileWolf() {
+        // 200 placements in a 10x10 world. With random placement about 86 of the
+        // 100 tiles get used. A fixed placement would use 1 tile.
+        Set<Location> used = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            used.add(placeOneWolf(10));
+        }
+        assertTrue(used.size() > 50);
+}
+
+private Location placeOneHole(int size) {
+        World world = new World(size);
+        Location l = FreeNonBlockingTiles.randomNonBlockingTile(world);
+        world.setTile(l, new Hole(null));
+        return world.getLocation(world.getTile(l));
+    }
+    
+
+@Test
+    public void placementIsNotAlwaysTheSameTileHole() {
+        // 200 placements in a 10x10 world. With random placement about 86 of the
+        // 100 tiles get used. A fixed placement would use 1 tile.
+        Set<Location> used = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            used.add(placeOneHole(10));
+        }
+        assertTrue(used.size() > 50);
+}
+
+}
+

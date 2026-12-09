@@ -9,7 +9,7 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Fungi extends Plants implements NonBlocking {
+public class Fungi extends Plants {
   
     public Fungi(){
         super(10);

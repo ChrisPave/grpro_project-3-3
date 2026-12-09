@@ -11,8 +11,8 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Racoon extends Predator {
-    Location bushLocation;   // where this raccoon's bush is (bushes keep being replaced by berry bushes, so we remember the place, not the object)
-   public Racoon(){
+    Location bushLocation;   
+       public Racoon(){
         super(20, 40, false);
     }
 
@@ -46,7 +46,7 @@ public class Racoon extends Predator {
             }
         }
         int time = world.getCurrentTime();
-        if (time <= 17) {                          // night 10-17: hunt or walk around
+        if (time <= 15) {                          // night 10-17: hunt or walk around
             if (!targets(world).isEmpty()) {
                 super.hunt(world, world.getSize() * world.getSize());
             } else {

@@ -1,4 +1,13 @@
-10
-raccoon 5
-cordyceps raccoon 5
+30
+bear 1 (5,12)
+wolf 4
+rabbit 10
+carcass fungi 5-8
+cordyceps wolf 4
+cordyceps rabbit 4
+raccoon 4
+cordyceps racoon 4
+berry 8
+grass 10
+carcass 4
 
