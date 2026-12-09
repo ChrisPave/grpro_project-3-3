@@ -36,7 +36,7 @@ public abstract class Predator extends Animal{
             for (Location l : surrounding) {
                 Object o = world.getTile(l);
                 if(!targets(world).contains(o)){
-                    return;
+                   //Do nothing
                 } else {
                     int d = distance(l, current);
                     if (d < best) {
@@ -60,6 +60,9 @@ public abstract class Predator extends Animal{
         
      @Override 
      boolean eat(World world, Object target){
+        Location current = world.getLocation(this);
+        Location targetLocation = world.getLocation(target);
+        if(distance(current, targetLocation) > 1) return false; // Nothing to eat nearby
         if(target instanceof Carcass || target instanceof FungiCarcass){
             super.eat(world, target);
             if(hunger > 15){
@@ -89,6 +92,10 @@ public abstract class Predator extends Animal{
             } else {
                 hunger = hunger +5;
             }
+        }else if(target instanceof Wolf || target instanceof FungiWolf){
+            super.eat(world, target);
+             ((Wolf) target).pack.removeWolf((Wolf) target);
+             
         }else if(targets(world).contains(target)){
             super.eat(world, target);
             return true;
@@ -96,6 +103,7 @@ public abstract class Predator extends Animal{
             return false; // Animal did not eat on this tick
      }
      abstract void turn(World world);
+
      public int radiusReturn(World world){
         int radius = 0;
         if(!world.isOnTile(this)){

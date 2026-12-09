@@ -14,7 +14,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 //Methods: move(), eatAnimal(), eatBerries(), breed(), die(), killBear() 
 
-public class Bear extends Animal{
+public class Bear extends Predator{
 
 Location home;
 int mateRecently = 0;
@@ -42,7 +42,33 @@ public Bear(){
         killBear(world);
         }
 
-    
+    @Override 
+    void turn(World world){
+        Location current = world.getLocation(this);
+        world.delete(this);
+        world.setTile(current, new FungiBear(this));
+    }
+    @Override 
+    List<Object> targets(World world){
+        Location current = world.getLocation(this);
+        Set<Location> surrounding = world.getSurroundingTiles(current, 2);
+        List<Object> avalible = new ArrayList<Object>();
+        for(Location loc : surrounding){
+            Object o = world.getTile(loc);
+            if(o instanceof Wolf || o instanceof FungiWolf){
+                avalible.add(o);
+                } else if(o instanceof Rabbit|| o instanceof FungiRabbit){
+                    avalible.add(o);
+                    }   else if(o instanceof Carcass || o instanceof FungiCarcass){
+                        avalible.add(o);
+                        } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
+                            avalible.add(o);
+                        }
+                            
+        }
+        return avalible;
+
+    }
     @Override
     Object species(World world){
         return new Bear();
@@ -139,7 +165,7 @@ public Bear(){
        
     
     @Override
-void moveAccordingToEnergy(World world, int energy) {
+public void moveAccordingToEnergy(World world, int energy) {
     Location current = world.getLocation(this);
     List<Location> options = new ArrayList<>();
     for (Location loc : world.getEmptySurroundingTiles(current)) {   // one step from the bear

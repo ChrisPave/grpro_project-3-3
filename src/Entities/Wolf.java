@@ -29,7 +29,11 @@ public class Wolf extends Animal{
    @Override
 public void act(World world) {
       age++;
-    if (!world.contains(this)) return;
+    if (!world.contains(this)&& Pack.containsWOlf(this)){
+        pack.removeWolf(this);
+        return;
+    }
+    isLeader();
     if (!world.isOnTile(this)) {         // is the wolf inside the den?
         if (world.isDay()) {
             leaveDen(world);              // Morning the wolf leaves the den
@@ -317,52 +321,6 @@ void moveAccordingToEnergy(World world, int energy) {
             }
         }
       
-
-       
-           
-
-
-       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
      @Override
     public DisplayInformation getInformation() {
         if(isLeader() == true){
