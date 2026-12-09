@@ -83,6 +83,12 @@ public abstract class Predator extends Animal{
             } else {
                 hunger = hunger +10;
             }
+            if(target instanceof SmallFungiCarcass){
+                if(fungi==true) return true; 
+                turn(world);
+                fungi=true;
+                return true;
+            }
         }else if(target instanceof BerryBush){
             Location bushLocation = world.getLocation(target);
             super.eat(world, target);
@@ -92,9 +98,8 @@ public abstract class Predator extends Animal{
             } else {
                 hunger = hunger +5;
             }
-        }else if(target instanceof Wolf || target instanceof FungiWolf){
-            super.eat(world, target);
-             ((Wolf) target).pack.removeWolf((Wolf) target);
+       
+
              
         }else if(targets(world).contains(target)){
             super.eat(world, target);
@@ -102,7 +107,8 @@ public abstract class Predator extends Animal{
         }
             return false; // Animal did not eat on this tick
      }
-     abstract void turn(World world);
+      abstract void turn(World world);
+        
 
      public int radiusReturn(World world){
         int radius = 0;

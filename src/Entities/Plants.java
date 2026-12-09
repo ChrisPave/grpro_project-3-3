@@ -8,7 +8,7 @@ import itumulator.world.NonBlocking;
 import itumulator.world.World;
 import java.util.Random;
 
-public abstract class Plants extends Entities implements NonBlocking {
+public abstract class Plants extends Entities {
 
 Plants(int maxAge) {
         super(maxAge);

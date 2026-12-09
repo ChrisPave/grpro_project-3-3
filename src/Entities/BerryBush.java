@@ -18,11 +18,11 @@ public class BerryBush extends Plants {
 
 
 
-    BerryBush(){
+   public  BerryBush(){
         super(25);
         this.ageSinceLastBerry = 0;
     }
-    BerryBush(Bush original){
+   public  BerryBush(Bush original){
         super(original.maxAge);
         this.ageSinceLastBerry = original.ageSinceLastBerry;
     }

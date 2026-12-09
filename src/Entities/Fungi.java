@@ -6,10 +6,14 @@ import java.util.Random;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Fungi extends Plants {
+public class Fungi extends Plants implements NonBlocking {
   
+    public Fungi(){
+        super(10);
+    }
   @Override 
   public void act(World world){
     super.act(world);
@@ -45,11 +49,7 @@ public class Fungi extends Plants {
 Object newObject(){
     return this;
 }
-void die(World world){
-    if(age > 10){
-        world.delete(this);
-    }
-}
+
        
 public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "fungi");

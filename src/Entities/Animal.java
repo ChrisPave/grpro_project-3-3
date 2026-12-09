@@ -13,29 +13,23 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
-public abstract class Animal extends Entities{
+public abstract class Animal implements Actor, DynamicDisplayInformationProvider{
+   protected int hunger;
+   protected int age = 0;
     protected int energy;
     protected int maxAge;
     protected boolean fungi;
-   protected int hunger;
-   protected int age = 0;
-  
-
     
    protected Animal( int hunger, int maxAge, boolean fungi){
-        super(maxAge);  
-        this.fungi=fungi;
         this.hunger = hunger;
-        
+        this.maxAge = maxAge;
+        this.fungi=fungi;
     }
-    @Override
     public void act(World world){
-    
-
+       
         if(!world.contains(this)){
             return;
-        }    
-        super.act(world);
+        }
         if(!world.isOnTile(this)){
             return;
         } else {
@@ -169,14 +163,15 @@ public abstract class Animal extends Entities{
                 }
                
             } else if(target instanceof Wolf || target instanceof FungiWolf){
+                ((Wolf) target).pack.removeWolf((Wolf) target);
                 if(target instanceof FungiWolf){
                     world.setTile(l, new FungiCarcass());
-
-                    
                 } else {
                     world.setTile(l, new Carcass());
                 }
-            } else if(target instanceof Rabbit || target instanceof FungiRabbit){
+                
+}
+            else if(target instanceof Rabbit || target instanceof FungiRabbit){
                 if(target instanceof FungiRabbit){
                     world.setTile(l,new SmallCarcass());
                 } else {

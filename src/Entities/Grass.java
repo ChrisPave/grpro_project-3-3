@@ -14,7 +14,10 @@ import java.awt.Color;
 
 
 
-public class Grass extends Plants{
+public class Grass extends Plants implements NonBlocking{
+    public Grass(){
+        super(15);
+    }
     
 @Override
 Object newObject(){
