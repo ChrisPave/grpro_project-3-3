@@ -123,7 +123,7 @@ for(int i = 0; i < amountOfBerryBushes; i++){
     if(amountOfBerryBushes > size*size){
         throw new IllegalArgumentException("Too many bushes for this size");
     }
-    Location l = FreeNonBlockingTiles.randomNonBlockingTile(w);
+    Location l = FreeBlockingTiles.randomBlockingTile(w);
             if(l!=null){
                 w.setTile(l, new BerryBush());
             }

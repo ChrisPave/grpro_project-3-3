@@ -1,3 +1,4 @@
-5
-rabbit 10
+10
+raccoon 5
+cordyceps raccoon 5
 

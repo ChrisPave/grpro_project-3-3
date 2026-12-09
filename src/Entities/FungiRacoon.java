@@ -10,6 +10,6 @@ public class FungiRacoon extends Racoon{
         this.hunger = original.hunger;
         this.maxAge = original.maxAge;
         this.age = original.age;
-
+        this.bushLocation=original.bushLocation;
     }
 }

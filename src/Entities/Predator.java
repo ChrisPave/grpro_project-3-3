@@ -46,6 +46,7 @@ public abstract class Predator extends Animal{
                     
                     }
                 }
+                if(nearest == null) return;
                 Location nearestLocation = world.getLocation(nearest);
                 if(distance(current, nearestLocation) > 1){
                     super.moveTowardsTarget(world, nearestLocation);
@@ -60,6 +61,7 @@ public abstract class Predator extends Animal{
         
      @Override 
      boolean eat(World world, Object target){
+        if(target == null) return false; // No targets nearby
         Location current = world.getLocation(this);
         Location targetLocation = world.getLocation(target);
         if(distance(current, targetLocation) > 1) return false; // Nothing to eat nearby
