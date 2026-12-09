@@ -16,7 +16,7 @@ public class Hole implements NonBlocking, DynamicDisplayInformationProvider {
         }
         public DisplayInformation getInformation(){
             return new DisplayInformation(Color.black, "hole-small");
-
+ 
         }
     }
 
