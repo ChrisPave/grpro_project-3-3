@@ -71,13 +71,17 @@ public Bear(){
     }
     @Override
     Object species(World world){
-        return new Bear();
+        if(fungi == false){
+            return new Bear();
+        } else {
+            return new FungiBear();
+        }
     }
     
     @Override
     Object findTarget(World world){
          Location current = world.getLocation(this);
-        Set<Location> area = world.getSurroundingTiles(current, 2);
+        Set<Location> area = world.getSurroundingTiles(current);
         for(Location loc: area){
             
             Object o = world.getTile(loc);
@@ -109,63 +113,13 @@ public Bear(){
         if(distance(home, targetLocation) > 1 && hunger < 30 ) return;  
         super.moveTowardsTarget(world, target);
     }
-    //Opdater eat så den gør det samme som wolf for de andre dyr
-    @Override
-    boolean eat(World world, Object target){
-        Location current = world.getLocation(this);
-        if(findTarget(world) instanceof Carcass || findTarget(world) instanceof FungiCarcass){
-            super.eat(world, target);
-            if(hunger > 15){
-                hunger = 35;
-            } else {
-                hunger = hunger + 20;
-            }
-            if(target instanceof FungiCarcass){
-                if(fungi == true) return true;
-                fungi = true;
-                world.delete(this);
-                world.setTile(current, new FungiBear(this));
-            }
-            return true;
-        } else if(findTarget(world) instanceof SmallCarcass || findTarget(world) instanceof SmallFungiCarcass){
-            super.eat(world, target);
-            if(hunger > 25){
-                hunger = 35;
-            } else {
-                hunger = hunger + 10;
-            }
-            if(target instanceof SmallFungiCarcass){
-                if(fungi == true) return true;
-                fungi = true;
-                world.delete(this);
-                world.setTile(current, new FungiBear(this));
-            }
-            return true;
-    } else if(findTarget(world) instanceof BerryBush){
-          Location bushLocation = world.getLocation(target);
-        super.eat(world, target);
-        world.setTile(bushLocation, new Bush());
-        if(hunger > 30){
-            hunger = 35;
-        } else {
-            hunger = hunger + 5;
-        }
-        return true;
-    } else if(findTarget(world) instanceof Rabbit || findTarget(world) instanceof Wolf){
-        super.eat(world, target);
-        return true;
-    } else {
-         return false;
-        }
-       
-    }
-    
-
+   
     
        
     
     @Override
 public void moveAccordingToEnergy(World world, int energy) {
+    if(world.isNight()) return; // Bears are only active during the day
     Location current = world.getLocation(this);
     List<Location> options = new ArrayList<>();
     for (Location loc : world.getEmptySurroundingTiles(current)) {   // one step from the bear

@@ -142,7 +142,7 @@ public class Rabbit extends Animal {
            Location current = world.getLocation(this);
            Hole nearest = null;
            int best = Integer.MAX_VALUE;
-           for(Location loc : world.getSurroundingTiles(current, 10)){
+           for(Location loc : world.getSurroundingTiles(current, (world.getSize() * world.getSize()))){
             Object o = world.getTile(loc);
             if(o instanceof Hole){
                int d = Math.max(Math.abs(loc.getX() - current.getX()),
