@@ -20,6 +20,7 @@ public class Raccoon extends Predator {
     @Override
     public void act(World world) {
         if (!world.contains(this)) return;
+        age++;
         if (!world.isOnTile(this) && isBush(world.getTile(bushLocation))) {
             int time = world.getCurrentTime();
             if (time >= 10 && time <= 17) {
@@ -40,7 +41,10 @@ public class Raccoon extends Predator {
 
     @Override
     public void moveAccordingToEnergy(World world, int energy) {
-        if (world.isDay()) return; 
+        if (world.isDay()){
+            
+            return;
+        } 
 
         if (isPredatorNearby(world) && distance(world.getLocation(this), jump(world))>1) {
             Location current = world.getLocation(this);

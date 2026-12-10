@@ -25,11 +25,10 @@ public abstract class Carcasses extends Entities {
 
 void dissapear(World world){
     if(fungi == true){
-         Location current = world.getLocation(this);
+        
         if(age >=3){
             world.delete(this);
            
-            world.setTile(current, new Fungi());
         }
     } else if(fungi == false){
         if(age>=10){

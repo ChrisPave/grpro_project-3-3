@@ -52,6 +52,10 @@ public abstract class Animal extends Entities{
             moveAccordingToEnergy(world, energy);
             }
               hunger--;
+              if(!world.contains(this )|| !world.isOnTile(this)){
+                return;
+              }
+              die(world, species);
         }
           
        
@@ -146,7 +150,7 @@ public abstract class Animal extends Entities{
                             world.setTile(l, new Carcass());
                     }
                
-                } else if(species instanceof Rabbit){
+                } else if(species instanceof Rabbit || species instanceof Raccoon){
                     if(fungi == true){
                          world.setTile(l, new SmallFungiCarcass());
                     } else {

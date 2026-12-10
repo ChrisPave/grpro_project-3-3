@@ -40,10 +40,10 @@ public class Fungi extends Plants {
         } else {
             world.delete(o);
             world.setTile(tile, new SmallFungiCarcass());
-            if(age < 5){
+            if(age < 7){
                 age = 0;
             } else {
-                age = age - 5;
+                age = age - 3;
             }
             return;
             
