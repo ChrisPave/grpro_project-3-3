@@ -225,8 +225,12 @@ public void moveAccordingToEnergy(World world, int energy) {
         }
     }
             if (wolvesInDen < 2) return false;
-            if (new Random().nextInt(100) >= 5) return false;  // 5% chance
-            world.add(new Wolf(pack));                   // the pup is born inside the den
+            if (new Random().nextInt(100) >= 5) return false; 
+            if(fungi){
+                world.add(new FungiWolf(pack));  
+            } else {
+                world.add(new Wolf(pack));
+            }
             return true;
 }
           

@@ -365,6 +365,35 @@ public void wolfGoesHuntingAndEatsRaccoon(){
 
 
     }
+    @Test
+    public void twoFungiWolvesBreedAndGetANewFungiPup(){
+
+        World world = new World(3);
+        Pack pack = new Pack();
+        FungiWolf a = new FungiWolf(pack);
+        FungiWolf b = new FungiWolf(pack);
+        world.setTile(new Location(0,0), a);
+        world.setTile(new Location(1,0), b);
+        world.remove(a);  
+        world.remove(b);
+        world.setNight();
+
+        boolean bred = false;
+        for(int i = 0; i < 200 && !bred; i++){
+            bred = a.breed(world, a.species(world));
+        }
+        assertTrue(bred);
+
+        Object newWolf = null;
+        for(Object o : world.getEntities().keySet()){
+            if(o != a && o != b){
+                newWolf = o;
+            }
+        }
+        assertNotNull(newWolf);
+        assertTrue(newWolf instanceof FungiWolf);
+        assertEquals(3, world.getEntities().size());
+    }
     }
 
 
