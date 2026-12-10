@@ -20,7 +20,7 @@ public class Wolf extends Predator{
     
 
     public Wolf(Pack pack) {
-    super(30, 45, false);
+    super(35, 45, false);
     this.pack = pack;
     pack.addWolf(this);
 }
@@ -53,8 +53,7 @@ public void act(World world) {
        
        
     
-   
-        
+  
        
 }
 @Override 
@@ -74,10 +73,29 @@ void turn(World world){
 }
 @Override 
 void updateEnergy(World world){
-    energy = 70 + hunger;
+    energy = 65 + hunger;
 }
 
    
+@Override
+boolean eat(World world, Object target){
+    int before = hunger;                     
+    boolean ate = super.eat(world, target);  
+    int gained = hunger - before;
+    if(gained > 0){
+        for(Wolf w : pack.getWolves()){
+            if(w != this){
+                if(w.hunger >= 25){
+                    w.hunger = 35;
+                } else {
+                    w.hunger = w.hunger + 10;
+                }
+            }
+        }
+    }
+    return ate;
+}
+
 
 
 boolean isLeader(){
@@ -92,7 +110,7 @@ boolean isLeader(){
         return this;
     }
     
-
+ 
    @Override 
     List<Object> targets(World world){
         Location current = world.getLocation(this);
@@ -184,15 +202,7 @@ public void moveAccordingToEnergy(World world, int energy) {
             return nearest;
         }
 
-    // Number of steps between two tiles
-    
-
-       
-        // Wolf loses energy every act / day
-        
-        // Wolf increases age by 1 each act / day
-       
-        // Remove the wolf from the world if it has no energy or is too old
+   
        
        @Override
         boolean breed(World world, Object species) {
@@ -204,7 +214,6 @@ public void moveAccordingToEnergy(World world, int energy) {
     }
             if (wolvesInDen < 2) return false;
             if (new Random().nextInt(100) >= 5) return false;  // 5% chance
-
             world.add(new Wolf(pack));                   // the pup is born inside the den
             return true;
 }
