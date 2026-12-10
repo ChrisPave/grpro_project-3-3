@@ -28,7 +28,7 @@ public class Pack {
     if (i >= 0) wolves.set(i, newWolf);  // same position, so a leader stays leader
     else wolves.add(newWolf);
 
-    }
+    } 
     
     
     // Get the list of wolves in the pack

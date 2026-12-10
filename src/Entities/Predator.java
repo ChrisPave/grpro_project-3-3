@@ -112,7 +112,7 @@ public abstract class Predator extends Animal{
      }
       abstract void turn(World world);
         
-
+ 
      public int radiusReturn(World world){
         int radius = 0;
         if(!world.isOnTile(this)){

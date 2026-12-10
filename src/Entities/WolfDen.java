@@ -15,12 +15,12 @@ public class WolfDen implements NonBlocking, DynamicDisplayInformationProvider {
     }
 
     public Pack getPack() {
-        return pack;
+        return pack; 
     }
     public Location DenLocaion(World world){
         return world.getLocation(this);
     }
-
+    
     @Override
     public DisplayInformation getInformation() {
         return new DisplayInformation(Color.darkGray, "hole");
