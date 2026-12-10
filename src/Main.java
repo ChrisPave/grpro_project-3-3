@@ -9,7 +9,7 @@ import helpers.ScannerHelper;
 import Entities.Grass;
 import Entities.Hole;
 import Entities.Rabbit;
-import Entities.Racoon;
+import Entities.Raccoon;
 import Entities.Wolf;
 import Entities.Pack;
 import itumulator.executable.DisplayInformation;
@@ -22,7 +22,7 @@ import Entities.Carcass;
 import Entities.Carcasses;
 import Entities.FungiCarcass;
 import Entities.FungiRabbit;
-import Entities.FungiRacoon;
+import Entities.FungiRaccoon;
 import Entities.FungiWolf;
 
 public class Main {
@@ -98,7 +98,7 @@ public class Main {
         }
             Location l = FreeBlockingTiles.randomBlockingTile(w);
             if(l!=null){
-                w.setTile(l, new Racoon());
+                w.setTile(l, new Raccoon());
             }
             }
              for(int i = 0; i < amountOfFungiRaccoons; i++){
@@ -107,7 +107,7 @@ public class Main {
         }
             Location l = FreeBlockingTiles.randomBlockingTile(w);
             if(l!=null){
-                w.setTile(l, new FungiRacoon());
+                w.setTile(l, new FungiRaccoon());
             }
             }
             for(int i = 0; i < amountOfCarcasses; i++){

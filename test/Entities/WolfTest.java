@@ -57,25 +57,25 @@ public void wolfGoesHuntingAndEatsRaccoon(){
     Pack pack = new Pack();
     World world = new World(8);
     Wolf wolf = new Wolf(pack);
-    Racoon racoon = new Racoon();
+    Raccoon raccoon = new Raccoon();
     Location l = new Location(6,6);
     Location ll = new Location(0, 0);
     world.setTile(l, wolf);
-    world.setTile(ll, racoon);
-    int before = wolf.distance(world.getLocation(wolf), world.getLocation(racoon));
+    world.setTile(ll, raccoon);
+    int before = wolf.distance(world.getLocation(wolf), world.getLocation(raccoon));
 
     for(int i = 0; i < 10; i++){
-    if(!world.contains(racoon)){
+    if(!world.contains(raccoon)){
       break;                       
     }
     wolf.hunt(world, 0);   
-    if(world.contains(racoon)){
-        int after = wolf.distance(world.getLocation(wolf), world.getLocation(racoon));
+    if(world.contains(raccoon)){
+        int after = wolf.distance(world.getLocation(wolf), world.getLocation(raccoon));
         assertTrue(after < before); 
              before = after;
             }
         }
-        assertFalse(world.contains(racoon));
+        assertFalse(world.contains(raccoon));
     }
 
     @Test

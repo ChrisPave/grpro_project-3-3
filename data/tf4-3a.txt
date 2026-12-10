@@ -2,5 +2,5 @@
 wolf 2
 wolf 2
 wolf 5
-cordyceps racoon 4
-racoon 10
+cordyceps raccoon 4
+raccoon 10

@@ -138,7 +138,7 @@ public abstract class Animal extends Entities{
                             world.setTile(l, new Carcass());
                     }
                
-                } else if(species instanceof Rabbit || species instanceof Racoon){
+                } else if(species instanceof Rabbit || species instanceof Raccoon){
                     if(fungi == true){
                          world.setTile(l, new SmallFungiCarcass());
                     } else {
