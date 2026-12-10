@@ -1,7 +1,10 @@
 package Entities;
 
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
@@ -17,16 +20,19 @@ public class Fungi extends Plants {
   @Override 
   public void act(World world){
     super.act(world);
-    die(world);
+    spread(world, newObject());
+    
   }
    
     @Override
      void spread(World world, Object newObject){  
          Location current = world.getLocation(this);
-    for (Location tile : world.getSurroundingTiles(current, 5)) {
+         Set<Location> area = world.getSurroundingTiles(current, 5);
+        List<Location> surrounding = new ArrayList<Location>(area);
+    for (Location tile : surrounding) {
         Object o = world.getTile(tile);
         if(!(o instanceof Carcass || o instanceof SmallCarcass)){                              
-            return;                           
+            //do nothing                           
         } else if(o instanceof Carcass){
             world.delete(o);
             world.setTile(tile, new FungiCarcass());

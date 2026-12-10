@@ -40,4 +40,17 @@ public class BerryBushTest{
         Object o = world.getTile(l);
         assertTrue(o instanceof BerryBush);
     }
+    @Test 
+    public void doBerryBushesDropBerries(){
+        World world = new World(1);
+        Location l = new Location(0,0);
+        BerryBush berry = new BerryBush();
+        world.setTile(l, berry);
+        berry.ageSinceLastBerry=9;
+
+        berry.act(world);
+
+        assertFalse(world.getTile(l) instanceof BerryBush);
+        assertTrue(world.getTile(l)instanceof Bush);
+    }
 }

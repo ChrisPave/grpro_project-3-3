@@ -37,7 +37,7 @@ public class Racoon extends Predator {
     public void moveAccordingToEnergy(World world, int energy) {
         if (world.isDay()) return;                 // day: no movement at all
 
-        if (isPredatorNearby(world)) {
+        if (isPredatorNearby(world) && distance(world.getLocation(this), jump(world))>1) {
             Location current = world.getLocation(this);
             Location safe = jump(world);
             if (safe != null && !safe.equals(current)) {
@@ -179,14 +179,14 @@ public class Racoon extends Predator {
                     }
                 }
 
-                int safe = 1;
+                int safe = distance(current, predator);   // how far away the predator is now
                 Location next = current;
                 for(Location l : freeList){
-                    if(distance(predator, l) > safe){
-                        safe = distance(current, l);
+                    if(distance(predator, l) > safe){        // this tile is further from the predator
+                        safe = distance(predator, l);
                         next = l;
                     }
-                } 
+                }
                 return next;
                 
             }
