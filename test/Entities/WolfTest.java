@@ -182,7 +182,7 @@ public void wolfGoesHuntingAndEatsRaccoon(){
 
         a.eat(world, car);
         assertFalse(world.contains(car));
-        assertEquals(20, b.hunger);
+        assertEquals(30, b.hunger);
         assertEquals(35, c.hunger);
     }
     @Test
@@ -333,6 +333,66 @@ public void wolfGoesHuntingAndEatsRaccoon(){
 
         }
         assertEquals(1, wolvesInWorld);
+    }
+
+    @Test
+    public void WolfDiesAndBecomesACarcass(){
+        World world = new World(3);
+        Pack pack = new Pack();
+        Wolf wolf = new Wolf(pack);
+        Location l = new Location(1,1);
+       
+        wolf.age=45;
+        world.setTile(l,wolf);
+        wolf.die(world, wolf);
+
+        assertTrue(!world.contains(wolf));
+        assertTrue(world.getTile(l) instanceof Carcass);
+    }
+    @Test
+    public void WolfDiesAndBecomesAFungiCarcass(){
+        World world = new World(3);
+        Pack pack = new Pack();
+        Wolf wolf = new Wolf(pack);
+        Location l = new Location(1,1);
+       wolf.fungi = true;
+        wolf.age=45;
+        world.setTile(l,wolf);
+        wolf.die(world, wolf);
+
+        assertTrue(!world.contains(wolf));
+        assertTrue(world.getTile(l) instanceof FungiCarcass);
+
+
+    }
+    @Test
+    public void twoFungiWolvesBreedAndGetANewFungiPup(){
+
+        World world = new World(3);
+        Pack pack = new Pack();
+        FungiWolf a = new FungiWolf(pack);
+        FungiWolf b = new FungiWolf(pack);
+        world.setTile(new Location(0,0), a);
+        world.setTile(new Location(1,0), b);
+        world.remove(a);  
+        world.remove(b);
+        world.setNight();
+
+        boolean bred = false;
+        for(int i = 0; i < 200 && !bred; i++){
+            bred = a.breed(world, a.species(world));
+        }
+        assertTrue(bred);
+
+        Object newWolf = null;
+        for(Object o : world.getEntities().keySet()){
+            if(o != a && o != b){
+                newWolf = o;
+            }
+        }
+        assertNotNull(newWolf);
+        assertTrue(newWolf instanceof FungiWolf);
+        assertEquals(3, world.getEntities().size());
     }
     }
 

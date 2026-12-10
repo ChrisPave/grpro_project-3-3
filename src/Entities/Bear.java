@@ -183,7 +183,7 @@ public void moveAccordingToEnergy(World world, int energy) {
             
                 List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
-                world.setTile(next, new Bear());
+                world.setTile(next, species);
                 mateRecently = 0; 
                 return true;
             } else {

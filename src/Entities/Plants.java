@@ -15,11 +15,10 @@ Plants(int maxAge) {
     }
     @Override
     public void act(World world){
-         if(!world.contains(this)){
-        return;
-    }
+         
         super.act(world);
-        if(!world.contains(this)) return;
+        if(!world.contains(this)){
+        return;}
         spread(world, newObject());
     }
     abstract Object newObject();

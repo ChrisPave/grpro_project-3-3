@@ -256,6 +256,36 @@ public class RabbitTest {
     }
 
 
+    @Test
+    public void twoFungiRabbitsBreedAndGetANewFungiBaby(){
+       
+        World world = new World(3);
+        FungiRabbit a = new FungiRabbit();
+        FungiRabbit b = new FungiRabbit();
+        a.age = 6;                     
+        b.age = 6;
+        world.setTile(new Location(0,0), a);
+        world.setTile(new Location(1,0), b);
+
+    
+        boolean bred = false;
+        for(int i = 0; i < 200 && !bred; i++){
+            bred = a.breed(world, a.species(world));
+        }
+        assertTrue(bred);
+
+        
+        Object newRabbit = null;
+        for(Object o : world.getEntities().keySet()){
+            if(o != a && o != b){
+                newRabbit = o;
+            }
+        }
+        assertNotNull(newRabbit);
+        assertTrue(newRabbit instanceof FungiRabbit);
+        assertEquals(3, world.getEntities().size());
+    }
+
     }
   
 

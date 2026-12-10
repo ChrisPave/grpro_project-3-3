@@ -23,9 +23,6 @@ public class Fungi extends Plants {
     spread(world, newObject());
     die(world);
   }
-    
-  
-   
     @Override
      void spread(World world, Object newObject){  
          Location current = world.getLocation(this);
@@ -49,7 +46,7 @@ public class Fungi extends Plants {
                 age = age - 5;
             }
             return;
-
+            
         }
     }
 }

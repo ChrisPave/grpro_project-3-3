@@ -223,6 +223,36 @@ public void raccoonHidesInABushThatDies(){
 
 }
 
+@Test
+public void racoonDiesAndLeavesACarcass(){
+    World world = new World(3);
+    Racoon racoon = new Racoon();
+    Location l = new Location (1,1);
+
+    racoon.age = 40;
+
+    world.setTile(l,racoon);
+
+    racoon.act(world);
+    assertTrue(!world.contains(racoon));
+    assertTrue(world.getTile(l)instanceof SmallCarcass);
+}
+@Test
+public void racoonDiesAndLeavesASmallFungiCarcass(){
+    World world = new World(3);
+    Racoon racoon = new Racoon();
+    Location l = new Location (1,1);
+
+    racoon.age = 40;
+    racoon.fungi = true;
+    world.setTile(l,racoon);
+    racoon.act(world);
+
+    assertTrue(!world.contains(racoon));
+
+    assertTrue(world.getTile(l)instanceof SmallFungiCarcass);
+}
+
 
 
 }

@@ -1,5 +1,6 @@
 package Entities;
 
+
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
@@ -8,13 +9,17 @@ import helpers.Spread;
 import java.awt.Color;
 import java.util.Random;
 
+
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 
+
 /** En bærbusk er en plante, som kan sprede sig, miste sine bær og dø af alderdom */
 
+
 public class BerryBush extends Bush {
-  
+
+
 
 
 /** bruges når en Bærbusk placeres */
@@ -23,10 +28,7 @@ public class BerryBush extends Bush {
         this.maxAge=25;
         this.ageSinceLastBerry = 0;
     }
-    /** konstruktør bestemmer buskens felter. Bruges når en busk gror bær
-     * Busken overtager originalbuskens felter
-     * @Param Original-busken. Den som gror bærene
-     */
+    //* bruges når en busk gror bær. Bærbusken husker den originale busks felter */
    public  BerryBush(Bush original){
         super();
         this.maxAge=original.maxAge;
@@ -62,5 +64,15 @@ public class BerryBush extends Bush {
     public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "bush-berries");
 
-        }
+
+       }
 }
+
+
+
+
+
+
+
+
+
