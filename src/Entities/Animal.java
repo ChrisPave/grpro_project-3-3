@@ -34,8 +34,11 @@ public abstract class Animal extends Entities{
              Object target = findTarget(world);
              Object species = species(world);
              updateEnergy(world);
-              eat(world, target);
-              breed(world, species);
+
+             eat(world, target);
+        if(!world.contains(this) || !world.isOnTile(this)) return;
+            breed(world, species);
+        if(!world.contains(this) || !world.isOnTile(this)) return;
             moveAccordingToEnergy(world, energy);
             
               hunger--;

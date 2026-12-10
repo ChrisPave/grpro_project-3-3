@@ -20,6 +20,7 @@ public class BerryBush extends Bush {
 //* bruges når en Bærbusk placeres */
    public  BerryBush(){
         super();
+        this.maxAge=25;
         this.ageSinceLastBerry = 0;
     }
     //* bruges når en busk gror bær */
@@ -36,7 +37,8 @@ public class BerryBush extends Bush {
         dropBerries(world);
        }
        if(age>=maxAge){
-        super.die(world);
+        super.act(world);
+        
        }
     }
    @Override 

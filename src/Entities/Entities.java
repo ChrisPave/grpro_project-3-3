@@ -25,14 +25,13 @@ abstract class Entities implements Actor, DynamicDisplayInformationProvider {
 
     public void act(World world){
         incrementAge(world);
-
+        die(world);
 
     }
     public void die(World world){
         if(age >= maxAge){
             world.delete(this);
         }
-
     }
 
     public void incrementAge(World world) {

@@ -333,7 +333,6 @@ public void wolfGoesHuntingAndEatsRaccoon(){
 
         }
         assertEquals(1, wolvesInWorld);
-
     }
     }
 
