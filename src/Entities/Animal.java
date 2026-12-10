@@ -13,16 +13,25 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
+/** Animal er en abstrakt klasse, som styrer alle dyrs fællestræk */
 public abstract class Animal extends Entities{
-   protected int hunger;
-    protected int energy;
-    protected boolean fungi;
+   protected int hunger; /** feltet styrer dyrets sult */
+    protected int energy; /** Feltet styrer dyrets energi-niveau */
+    protected boolean fungi; /** Styrer om dyret er inficeret med svamp */
     
+    /**Konstruktøren styrer dyrets felter.
+     * @Param hunger, bestemmer hvor mange ticks et dyr kan gå uden at spise
+     * @Param maxAge bestemmer hvor gammelt et dyr kan blive, før det dør af alderdom
+     * @Param fungi bestemmer om dyret har svamp eller ej
+     */
    protected Animal( int hunger, int maxAge, boolean fungi){
-        super(maxAge);
-        this.hunger = hunger;
-        this.fungi=fungi;
+        super(maxAge); /** sub-klasserne bestemmer selv deres max-alder */
+        this.hunger = hunger; /**sub-klasserne bestemmer selv hvor mange ticks de kan gå uden at spise, før de dør */
+        this.fungi=fungi; /** sub-klasserne bestemmer selv hvorvidt de har svamp eller ej */
     }
+    /** Bestemmer hvordan og i hvilken rækkefølge dyrenes fællestræk eksekveres i
+     * @Param world er verdenen dyrene lever i
+     */
     public void act(World world){
        
         if(!world.contains(this)){
@@ -43,8 +52,6 @@ public abstract class Animal extends Entities{
             moveAccordingToEnergy(world, energy);
             }
               hunger--;
-            if(!world.contains(this) || !world.isOnTile(this)) return;
-            die(world, species);
         }
           
        
@@ -139,7 +146,7 @@ public abstract class Animal extends Entities{
                             world.setTile(l, new Carcass());
                     }
                
-                } else if(species instanceof Rabbit || species instanceof Raccoon){
+                } else if(species instanceof Rabbit){
                     if(fungi == true){
                          world.setTile(l, new SmallFungiCarcass());
                     } else {

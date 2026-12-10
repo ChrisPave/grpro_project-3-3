@@ -176,21 +176,15 @@ public void moveAccordingToEnergy(World world, int energy) {
         Set<Location> area = world.getEmptySurroundingTiles(current);
         if(area.isEmpty()) return false;
         if(mateRecently < 5){
-            return false; 
+            return false; // too soon to breed again
         }
-        if(super.breed(world, species)== true) {
+        if(super.breed(world, species )== true) {
             if(age >15){
             
                 List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
-                
-                 if(fungi == true){
-                    world.setTile(next, new FungiBear());
-                     mateRecently = 0;
-                } else {
-                    world.setTile(next, new Bear());
-                     mateRecently = 0;
-                }
+                world.setTile(next, new Bear());
+                mateRecently = 0; 
                 return true;
             } else {
                 killBear(world);
