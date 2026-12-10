@@ -10,13 +10,20 @@ import java.util.Random;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
+/**
+ En busk er en plante, som kan sprede sig, dø og gro bær
+ * Bush
+ */
 
 public class Bush extends Plants {
+    //* Hvor mange ticks siden har busken groet bær */
    public int ageSinceLastBerry = 0;
+   //* bruges når buske placeres */
     Bush(){
         super(25);
         this.ageSinceLastBerry = 0;
     }
+    //* bruges når en BerryBush mister sinde bær */
     Bush(BerryBush original){
         super(original.maxAge);
         this.ageSinceLastBerry = 0;
@@ -32,12 +39,13 @@ public class Bush extends Plants {
                 ageSinceLastBerry = 0;
         }
     }
-    //Spreads a new bush to a surrounding empty tile
+    
     Object newObject(){
         return new Bush();
        
     }
-    //Deletes the bush, and places a new berry bush
+   //*
+   // Busken erstattes af en BerryBush efter 9 tick */
     void growBerries(World world){
         if(ageSinceLastBerry <= 9) return;
         Location current =world.getLocation(this);

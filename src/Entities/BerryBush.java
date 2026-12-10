@@ -11,17 +11,18 @@ import java.util.Random;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 
-//Methods: spread(), dropBerries()
+//* En bærbusk er en plante, som kan sprede sig, miste sine bær og dø */
 
 public class BerryBush extends Bush {
   
 
 
-
+//* bruges når en Bærbusk placeres */
    public  BerryBush(){
         super();
         this.ageSinceLastBerry = 0;
     }
+    //* bruges når en busk gror bær */
    public  BerryBush(Bush original){
         super();
         this.maxAge=original.maxAge;
@@ -45,7 +46,7 @@ public class BerryBush extends Bush {
     
             
         
-        
+        //* En bærbusk mister sine bær, og bliver erstattet af en busk, som husker den originale bærbusks felter */
         void dropBerries(World world){
             Location current = world.getLocation(this);
             world.delete(this);
@@ -53,7 +54,7 @@ public class BerryBush extends Bush {
         }
     
     
-    
+    //* returnerer udseenet på en bærbusk */
     public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "bush-berries");
 
