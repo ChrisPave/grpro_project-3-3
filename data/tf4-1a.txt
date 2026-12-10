@@ -6,7 +6,7 @@ carcass fungi 5-100
 cordyceps wolf 10
 cordyceps rabbit 4
 raccoon 100
-cordyceps racoon 4
+cordyceps raccoon 4
 berry 8
 grass 10
 carcass 4

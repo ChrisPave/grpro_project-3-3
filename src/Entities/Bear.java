@@ -65,7 +65,7 @@ public Bear(){
                             avalible.add(o);
                              } else if(o instanceof BerryBush){
                                 avalible.add(o);
-                                } else if(o instanceof Racoon){
+                                } else if(o instanceof Raccoon){
                                     avalible.add(o);
                                 }
                              
@@ -104,7 +104,7 @@ public Bear(){
                             return o;
                             } else if(o instanceof BerryBush){
                                 return o;
-                                } else if(o instanceof Racoon){
+                                } else if(o instanceof Raccoon){
                                     return o;
                                 } 
                 }

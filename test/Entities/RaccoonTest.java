@@ -14,17 +14,17 @@ public class RaccoonTest {
         World world = new World(5);
         Location l = new Location(2,2);
         Location loc = new Location(4,2);
-        Racoon racoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Bear bear = new Bear();
-        world.setTile(l, racoon);
+        world.setTile(l, raccoon);
         world.setTile(loc, bear);
-        int startDistance = racoon.distance(l, loc);
+        int startDistance = raccoon.distance(l, loc);
         world.setNight();
 
-        racoon.moveAccordingToEnergy(world, 100);
-        int endDistance = racoon.distance(world.getLocation(racoon), world.getLocation(bear));
+        raccoon.moveAccordingToEnergy(world, 100);
+        int endDistance = raccoon.distance(world.getLocation(raccoon), world.getLocation(bear));
         
-        assertTrue(world.contains(racoon));
+        assertTrue(world.contains(raccoon));
         assertTrue(endDistance > startDistance);
 
     }
@@ -33,24 +33,24 @@ public class RaccoonTest {
         World world = new World(3);
         world.setNight();
         Location l = new Location(1,1);
-        Racoon racoon = new Racoon();
-        world.setTile(l, racoon);
+        Raccoon raccoon = new Raccoon();
+        world.setTile(l, raccoon);
 
-        racoon.moveAccordingToEnergy(world, 100);
+        raccoon.moveAccordingToEnergy(world, 100);
 
-        assertFalse(world.getTile(l) instanceof Racoon);
+        assertFalse(world.getTile(l) instanceof Raccoon);
     }
 
     @Test void raccoonDoesNotMoveDuringDay(){
          World world = new World(3);
         world.setDay();
         Location l = new Location(1,1);
-        Racoon racoon = new Racoon();
-        world.setTile(l, racoon);
+        Raccoon raccoon = new Raccoon();
+        world.setTile(l, raccoon);
 
-        racoon.moveAccordingToEnergy(world, 100);
+        raccoon.moveAccordingToEnergy(world, 100);
 
-        assertTrue(world.getTile(l) instanceof Racoon);
+        assertTrue(world.getTile(l) instanceof Raccoon);
 
     }
 
@@ -59,24 +59,24 @@ public class RaccoonTest {
          World world = new World(3);
         world.setNight();
         Location l = new Location(1,1);
-        Racoon racoon = new Racoon();
-        world.setTile(l, racoon);
+        Raccoon raccoon = new Raccoon();
+        world.setTile(l, raccoon);
 
-        racoon.moveAccordingToEnergy(world, 100);
+        raccoon.moveAccordingToEnergy(world, 100);
 
-        assertFalse(world.getTile(l) instanceof Racoon);
+        assertFalse(world.getTile(l) instanceof Raccoon);
     }
      @RepeatedTest(1000)
     public void raccoonAlwaysNeverDuringNightWith0Energy(){
          World world = new World(3);
         world.setNight();
         Location l = new Location(1,1);
-        Racoon racoon = new Racoon();
-        world.setTile(l, racoon);
+        Raccoon raccoon = new Raccoon();
+        world.setTile(l, raccoon);
 
-        racoon.moveAccordingToEnergy(world, 0);
+        raccoon.moveAccordingToEnergy(world, 0);
 
-        assertTrue(world.getTile(l) instanceof Racoon);
+        assertTrue(world.getTile(l) instanceof Raccoon);
     }
     @Test 
     public void raccoonMovesTowardBushCloseToMorning(){
@@ -86,7 +86,7 @@ public class RaccoonTest {
             world.step();
         }
         Bush bush = new Bush();
-        Racoon raccoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Location l = new Location(0,0);
         Location loc = new Location(3,0);
         world.setTile(l, raccoon);
@@ -96,7 +96,7 @@ public class RaccoonTest {
         raccoon.moveAccordingToEnergy(world, 100);
         int newDistance = raccoon.distance(world.getLocation(raccoon), loc);
 
-        assertFalse(world.getTile(l) instanceof Racoon);
+        assertFalse(world.getTile(l) instanceof Raccoon);
         assertTrue(newDistance < startdistance);
     }
     @Test 
@@ -107,7 +107,7 @@ public class RaccoonTest {
             world.step();
         }
         Bush bush = new Bush();
-        Racoon raccoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Location l = new Location(0,0);
         Location loc = new Location(2,0);
         world.setTile(l, raccoon);
@@ -124,7 +124,7 @@ public class RaccoonTest {
         world.setNight();
        
         Bush bush = new Bush();
-        Racoon raccoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Location l = new Location(0,0);
         Location loc = new Location(2,0);
         world.setTile(l, raccoon);
@@ -143,7 +143,7 @@ public class RaccoonTest {
         world.setNight();
         Location l = new Location(0,1);
         Location loc = new Location(0,0);
-        Racoon raccoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Carcass carcass = new Carcass();
         world.setTile(l, raccoon);
         world.setTile(loc, carcass);
@@ -162,7 +162,7 @@ public class RaccoonTest {
         world.setNight();
         Location l = new Location(0,0);
         Location loc = new Location(0,3);
-        Racoon raccoon = new Racoon();
+        Raccoon raccoon = new Raccoon();
         Carcass carcass = new Carcass();
         world.setTile(l, raccoon);
         world.setTile(loc, carcass);
@@ -182,8 +182,8 @@ public class RaccoonTest {
         int bred = 0;
     for (int i = 0; i < 1000; i++) {
         World world = new World(3);
-        Racoon raccoon = new Racoon();
-        Racoon r2 = new Racoon();
+        Raccoon raccoon = new Raccoon();
+        Raccoon r2 = new Raccoon();
         Location l = new Location(0,0);
         Location loc = new Location(0,1);
         world.setTile(l, raccoon);
@@ -207,7 +207,7 @@ public void raccoonHidesInABushThatDies(){
     Location l = new Location(0,0);
     Location loc=new Location(0,1);
     Bush bush = new Bush();
-    Racoon raccoon = new Racoon();
+    Raccoon raccoon = new Raccoon();
     world.setTile(l, bush);
     world.setTile(loc, raccoon);
     bush.age=27;
@@ -219,36 +219,36 @@ public void raccoonHidesInABushThatDies(){
     raccoon.act(world);
     
 
-    assertTrue(world.getTile(l)instanceof Racoon);
+    assertTrue(world.getTile(l)instanceof Raccoon);
 
 }
 
 @Test
-public void racoonDiesAndLeavesACarcass(){
+public void raccoonDiesAndLeavesACarcass(){
     World world = new World(3);
-    Racoon racoon = new Racoon();
+    Raccoon raccoon = new Raccoon();
     Location l = new Location (1,1);
 
-    racoon.age = 40;
+    raccoon.age = 40;
 
-    world.setTile(l,racoon);
+    world.setTile(l,raccoon);
 
-    racoon.act(world);
-    assertTrue(!world.contains(racoon));
+    raccoon.act(world);
+    assertTrue(!world.contains(raccoon));
     assertTrue(world.getTile(l)instanceof SmallCarcass);
 }
 @Test
-public void racoonDiesAndLeavesASmallFungiCarcass(){
+public void raccoonDiesAndLeavesASmallFungiCarcass(){
     World world = new World(3);
-    Racoon racoon = new Racoon();
+    Raccoon raccoon = new Raccoon();
     Location l = new Location (1,1);
 
-    racoon.age = 40;
-    racoon.fungi = true;
-    world.setTile(l,racoon);
-    racoon.act(world);
+    raccoon.age = 40;
+    raccoon.fungi = true;
+    world.setTile(l,raccoon);
+    raccoon.act(world);
 
-    assertTrue(!world.contains(racoon));
+    assertTrue(!world.contains(raccoon));
 
     assertTrue(world.getTile(l)instanceof SmallFungiCarcass);
 }

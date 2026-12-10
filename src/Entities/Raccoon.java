@@ -10,9 +10,9 @@ import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-public class Racoon extends Predator {
+public class Raccoon extends Predator {
     Location bushLocation;   
-       public Racoon(){
+       public Raccoon(){
         super(35, 40, false);
     }
 
@@ -79,7 +79,7 @@ public class Racoon extends Predator {
     void turn(World world){
         Location current =world.getLocation(this);
         world.delete(this);
-        world.setTile(current, new FungiRacoon(this));
+        world.setTile(current, new FungiRaccoon(this));
     }
 
     @Override 
@@ -102,9 +102,9 @@ public class Racoon extends Predator {
      @Override
     Object species(World world){
         if(fungi == false){
-            return new Racoon();
+            return new Raccoon();
         } else {
-            return new FungiRacoon();
+            return new FungiRaccoon();
         }
     }
     @Override
@@ -212,7 +212,7 @@ public class Racoon extends Predator {
              if(new Random().nextInt(100) > 15) return false; 
         List<Location> options = new ArrayList<Location>(area);
         Location next = options.get(new Random().nextInt(options.size()));
-                world.setTile(next, new Racoon());
+                world.setTile(next, new Raccoon());
                 return true;
         }
         return false;

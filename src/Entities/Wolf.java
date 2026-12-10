@@ -138,7 +138,7 @@ boolean isLeader(){
                         avalible.add(o);
                         } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
                             avalible.add(o);
-                            } else if(o instanceof Racoon || o instanceof FungiRacoon){
+                            } else if(o instanceof Raccoon || o instanceof FungiRaccoon){
                                 avalible.add(o);
                                 }
                             
