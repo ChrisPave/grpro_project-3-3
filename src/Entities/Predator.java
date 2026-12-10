@@ -33,7 +33,7 @@ public abstract class Predator extends Animal{
         Set<Location> surrounding = world.getSurroundingTiles(current, radius);
         int best = Integer.MAX_VALUE;
         Object nearest = null;
-        if(targets(world).isEmpty()) return; //No targets 
+        if(targets(world).isEmpty()) return; 
             for (Location l : surrounding) {
                 Object o = world.getTile(l);
                 if(!targets(world).contains(o)){
@@ -65,7 +65,7 @@ public abstract class Predator extends Animal{
         if(target == null) return false; // No targets nearby
         Location current = world.getLocation(this);
         Location targetLocation = world.getLocation(target);
-        if(distance(current, targetLocation) > 1) return false; // Nothing to eat nearby
+        if(distance(current, targetLocation) > 1) return false; 
         if(target instanceof Carcass || target instanceof FungiCarcass){
             super.eat(world, target);
             if(hunger > 15){
@@ -74,7 +74,7 @@ public abstract class Predator extends Animal{
                 hunger = hunger + 20;
             }
             if(target instanceof FungiCarcass){
-                if(fungi == true) return true; // Animal is already turned
+                if(fungi == true) return true; 
                      turn(world); 
                      fungi = true;
                     return true;
@@ -124,7 +124,7 @@ public abstract class Predator extends Animal{
             if(o instanceof Bear){
                 radius = 2;
             } else {
-                radius = world.getSize() * world.getSize();
+                radius = 10;
             }
         }
         return radius;

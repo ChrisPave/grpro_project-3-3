@@ -15,6 +15,9 @@ Plants(int maxAge) {
     }
     @Override
     public void act(World world){
+         if(!world.contains(this)){
+        return;
+    }
         super.act(world);
         spread(world, newObject());
     }
@@ -25,7 +28,7 @@ Plants(int maxAge) {
     for (Location tile : world.getEmptySurroundingTiles(current)) {
         if(!world.containsNonBlocking(tile)){
             world.setTile(tile, newObject);                               
-            return; // only spread to one tile                           
+            return;                         
         }
     }
 }

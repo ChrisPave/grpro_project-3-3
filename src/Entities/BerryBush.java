@@ -20,6 +20,7 @@ public class BerryBush extends Bush {
 
    public  BerryBush(){
         super();
+        this.maxAge=25;
         this.ageSinceLastBerry = 0;
     }
    public  BerryBush(Bush original){
@@ -35,7 +36,8 @@ public class BerryBush extends Bush {
         dropBerries(world);
        }
        if(age>=maxAge){
-        super.die(world);
+        super.act(world);
+        
        }
     }
    @Override 

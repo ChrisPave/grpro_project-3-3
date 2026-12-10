@@ -1,11 +1,11 @@
 50
 bear 1 (5,12)
-wolf 4
-rabbit 10
-carcass fungi 5-8
-cordyceps wolf 4
+wolf 100
+rabbit 100
+carcass fungi 5-100
+cordyceps wolf 10
 cordyceps rabbit 4
-raccoon 4
+raccoon 100
 cordyceps racoon 4
 berry 8
 grass 10

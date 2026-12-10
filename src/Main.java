@@ -55,7 +55,34 @@ public class Main {
         Program p = new Program(size, delay, display_size);
 
         World w = p.getWorld();
+        if(amountOfBears>0 && bearLocation.size() > 0){
+                for(int i = 0; i < amountOfBears; i++){
+                if(amountOfBears>size*size){
+            throw new IllegalArgumentException("Too many bears for this size");
 
+                }
+                Location l = FreeBlockingTiles.randomBlockingTile(w);
+                w.setTile(l, new Bear());
+                
+            }
+            for(Location loc : bearLocation){
+                    w.setTile(loc, new Bear());
+                }
+        } else if(amountOfBears == 0 && bearLocation.size() > 0){
+            for(Location loc : bearLocation){
+                    w.setTile(loc, new Bear());
+                }
+        } else if(amountOfBears > 0 && bearLocation.size() == 0){
+             for(int i = 0; i < amountOfBears; i++){
+                if(amountOfBears>size*size){
+            throw new IllegalArgumentException("Too many bears for this size");
+
+                }
+                Location l = FreeBlockingTiles.randomBlockingTile(w);
+                w.setTile(l, new Bear());
+                
+            }
+        }
         for(int i = 0; i < amountOfFungusCarcasses; i++){
         if(amountOfFungusCarcasses>size *size){
             throw new IllegalArgumentException("Too many carcasses for this size");
@@ -161,34 +188,7 @@ for(int i = 0; i < amountOfBerryBushes; i++){
 
             //If a Bear isn't given a location from the file, it is placed randomly
             //If a Bear IS given a location from the file, place it on said location
-            if(amountOfBears>0 && bearLocation.size() > 0){
-                for(int i = 0; i < amountOfBears; i++){
-                if(amountOfBears>size*size){
-            throw new IllegalArgumentException("Too many bears for this size");
-
-                }
-                Location l = FreeBlockingTiles.randomBlockingTile(w);
-                w.setTile(l, new Bear());
-                
-            }
-            for(Location loc : bearLocation){
-                    w.setTile(loc, new Bear());
-                }
-        } else if(amountOfBears == 0 && bearLocation.size() > 0){
-            for(Location loc : bearLocation){
-                    w.setTile(loc, new Bear());
-                }
-        } else if(amountOfBears > 0 && bearLocation.size() == 0){
-             for(int i = 0; i < amountOfBears; i++){
-                if(amountOfBears>size*size){
-            throw new IllegalArgumentException("Too many bears for this size");
-
-                }
-                Location l = FreeBlockingTiles.randomBlockingTile(w);
-                w.setTile(l, new Bear());
-                
-            }
-        }
+            
             
             
             
