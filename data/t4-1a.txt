@@ -1,0 +1,13 @@
+50
+grass 50
+wolf 10
+cordyceps wolf 2-10
+bear 1 (3,20)
+rabbit 200
+cordyceps rabbit 200
+carcass 10
+carcass fungi 100
+berry 40
+burrow 10
+raccoon 30
+cordyceps raccoon 40-50
