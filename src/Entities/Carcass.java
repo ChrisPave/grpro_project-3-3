@@ -8,7 +8,13 @@ import itumulator.world.World;
 
 public class Carcass extends Carcasses{
 public Carcass(){
+
     super(false);
+    this.age=super.age;
+}
+@Override 
+public void act(World world){
+    super.act(world);
 }
 
 

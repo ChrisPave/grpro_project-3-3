@@ -33,6 +33,7 @@ public abstract class Predator extends Animal{
         Set<Location> surrounding = world.getSurroundingTiles(current, radius);
         int best = Integer.MAX_VALUE;
         Object nearest = null;
+        if(targets(world).isEmpty()) return; //No targets 
             for (Location l : surrounding) {
                 Object o = world.getTile(l);
                 if(!targets(world).contains(o)){

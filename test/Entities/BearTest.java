@@ -106,6 +106,7 @@ public void bearEatBerry() {
         assertTrue(world.getTile(l) instanceof FungiBear);
         assertFalse(world.contains(bear));
     }
+   
 
    
 
@@ -244,8 +245,39 @@ public void bearEatBerry() {
 
         assertFalse(world.getTile(loc) instanceof Bear);
     }
-    //MOVEOUTSIDETERRETORY TEST. BOTH IF HUNGER > 5 and <5
-    //IF BEAR MOVES OUTSIDE TERRETORY, AND GAINS HUNGER TEST
+    @Test 
+    public void bearLeavesCarcassWhenKilled(){
+         World world = new World(3);
+        Location l = new Location(1,1);
+        Location loc = new Location(1,2);
+        Bear x = new Bear();
+        Bear y = new Bear();
+        world.setTile(l, x);
+        world.setTile(loc, y);
+        x.age = 10;
+
+        x.killBear(world);
+
+        assertTrue(world.getTile(loc) instanceof Carcass);
+
+    }
+
+    @Test 
+    public void fungiBearLeavesFungiCarcassWhenKilled(){
+         World world = new World(3);
+        Location l = new Location(1,1);
+        Location loc = new Location(1,2);
+        Bear x = new Bear();
+        Bear y = new FungiBear();
+        world.setTile(l, x);
+        world.setTile(loc, y);
+        x.age = 10;
+
+        x.killBear(world);
+
+        assertTrue(world.getTile(loc) instanceof FungiCarcass);
+    }
+   
 
     @Test 
     public void doesBearHuntTest(){
@@ -253,19 +285,45 @@ public void bearEatBerry() {
         world.setDay();
         Bear bear = new Bear();
         bear.energy=100;
-        Rabbit r = new Rabbit();
+        FungiRabbit r = new FungiRabbit();
         Location bl = new Location(1,1);
         Location rl = new Location(1,3);
         world.setTile(bl, bear);
         world.setTile(rl, r);
         int currentDistance = bear.distance(bl, rl);
+        bear.home=bl;
 
-        bear.act(world);
+        bear.hunt(world, 2);
         Location newBearLocation = world.getLocation(bear);
 
         assertTrue(bear.distance(newBearLocation, rl) < currentDistance);
 
 
+    }
+    @Test 
+    public void bearLeavesCarcassWhenDying(){
+        World world = new World(1);
+        Location l = new Location(0,0);
+        Bear bear = new Bear();
+        world.setTile(l, bear);
+        bear.hunger=0;
+
+        bear.act(world);
+        Object o = world.getTile(l);
+
+        assertTrue(o instanceof Carcass);
+    }
+    @Test public void fungiBearLeavesFungiCarcassWhenDying(){
+         World world = new World(1);
+        Location l = new Location(0,0);
+        Bear bear = new FungiBear();
+        world.setTile(l, bear);
+        bear.hunger=0;
+
+        bear.act(world);
+        Object o = world.getTile(l);
+
+        assertTrue(o instanceof FungiCarcass);
     }
 }
 

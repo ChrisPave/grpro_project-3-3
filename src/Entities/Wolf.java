@@ -112,7 +112,9 @@ boolean isLeader(){
                         avalible.add(o);
                         } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
                             avalible.add(o);
-                        }
+                            } else if(o instanceof Racoon){
+                                avalible.add(o);
+                            }
                             
         }
         return avalible;
@@ -175,7 +177,7 @@ public void moveAccordingToEnergy(World world, int energy) {
             int best = Integer.MAX_VALUE;
             for (Location l : area) {
                 Object o = world.getTile(l);
-                if (o instanceof Carcass || o instanceof SmallCarcass || o instanceof FungiCarcass || o instanceof SmallFungiCarcass || o instanceof Rabbit || (hunger <= 15 && o instanceof Bear)) {
+                if (o instanceof Carcass || o instanceof SmallCarcass || o instanceof FungiCarcass || o instanceof SmallFungiCarcass || o instanceof Rabbit || o instanceof Racoon || (hunger <= 15 && o instanceof Bear)) {
                     int d = distance(l, current);
                     if (d < best) {
                         best = d;

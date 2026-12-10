@@ -2,6 +2,7 @@
 import org.junit.jupiter.api.Test;
 
 import Entities.Bear;
+import Entities.FungiCarcass;
 import Entities.Grass;
 import Entities.Hole;
 import Entities.Pack;
@@ -148,6 +149,23 @@ public void BearCanBePlacedOnSetTileTest(){
     }
     Object o = world.getTile(l);
     assertTrue(o instanceof Bear);
+}
+@Test 
+public void carcassesCanBeLoadedWithFungi(){
+    World world = new World(1);
+    Location loc = new Location(0,0);
+    int amountOfFungusCarcasses =1;
+     for(int i = 0; i < amountOfFungusCarcasses; i++){
+        if(amountOfFungusCarcasses>world.getSize() *world.getSize()){
+            throw new IllegalArgumentException("Too many carcasses for this size");
+        }
+            Location l = FreeBlockingTiles.randomBlockingTile(world);
+            if(l!=null){
+                world.setTile(l, new FungiCarcass());
+            }
+            }
+          
+            assertTrue( world.getTile(loc) instanceof FungiCarcass);
 }
 
 }

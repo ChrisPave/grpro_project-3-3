@@ -63,9 +63,14 @@ public Bear(){
                         avalible.add(o);
                         } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
                             avalible.add(o);
-                        } else if(o instanceof BerryBush);
-                            
-        }
+                             } else if(o instanceof BerryBush){
+                                avalible.add(o);
+                                } else if(o instanceof Racoon){
+                                    avalible.add(o);
+                                }
+                             
+                                
+        } 
         return avalible;
 
     }
@@ -99,7 +104,9 @@ public Bear(){
                             return o;
                             } else if(o instanceof BerryBush){
                                 return o;
-                    } 
+                                } else if(o instanceof Racoon){
+                                    return o;
+                                } 
                 }
                 return null;
     }
@@ -109,8 +116,9 @@ public Bear(){
     void moveTowardsTarget(World world, Object target) {
         //Bear is not allowed to leave terretory
         //If the bear is close to dying, it may leave it's terretory
+        if(target == null) return; // No targets
        Location targetLocation = world.getLocation(target);
-        if(distance(home, targetLocation) > 1 ) return;  
+        if(distance(home, targetLocation) > 2 ) return;  //Out of reach
         super.moveTowardsTarget(world, target);
     }
    
@@ -144,9 +152,14 @@ public void moveAccordingToEnergy(World world, int energy) {
         Set<Location> area = world.getSurroundingTiles(current);
         
         for(Location loc: area){
-           if(world.getTile(loc) instanceof Bear){
+           if(world.getTile(loc) instanceof Bear || world.getTile(loc) instanceof FungiBear){
+            Object o = world.getTile(loc);
            world.delete(world.getTile(loc));
-          
+          if(o instanceof FungiBear){
+            world.setTile(loc, new FungiCarcass());
+          } else {
+            world.setTile(loc, new Carcass());
+          }
            return;
         } 
     }

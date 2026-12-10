@@ -31,6 +31,7 @@ public abstract class Animal extends Entities{
         if(!world.isOnTile(this)){
             return;
         } else {
+             updateEnergy(world);
             moveAccordingToEnergy(world, energy);
         }
        
@@ -45,7 +46,7 @@ public abstract class Animal extends Entities{
           
        
       
-        updateEnergy(world);
+       
       Object species = species(world);
         die(world, species);
       
