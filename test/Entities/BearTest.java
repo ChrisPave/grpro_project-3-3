@@ -40,7 +40,7 @@ public void bearEatSmallCarcass() {
     bear.eat(world, carcass);
 
     // Assert
-    assertEquals(25, bear.hunger);
+    assertEquals(15, bear.hunger);
     assertFalse(world.contains(carcass));
 }
 @Test
@@ -311,7 +311,6 @@ public void bearEatBerry() {
 
         bear.act(world);
         Object o = world.getTile(l);
-
         assertTrue(o instanceof Carcass);
     }
     @Test public void fungiBearLeavesFungiCarcassWhenDying(){
@@ -326,9 +325,46 @@ public void bearEatBerry() {
 
         assertTrue(o instanceof FungiCarcass);
     }
-    
+    @Test
+    public void twoFungiBearsBreedAndMakeANewFungiBear(){
+        World world = new World(5);
+        Location l = new Location(2,2);
+        Location ll = new Location(2,3);
+        Location lll = new Location(3,3);
+        FungiBear a = new FungiBear();
+        FungiBear b = new FungiBear();
+        
+        a.home=l;
+        b.home=l;
+        a.mateRecently = 5;
+        b.mateRecently = 5;
+        a.age = 16;
+        b.age = 16;
+        world.setTile(ll, a);
+        world.setTile(lll, b);
+        boolean bred = false;
+        for(int i = 0; i < 200 && !bred; i++){
+            bred = a.breed(world, a.species(world));
+        }
+        assertTrue(bred);
+
+        Object newFungiBear = null;
+        for(Object o : world.getEntities().keySet()){
+            if(o != a && o != b){
+                newFungiBear = o;
+            }
+        }
+        assertNotNull(newFungiBear);
+        assertTrue(newFungiBear instanceof FungiBear);
+        assertEquals(3, world.getEntities().size());
+    }
 
 
 
-}
+
+    }
+
+
+
+
 

@@ -177,50 +177,55 @@ public class RaccoonTest {
 
     }
 
-      @Test
-    public void doRaccoonsBreedTest(){
-        int bred = 0;
+     @Test
+public void doRaccoonsBreedTest(){
+    int bred = 0;
     for (int i = 0; i < 1000; i++) {
         World world = new World(3);
+        world.setNight();
         Raccoon raccoon = new Raccoon();
         Raccoon r2 = new Raccoon();
-        Location l = new Location(0,0);
-        Location loc = new Location(0,1);
-        world.setTile(l, raccoon);
-        world.setTile(loc, r2);
-        raccoon.breed(world, r2);
-        if (world.getEntities().size() == 2) {   
+        world.setTile(new Location(0,0), raccoon);
+        world.setTile(new Location(0,1), r2);
+        raccoon.breed(world, raccoon.species(world));
+        if (world.getEntities().size() == 3) { 
             bred++;
         }
     }
-  
-    assertTrue(bred > 120 && bred < 500);
+    assertTrue(bred > 100 && bred < 220);
 }
-@Test 
+  
+
+
+@Test
 public void raccoonHidesInABushThatDies(){
+    // Arrange: en vaskebjørn ligger gemt i en gammel busk, om dagen
     World world = new World(3);
-    world.isNight();
-    for(int i = 0; i<6; i++){
-        world.step();
-    }
-    int x=0;
-    Location l = new Location(0,0);
-    Location loc=new Location(0,1);
+    Location bushTile = new Location(0,0);
+    Location startTile = new Location(0,1);
     Bush bush = new Bush();
     Raccoon raccoon = new Raccoon();
-    world.setTile(l, bush);
-    world.setTile(loc, raccoon);
-    bush.age=27;
+    world.setTile(bushTile, bush);
+    world.setTile(startTile, raccoon);
+    raccoon.bushLocation = bushTile;
+    world.remove(raccoon);
+    bush.age = 27;
 
-    raccoon.bushLocation = l;
-    raccoon.act(world);
-    //raccoon.flee(world);
+    // Tjek at opstillingen er rigtig
+    assertTrue(world.isDay());
+    assertTrue(world.contains(raccoon));
+    assertFalse(world.isOnTile(raccoon));
+
     bush.act(world);
+    assertFalse(world.contains(bush));
+    assertTrue(world.isTileEmpty(bushTile));
+
     raccoon.act(world);
-    
 
-    assertTrue(world.getTile(l)instanceof Raccoon);
-
+    assertTrue(world.contains(raccoon));
+    assertTrue(world.isOnTile(raccoon));
+    assertEquals(bushTile, world.getLocation(raccoon));
+    assertNull(raccoon.bushLocation);
 }
 
 @Test

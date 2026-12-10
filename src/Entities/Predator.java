@@ -52,7 +52,7 @@ public abstract class Predator extends Animal{
                 if(distance(current, nearestLocation) > 1){
                     moveTowardsTarget(world, nearest);
                 } else {
-                    super.eat(world, nearest);
+                    eat(world, nearest);
                 }
             }
             
@@ -66,27 +66,27 @@ public abstract class Predator extends Animal{
         Location current = world.getLocation(this);
         Location targetLocation = world.getLocation(target);
         if(distance(current, targetLocation) > 1) return false; 
-        if(target instanceof Carcass || target instanceof FungiCarcass){
+        if(target instanceof SmallCarcass || target instanceof SmallFungiCarcass){
             super.eat(world, target);
-            if(hunger > 15){
+            if(hunger > 25){
                 hunger = 35;
             } else {
-                hunger = hunger + 20;
+                hunger = hunger + 10;
             }
-            if(target instanceof FungiCarcass){
+            if(target instanceof SmallFungiCarcass){
                 if(fungi == true) return true; 
                      turn(world); 
                      fungi = true;
                     return true;
             }
-        } else if(target instanceof SmallCarcass || target instanceof SmallFungiCarcass){
+        } else if(target instanceof Carcass || target instanceof FungiCarcass){
             super.eat(world, target);
-            if(hunger > 25){
+            if(hunger > 15){
                 hunger = 35;
             } else {
-                hunger = hunger +10;
+                hunger = hunger +20;
             }
-            if(target instanceof SmallFungiCarcass){
+            if(target instanceof FungiCarcass){
                 if(fungi==true) return true; 
                 turn(world);
                 fungi=true;

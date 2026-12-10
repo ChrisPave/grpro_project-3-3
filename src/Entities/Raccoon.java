@@ -26,7 +26,8 @@ public class Raccoon extends Predator {
                 reappear(world);
             }
             return;
-        } else if(!world.contains(this)&& isBush(world.getTile(bushLocation))==false){
+        } else if(!world.isOnTile(this) && bushLocation != null && world.isTileEmpty(bushLocation)){
+            
             world.setTile(bushLocation, this);
             bushLocation = null;
             return;

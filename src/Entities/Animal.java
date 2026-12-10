@@ -33,14 +33,15 @@ public abstract class Animal extends Entities{
         } else {
              Object target = findTarget(world);
              Object species = species(world);
-             updateEnergy(world);
+             updateEnergy(world);   
 
-             eat(world, target);
+            boolean ate = eat(world, target); 
         if(!world.contains(this) || !world.isOnTile(this)) return;
             breed(world, species);
         if(!world.contains(this) || !world.isOnTile(this)) return;
+            if(!ate){ 
             moveAccordingToEnergy(world, energy);
-            
+            }
               hunger--;
             if(!world.contains(this) || !world.isOnTile(this)) return;
             die(world, species);
@@ -171,16 +172,23 @@ public abstract class Animal extends Entities{
                     world.setTile(l, new Carcass());
                 }
                 
-}
-            else if(target instanceof Rabbit || target instanceof FungiRabbit){
+
+            }else if(target instanceof Rabbit || target instanceof FungiRabbit){
                 if(target instanceof FungiRabbit){
-                    world.setTile(l,new SmallCarcass());
+                    world.setTile(l,new SmallFungiCarcass());
                 } else {
                     world.setTile(l, new SmallCarcass());
                 }
-            } else {
+            } else if(target instanceof Raccoon || target instanceof FungiRaccoon){
+                if(target instanceof FungiRaccoon){
+                    world.setTile(l, new SmallFungiCarcass());
+                } else { 
+                    world.setTile(l, new SmallCarcass());
+                }
+
                 return true;
             }
+
         }
         return true;
     }
