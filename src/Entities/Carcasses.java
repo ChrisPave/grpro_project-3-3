@@ -5,21 +5,23 @@ import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-public abstract class Carcasses implements Actor, DynamicDisplayInformationProvider {
+public abstract class Carcasses extends Entities {
     boolean fungi;
-    int age = 0;
     public Carcasses(boolean fungi){
+        super(0);
+        
         this.fungi=fungi;
     }
 
     public void act(World world){
-
-        age++;
-        dissapear(world);
-
+        super.act(world);
+        
     }
 
- 
+    @Override
+    public void die(World world){
+    dissapear(world);
+    }
 
 void dissapear(World world){
     if(fungi == true){
