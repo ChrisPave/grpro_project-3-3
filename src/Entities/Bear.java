@@ -183,9 +183,16 @@ public void moveAccordingToEnergy(World world, int energy) {
             
                 List<Location> options = new ArrayList<>(area);
                 Location next = options.get(new Random().nextInt(options.size()));
-                world.setTile(next, new Bear());
+                if(fungi == true){
+                world.setTile(next, new FungiBear());
                 mateRecently = 0; 
                 return true;
+                } else {
+                     world.setTile(next, new Bear());
+                    mateRecently = 0; 
+                    return true;
+                }
+                
             } else {
                 killBear(world);
                 return true;
