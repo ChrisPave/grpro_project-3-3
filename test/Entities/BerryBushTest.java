@@ -13,13 +13,10 @@ public class BerryBushTest{
         Location l = new Location(0,0);
         Bush bush = new Bush();
         world.setTile(l, bush);
+        bush.ageSinceLastBerry = 5;
 
-        for(int i = 0; i< 8; i++){
-            bush.incrementAge(world);
-            bush.ageSinceLastBerry++;
-            bush.growBerries(world);
-            
-        }
+        bush.act(world);
+       
         Object o = world.getTile(l);
         assertTrue(o instanceof Bush);
         
@@ -30,13 +27,10 @@ public class BerryBushTest{
         Location l = new Location(0,0);
         Bush bush = new Bush();
         world.setTile(l, bush);
+        bush.age=0;
+        bush.ageSinceLastBerry=10;
 
-        for(int i = 0; i< 10; i++){
-            bush.incrementAge(world);
-            bush.ageSinceLastBerry++;
-            bush.growBerries(world);
-            
-        }
+        bush.changeBerries(world);
         Object o = world.getTile(l);
         assertTrue(o instanceof BerryBush);
     }
