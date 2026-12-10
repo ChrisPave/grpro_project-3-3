@@ -23,7 +23,7 @@ public class Raccoon extends Predator {
         age++;
         if (!world.isOnTile(this) && isBush(world.getTile(bushLocation))) {
             int time = world.getCurrentTime();
-            if (time >= 10 && time <= 17) {
+            if (time >= 10 && time <= 15) {
                 reappear(world);
             }
             return;
@@ -42,19 +42,13 @@ public class Raccoon extends Predator {
     @Override
     public void moveAccordingToEnergy(World world, int energy) {
         if (world.isDay()){
-            
+            if(isInDanger(world)) return;
+            flee(world);
             return;
-        } 
-
-        if (isPredatorNearby(world) && distance(world.getLocation(this), jump(world))>1) {
-            Location current = world.getLocation(this);
-            Location safe = jump(world);
-            if (safe != null && !safe.equals(current)) {
-                world.move(this, safe); 
-                return;
             }
-        }
+            if(isInDanger(world)) return; 
         int time = world.getCurrentTime();
+
         if (time <= 15) {
             if (!targets(world).isEmpty()) {
                 super.hunt(world, 10);
@@ -66,7 +60,9 @@ public class Raccoon extends Predator {
         } else { 
             flee(world);
         }
-    }
+        }
+    
+
 
     boolean isPredatorNearby(World world){
          Location current = world.getLocation(this);
@@ -78,6 +74,17 @@ public class Raccoon extends Predator {
        }
         }
             return false;
+    }
+     boolean isInDanger(World world){
+        if (isPredatorNearby(world) && distance(world.getLocation(this), jump(world)) > 1) {
+            Location current = world.getLocation(this);
+            Location safe = jump(world);
+            if (safe != null && !safe.equals(current)) {
+                world.move(this, safe);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override 
