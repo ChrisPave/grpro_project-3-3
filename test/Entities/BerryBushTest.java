@@ -53,4 +53,16 @@ public class BerryBushTest{
         assertFalse(world.getTile(l) instanceof BerryBush);
         assertTrue(world.getTile(l)instanceof Bush);
     }
+    @Test 
+    public void doBushesDie(){
+        World world = new World(1);
+        Location l = new Location(0,0);
+        Bush bush = new Bush();
+        world.setTile(l, bush);
+        bush.age=25;
+
+        bush.act(world);
+
+        assertFalse(world.getTile(l)instanceof Bush);
+    }
 }

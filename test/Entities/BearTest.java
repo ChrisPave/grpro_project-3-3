@@ -8,7 +8,7 @@ import itumulator.world.World;
 import itumulator.world.Location;
 public class BearTest {
   
-        @Test
+        @RepeatedTest(100)
 public void bearEatCarcass() {
     // Arrange
     World world = new World(3);
@@ -19,10 +19,11 @@ public void bearEatCarcass() {
     bear.hunger = 5;
 
     // Act
-    bear.eat(world, carcass);
+    //bear.eat(world, carcass);
+    bear.act(world);
 
     // Assert
-    assertEquals(25, bear.hunger);
+    assertEquals(24, bear.hunger);
     assertFalse(world.contains(carcass));
 }
 @Test

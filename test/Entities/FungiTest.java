@@ -50,5 +50,7 @@ public class FungiTest {
         assertTrue(world.getTile(loc) instanceof FungiCarcass);
     
     }
+
+   
     
 }

@@ -13,7 +13,7 @@ import itumulator.world.World;
 public class Racoon extends Predator {
     Location bushLocation;   
        public Racoon(){
-        super(20, 40, false);
+        super(35, 40, false);
     }
 
     // A raccoon hiding in its bush is not on a tile, so Animal.act() would skip it forever.
@@ -21,14 +21,20 @@ public class Racoon extends Predator {
     @Override
     public void act(World world) {
         if (!world.contains(this)) return;
-        if (!world.isOnTile(this)) {
+        if (!world.isOnTile(this) && isBush(world.getTile(bushLocation))) {
             int time = world.getCurrentTime();
             if (time >= 10 && time <= 17) {
                 reappear(world);           // night: leave the bush (retries if there is no room)
             }
             return;                        // still hiding
+        } else if(!world.contains(this)&& isBush(world.getTile(bushLocation))==false){
+            world.setTile(bushLocation, this);
+            bushLocation = null;
+            return;
+        } else {
+            super.act(world);
         }
-        super.act(world);
+       
     }
 
     // Time: 0-9 is day, 10-19 is night (the clock never reaches 20)
@@ -49,8 +55,10 @@ public class Racoon extends Predator {
         if (time <= 15) {                          // night 10-17: hunt or walk around
             if (!targets(world).isEmpty()) {
                 super.hunt(world, world.getSize() * world.getSize());
+                return;
             } else {
-                super.moveAccordingToEnergy(world, energy);   // nothing to eat: walk around
+                super.moveAccordingToEnergy(world, energy); 
+                return;  // nothing to eat: walk around
             }
         } else {                                   // night 18-19: go home to the bush and hide
             flee(world);
@@ -79,7 +87,7 @@ public class Racoon extends Predator {
     @Override 
     List<Object> targets(World world){
         Location current = world.getLocation(this);
-        Set<Location> surrounding = world.getSurroundingTiles(current, 2);
+        Set<Location> surrounding = world.getSurroundingTiles(current, world.getSize()*world.getSize());
         List<Object> avalible = new ArrayList<Object>();
         for(Location loc : surrounding){
             Object o = world.getTile(loc);
@@ -194,6 +202,20 @@ public class Racoon extends Predator {
            
         }
         return null;
+    }
+    
+    @Override
+    boolean breed(World world, Object species) {
+       Location current = world.getLocation(this);
+        Set<Location> area = world.getEmptySurroundingTiles(current);
+        if(area.isEmpty()) return false; //No room for baby
+        if(super.breed(world, species)==true);
+        if(new Random().nextInt(100) <= 15) return false; //Chance failed
+        List<Location> options = new ArrayList<Location>(area);
+        Location next = options.get(new Random().nextInt(options.size()));
+                world.setTile(next, new Racoon());
+                
+                return true;
     }
     @Override
     public DisplayInformation getInformation() {

@@ -19,12 +19,14 @@ public class Bush extends Plants {
     }
     Bush(BerryBush original){
         super(original.maxAge);
-        this.ageSinceLastBerry = original.ageSinceLastBerry;
+        this.ageSinceLastBerry = 0;
+        this.age=original.age;
     }
     @Override
     public  void act(World world){
         ageSinceLastBerry++;
         super.act(world);
+        die(world);
         if(ageSinceLastBerry >= 10 ){
                 growBerries(world);
                 ageSinceLastBerry = 0;

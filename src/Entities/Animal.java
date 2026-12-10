@@ -31,24 +31,21 @@ public abstract class Animal extends Entities{
         if(!world.isOnTile(this)){
             return;
         } else {
+             Object target = findTarget(world);
+             Object species = species(world);
              updateEnergy(world);
+              eat(world, target);
+              breed(world, species);
             moveAccordingToEnergy(world, energy);
-        }
-       
-        if(world.isOnTile(this)){
-            Object species = species(world);
-           breed(world, species);
-           Object target = findTarget(world);
-            eat(world, target);
-            if(!world.contains(this)) return;
-            hunger--;
+            
+              hunger--;
         }
           
        
       
        
-      Object species = species(world);
-        die(world, species);
+      
+       
       
         
         

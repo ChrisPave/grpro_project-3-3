@@ -14,7 +14,7 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 //Methods: spread(), dropBerries()
 
 public class BerryBush extends Bush {
-    public int ageSinceLastBerry;
+  
 
 
 
@@ -25,7 +25,8 @@ public class BerryBush extends Bush {
    public  BerryBush(Bush original){
         super();
         this.maxAge=original.maxAge;
-        this.ageSinceLastBerry = original.ageSinceLastBerry;
+        this.ageSinceLastBerry = 0;
+        this.age=original.age;
     }
     @Override 
     public void act(World world){
