@@ -30,14 +30,7 @@ public class Fungi extends Plants {
         List<Location> surrounding = new ArrayList<Location>(area);
     for (Location tile : surrounding) {
         Object o = world.getTile(tile);
-        if(!(o instanceof Carcass || o instanceof SmallCarcass)){                              
-            //do nothing                           
-        } else if(o instanceof Carcass){
-            world.delete(o);
-            world.setTile(tile, new FungiCarcass());
-            age = 0;
-            return;
-        } else {
+        if(o instanceof SmallCarcass){
             world.delete(o);
             world.setTile(tile, new SmallFungiCarcass());
             if(age < 5){
@@ -46,10 +39,16 @@ public class Fungi extends Plants {
                 age = age - 5;
             }
             return;
-            
+        } else if(o instanceof Carcass){
+            world.delete(o);
+            world.setTile(tile, new FungiCarcass());
+            age = 0;
+            return;
         }
     }
 }
+    
+
 @Override 
 Object newObject(){
     return this;
