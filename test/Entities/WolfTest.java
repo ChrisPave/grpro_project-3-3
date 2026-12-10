@@ -1,11 +1,16 @@
 package Entities;
 import org.junit.jupiter.api.Test;
+
+import helpers.FreeBlockingTiles;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import helpers.ScannerHelper;
 
 import org.junit.jupiter.api.RepeatedTest;
 
@@ -394,7 +399,50 @@ public void wolfGoesHuntingAndEatsRaccoon(){
         assertTrue(newWolf instanceof FungiWolf);
         assertEquals(3, world.getEntities().size());
     }
+    
+    
+       @Test
+    public void wolvesFromSameLineAreInSamePack(){
+        World world = new World(10);
+        ArrayList<Integer> wolfLines = new ArrayList<>();
+        wolfLines.add(3);
+        wolfLines.add(2);
+        ArrayList<Pack> packs = new ArrayList<>();
+
+        
+        for(int amount : wolfLines){
+            Pack pack = new Pack();
+            packs.add(pack);
+            for(int i = 0; i < amount; i++){
+                Location l = FreeBlockingTiles.randomBlockingTile(world);
+                world.setTile(l, new Wolf(pack));
+            }
+        }
+
+        
+        int wolvesInPack1 = 0;
+        int wolvesInPack2 = 0;
+        for(Object o : world.getEntities().keySet()){
+            if(o instanceof Wolf){
+                Wolf wolf = (Wolf) o;
+                if(wolf.pack == packs.get(0)){
+                    wolvesInPack1++;
+                } else if(wolf.pack == packs.get(1)){
+                    wolvesInPack2++;
+                }
+            }
+        }
+
+        assertEquals(3, wolvesInPack1);
+        assertEquals(2, wolvesInPack2);
+        assertNotSame(packs.get(0), packs.get(1));
     }
+}
+      
+       
+
+
+    
 
 
 
