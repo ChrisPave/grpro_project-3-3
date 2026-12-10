@@ -1,0 +1,6 @@
+5
+cordyceps wolf 1
+cordyceps racoon 3
+racoon 5
+bush 3
+bear 1 (2,5)

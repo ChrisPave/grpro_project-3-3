@@ -1,0 +1,6 @@
+20
+bear 5
+wolf 6
+rabbit 9
+burrow 10
+grass 2
