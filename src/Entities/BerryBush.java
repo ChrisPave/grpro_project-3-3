@@ -23,7 +23,10 @@ public class BerryBush extends Bush {
         this.maxAge=25;
         this.ageSinceLastBerry = 0;
     }
-    //* bruges når en busk gror bær. Bærbusken husker den originale busks felter */
+    /** konstruktør bestemmer buskens felter. Bruges når en busk gror bær
+     * Busken overtager originalbuskens felter
+     * @Param Original-busken. Den som gror bærene
+     */
    public  BerryBush(Bush original){
         super();
         this.maxAge=original.maxAge;
