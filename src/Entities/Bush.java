@@ -26,7 +26,7 @@ public class Bush extends Plants {
     public  void act(World world){
         ageSinceLastBerry++;
         super.act(world);
-        die(world);
+        if(!world.contains(this)) return;
         if(ageSinceLastBerry >= 10 ){
                 growBerries(world);
                 ageSinceLastBerry = 0;

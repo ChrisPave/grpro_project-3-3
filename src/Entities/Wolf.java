@@ -79,16 +79,28 @@ void updateEnergy(World world){
    
 @Override
 boolean eat(World world, Object target){
-    int before = hunger;                     
-    boolean ate = super.eat(world, target);  
-    int gained = hunger - before;
-    if(gained > 0){
+    if(target == null) return false;
+    boolean ate = super.eat(world, target);
+    if(world.contains(target)){
+        return ate;
+    }
+    if(target instanceof SmallCarcass || target instanceof SmallFungiCarcass){
         for(Wolf w : pack.getWolves()){
             if(w != this){
                 if(w.hunger >= 25){
                     w.hunger = 35;
                 } else {
                     w.hunger = w.hunger + 10;
+                }
+            }
+        }
+    } else if(target instanceof Carcass || target instanceof FungiCarcass){
+        for(Wolf w : pack.getWolves()){
+            if(w != this){
+                if(w.hunger >= 15){
+                    w.hunger = 35;
+                } else {
+                    w.hunger = w.hunger + 20;
                 }
             }
         }
