@@ -89,18 +89,14 @@ boolean isLeader(){
 }
 @Override
  Object species(World world){
-        if(fungi == false){
-            return new Wolf(pack);
-        } else {
-            return new FungiWolf(pack);
-        }
+        return this;
     }
     
 
    @Override 
     List<Object> targets(World world){
         Location current = world.getLocation(this);
-        Set<Location> surrounding = world.getSurroundingTiles(current, 2);
+        Set<Location> surrounding = world.getSurroundingTiles(current, 10);
         List<Object> avalible = new ArrayList<Object>();
         for(Location loc : surrounding){
             Object o = world.getTile(loc);
@@ -112,7 +108,9 @@ boolean isLeader(){
                         avalible.add(o);
                         } else if(o instanceof SmallCarcass || o instanceof SmallFungiCarcass){
                             avalible.add(o);
-                        }
+                            } else if(o instanceof Racoon || o instanceof FungiRacoon){
+                                avalible.add(o);
+                                }
                             
         }
         return avalible;
