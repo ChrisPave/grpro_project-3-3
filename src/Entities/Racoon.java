@@ -85,7 +85,7 @@ public class Racoon extends Predator {
     @Override 
     List<Object> targets(World world){
         Location current = world.getLocation(this);
-        Set<Location> surrounding = world.getSurroundingTiles(current, world.getSize()*world.getSize());
+        Set<Location> surrounding = world.getSurroundingTiles(current, 10);
         List<Object> avalible = new ArrayList<Object>();
         for(Location loc : surrounding){
             Object o = world.getTile(loc);
@@ -145,7 +145,7 @@ public class Racoon extends Predator {
     boolean isBush(Object o){
         return o instanceof Bush || o instanceof BerryBush;
     }
-
+    
     Location findNearestBush(World world, Location current){
         Location nearest = null;
         int best = Integer.MAX_VALUE;
@@ -209,7 +209,7 @@ public class Racoon extends Predator {
         Set<Location> area = world.getEmptySurroundingTiles(current);
         if(area.isEmpty()) return false;
         if(super.breed(world, species)==true){
-             if(new Random().nextInt(100) <= 15) return false; 
+             if(new Random().nextInt(100) > 15) return false; 
         List<Location> options = new ArrayList<Location>(area);
         Location next = options.get(new Random().nextInt(options.size()));
                 world.setTile(next, new Racoon());

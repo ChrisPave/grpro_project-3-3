@@ -19,10 +19,12 @@ public class Fungi extends Plants {
     }
   @Override 
   public void act(World world){
-    super.act(world);
+    incrementAge(world); 
     spread(world, newObject());
-    
+    die(world);
   }
+    
+  
    
     @Override
      void spread(World world, Object newObject){  
