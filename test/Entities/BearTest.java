@@ -326,5 +326,9 @@ public void bearEatBerry() {
 
         assertTrue(o instanceof FungiCarcass);
     }
+    
+
+
+
 }
 

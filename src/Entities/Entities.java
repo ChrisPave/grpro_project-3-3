@@ -19,7 +19,7 @@ abstract class Entities implements Actor, DynamicDisplayInformationProvider {
 
     public Entities(int maxAge) {
         this.maxAge = maxAge;
-        
+         
     }
     
 
