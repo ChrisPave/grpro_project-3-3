@@ -29,12 +29,12 @@ public class Rabbit extends Animal {
    
     @Override
     public void act(World world) {
-          
+        age++;
         if(!world.isOnTile(this) && world.getCurrentTime() == 0){
             reappear(world);
         }
         
-         super.act(world);
+        super.act(world);
        if(!world.contains(this)|| !world.isOnTile(this)){
         return;
        }
@@ -190,6 +190,7 @@ boolean breed(World world, Object species){
    if(world.isDay() && world.isOnTile(this)){
          Location current = world.getLocation(this);
         Set<Location> area = world.getEmptySurroundingTiles(current);
+        if(area.isEmpty()) return false;
         if(new Random().nextInt(100) < 15) { // 15% chance to breed
         if(super.breed(world, species)== true) {
             if(age >5){
@@ -254,26 +255,29 @@ boolean eat(World world, Object target){
    
 
 
-//Rabbits reappear on the map
-//If another blocking object is on the tile, the rabbit tries to find an empty tile, and dig an exit there
-//The new hole becomes the rabbits hole
+
 void reappear(World world){
-    if(!world.isOnTile(this)){
-        Location holeLocation = world.getLocation(myHole);
-        if(world.isTileEmpty(holeLocation)==true){
-            world.setTile(holeLocation, this);
-        } else {
-              Location newHole = FreeNonBlockingTiles.randomNonBlockingTile(world);
-            while(world.isTileEmpty(newHole)==false){
-            newHole = FreeNonBlockingTiles.randomNonBlockingTile(world);
-        }
-         myHole = new Hole(this);
-        world.setTile(newHole, myHole);
-        world.setTile(newHole, this);
-        
+    if(world.isOnTile(this)) return;
+    Location holeLocation = world.getLocation(myHole);
+    if(world.isTileEmpty(holeLocation)){
+        world.setTile(holeLocation, this); 
+        return;
     }
-}
+    
+    List<Location> options = new ArrayList<>();
+    for(Location tile : FreeNonBlockingTiles.getFreeTiles(world)){
+        if(world.isTileEmpty(tile)){
+            options.add(tile);
         }
+    }
+    if(options.isEmpty()) return;
+    Location newHole = options.get(new Random().nextInt(options.size()));
+    myHole.owner = null; 
+    myHole = new Hole(this);
+    world.setTile(newHole, myHole);
+    world.setTile(newHole, this);
+}
+
     
          
      

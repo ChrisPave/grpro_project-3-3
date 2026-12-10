@@ -66,25 +66,23 @@ public class ScannerHelper {
     return result;//alle linjer læst = return.
 }
    
-    public int amountOf(String type) {
+     public int amountOf(String type) {
+        int total = 0;
         for (int i = 1; i < lines.size(); i++) {
-            String[] parts = lines.get(i).split("\\s+");  
+            String[] parts = lines.get(i).split("\\s+");
             if (parts[0].equals(type) && parts.length < 3) {
                 String amount = parts[1];
-                if (amount.contains("-")) {                
+                if (amount.contains("-")) {
                     String[] bounds = amount.split("-");
                     int lower = Integer.parseInt(bounds[0]);
                     int upper = Integer.parseInt(bounds[1]);
-                    return r.nextInt(lower, upper + 1);
+                    total = total + r.nextInt(lower, upper + 1);
+                } else {
+                    total = total + Integer.parseInt(amount);
                 }
-
-
-                return Integer.parseInt(amount);          
             }
-
-
         }
-        return 0;  
+        return total;
     }
     // One amount per line with this type. "wolf 4" twice → [4, 4]
     public ArrayList<Integer> amountsOf(String type) {

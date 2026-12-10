@@ -15,7 +15,7 @@ public class FungiRabbit extends Rabbit {
        super();
        this.fungi = true; 
     }
-    Hole myHole;
+    
     public FungiRabbit(Rabbit original){
         this();
         this.hunger = original.hunger;
