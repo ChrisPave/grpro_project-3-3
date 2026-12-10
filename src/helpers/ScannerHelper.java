@@ -18,7 +18,7 @@ public class ScannerHelper {
     public ScannerHelper(String path) throws FileNotFoundException {
         Scanner scanner = new Scanner(new File(path));
         while (scanner.hasNextLine()) {
-            String line = scanner.nextLine().trim();
+            String line = scanner.nextLine().trim().toLowerCase();
             if (!line.isEmpty()) lines.add(line);
         }
         scanner.close();

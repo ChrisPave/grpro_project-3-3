@@ -2,5 +2,5 @@
 cordyceps wolf 1
 cordyceps raccoon 3
 raccoon 5
-bush 3
-bear 1 (2,5)
+berry 3
+bear 1 (2,4)

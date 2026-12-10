@@ -313,31 +313,31 @@ public void wolfGoesHuntingAndEatsRaccoon(){
         assertEquals(new Location(7,7), world.getLocation(wolf)); 
     }
 
-    @Test
+   @Test
     public void wolfFightsWolfFromOtherPack(){
         World world = new World(2);
         Pack a = new Pack();
         Pack b = new Pack();
         Wolf aa = new Wolf(a);
-        Wolf  bb = new Wolf(b);
+        Wolf bb = new Wolf(b);
 
-        world.setTile(new Location(1,1),aa);
+        world.setTile(new Location(1,1), aa);
         world.setTile(new Location(0,0), bb);
 
         aa.wolfFight(world);
-        
-        Location current = world.getLocation(aa);
-        Set<Location> surrounding = world.getSurroundingTiles(current);
-        surrounding.add(world.getLocation(aa));
+
         int wolvesInWorld = 0;
-        for(Location loc : surrounding){
-            Object o = world.getTile(loc);
+        int carcasses = 0;
+        for(Object o : world.getEntities().keySet()){
             if(o instanceof Wolf){
                 wolvesInWorld++;
+            } else if(o instanceof Carcass){
+                carcasses++;
             }
-
         }
         assertEquals(1, wolvesInWorld);
+        assertEquals(1, carcasses);
+        assertTrue(world.contains(aa) != world.contains(bb));
     }
 
     @Test
