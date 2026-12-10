@@ -19,6 +19,7 @@ Plants(int maxAge) {
         return;
     }
         super.act(world);
+        if(!world.contains(this)) return;
         spread(world, newObject());
     }
     abstract Object newObject();
