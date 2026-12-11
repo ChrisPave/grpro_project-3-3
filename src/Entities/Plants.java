@@ -7,7 +7,7 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 import java.util.Random;
-
+/** Plants er en abstrakt klasse,  */
 public abstract class Plants extends Entities {
 
 Plants(int maxAge) {

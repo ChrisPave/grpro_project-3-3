@@ -22,7 +22,7 @@ public class Bush extends Plants {
        this.ageSinceLastBerry = 0;
    }
    /** bruges når en BerryBush mister sine bær, og derved bliver erstattet af en Bush
-    * @Param original, De felter en busk overtager fra en BerryBush, når den mister sine bær
+    * @param original De felter en busk overtager fra en BerryBush, når den mister sine bær
    */
    Bush(BerryBush original){
        super(original.maxAge);
@@ -30,7 +30,7 @@ public class Bush extends Plants {
        this.age=original.age;
    }
    /**Bestemmer hvordan en busk agerer i verdenen
-    * @Param world, som er verdenen busken lever i
+    * @param world som er verdenen busken lever i
     */
   @Override
 public void act(World world){
@@ -44,14 +44,14 @@ public void act(World world){
 
 
    /**Fortæller hvilken slags objekt busken er
-    * @Return returnerer new Bush(), hvilket bruges i spread() til at bestemme hvad der skal placeres, når busken spreder sig
+    * @return returnerer new Bush(), hvilket bruges i spread() til at bestemme hvad der skal placeres, når busken spreder sig
     */
    Object newObject(){
        return new Bush();
      
    }
   /** Busken gror bær efter 10 tick
-   * @Param world, som er verdenen busken lever i
+   * @param world som er verdenen busken lever i
   */
    void changeBerries(World world){
        Location current =world.getLocation(this);
@@ -59,7 +59,7 @@ public void act(World world){
        world.setTile(current, new BerryBush(this));
    }
    /** bestemmer buskens udseende
-    * @Return visningsinformation, med billedet bush
+    * @return visningsinformation, med billedet bush
     */
    public DisplayInformation getInformation(){
            return new DisplayInformation( Color.black,"bush");

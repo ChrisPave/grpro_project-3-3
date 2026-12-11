@@ -29,6 +29,12 @@ public class BerryBush extends Bush {
         this.ageSinceLastBerry = 0;
     }
     //* bruges når en busk gror bær. Bærbusken husker den originale busks felter */
+   /**
+    * Opretter en bærbusk ud fra en busk, der har groet bær. Bærbusken
+    * overtager buskens alder og maksimale alder, og tælleren for bær starter forfra.
+    *
+    * @param original den busk, der har groet bær
+    */
    public  BerryBush(Bush original){
         super();
         this.maxAge=original.maxAge;
@@ -38,7 +44,7 @@ public class BerryBush extends Bush {
    
     
     /**Fortæller hvilken slags objekt busken er
-     * @Return returnerer et objekt new Bush().
+     * @return returnerer et objekt new Bush().
      */
    @Override 
     Object newObject(){
@@ -48,7 +54,7 @@ public class BerryBush extends Bush {
             
         
         /** Bærbusken mister sine bær
-         * @Param verdenen, som Bærbusken lever i
+         * @param world verdenen, som Bærbusken lever i
          */
         @Override
         void changeBerries(World world){
@@ -59,7 +65,7 @@ public class BerryBush extends Bush {
     
     
     /** bestemmer buskens udseende
-     * @Return visningsinformation, med billedet bush-berries
+     * @return visningsinformation, med billedet bush-berries
      */
     public DisplayInformation getInformation(){
             return new DisplayInformation(Color.green, "bush-berries");

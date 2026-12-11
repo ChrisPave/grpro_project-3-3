@@ -14,7 +14,7 @@ public class ScannerHelper {
     private final Random r = new Random();
 
 
-    // Reads all non-empty lines of the input file at the given path
+    
     public ScannerHelper(String path) throws FileNotFoundException {
         Scanner scanner = new Scanner(new File(path));
         while (scanner.hasNextLine()) {
@@ -25,7 +25,7 @@ public class ScannerHelper {
     }
 
 
-    // First line of the file
+    
     public int size() {
         return Integer.parseInt(lines.get(0));
     }
@@ -84,7 +84,6 @@ public class ScannerHelper {
         }
         return total;
     }
-    // One amount per line with this type. "wolf 4" twice → [4, 4]
     public ArrayList<Integer> amountsOf(String type) {
          ArrayList<Integer> result = new ArrayList<>();
          for (int i = 1; i < lines.size(); i++) {

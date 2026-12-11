@@ -8,15 +8,37 @@ import java.util.Set;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+/**
+ * Fælles abstrakt superklasse for rovdyr: bjørne, ulve og vaskebjørne. Et
+ * rovdyr leder efter bytte omkring sig, går mod det nærmeste og spiser det,
+ * når det står ved siden af. Et rovdyr, der spiser et ådsel med svamp, bliver
+ * selv smittet.
+ */
 public abstract class Predator extends Animal{
     
 
+    /**
+     * Opretter et rovdyr.
+     *
+     * @param hunger antal ticks rovdyret kan gå uden at spise
+     * @param maxAge den alder, hvor rovdyret dør af alderdom
+     * @param fungi om rovdyret er smittet med svamp
+     */
     protected Predator(int hunger, int maxAge, boolean fungi) {
         super(hunger, maxAge, fungi);
        
     }
 
    
+    /**
+     * Bevæger rovdyret, hvis dets energi er højere end et tilfældigt tal fra 0
+     * til 99. 
+     * Hvis der er bytte indenfor rækkevidde, går dyret på jagt
+     * Ellers Bevæger den sig tilfældigt rundt, baseret på energu
+     *
+     * @param world den verden, rovdyret lever i
+     * @param energy rovdyrets energi, som er chancen i procent for at det bevæger sig
+     */
     @Override 
     public void moveAccordingToEnergy(World world, int energy){
         if(energy <= new Random().nextInt(100)) return;
@@ -27,6 +49,14 @@ public abstract class Predator extends Animal{
         }
     }
     
+    /**
+     * Finder det nærmeste bytte inden for rovdyrets radius. Står byttet ved
+     * siden af rovdyret, spises det. Ellers går rovdyret ét felt tættere på.
+     * Radius bestemmes af RadiusReturn.
+     *
+     * @param world den verden, rovdyret lever i
+     * @param radius Den radius et dyr søger i
+     */
     public void hunt(World world, int radius){
            radius = radiusReturn(world);
         Location current = world.getLocation(this);
@@ -58,11 +88,32 @@ public abstract class Predator extends Animal{
             
     
   
+     /**
+      * Finder alt det, rovdyret kan spise, inden for sin rækkevidde. Hvert rovdyr
+      * bestemmer selv, hvad det spiser.
+      *
+      * @param world den verden, rovdyret lever i
+      * @return en liste med de spiselige objekter
+      */
      abstract List<Object> targets(World world);
         
+     /**
+      * Rovdyret spiser et objekt, der står ved siden af det:
+      * <ol>
+      *   <li>et lille ådsel giver 10 i sult, men højst op til 35</li>
+      *   <li>et stort ådsel giver 20 i sult, men højst op til 35</li>
+      *   <li>en bærbusk giver 5 i sult og bliver til en busk uden bær</li>
+      *   <li>andre dyr fra listen af targets bliver spist og efterlader et ådsel</li>
+      * </ol>
+      * Spiser rovdyret et ådsel med svamp, bliver det selv smittet.
+      *
+      * @param world den verden, rovdyret lever i
+      * @param target det objekt, rovdyret forsøger at spise
+      * @return sand hvis rovdyret spiste et dyr eller blev smittet. falsk hvis ingen handling fandt sted
+      */
      @Override 
      boolean eat(World world, Object target){
-        if(target == null) return false; // No targets nearby
+        if(target == null) return false; 
         Location current = world.getLocation(this);
         Location targetLocation = world.getLocation(target);
         if(distance(current, targetLocation) > 1) return false; 
@@ -108,11 +159,23 @@ public abstract class Predator extends Animal{
             super.eat(world, target);
             return true;
         }
-            return false; // Animal did not eat on this tick
+            return false; // Dyret spiste ikke
      }
+      /**
+       * Erstatter rovdyret med samme art med svamp.
+       *
+       * @param world den verden, rovdyret lever i
+       */
       abstract void turn(World world);
         
  
+     /**
+      * Bestemmer hvor langt rovdyret kan se efter bytte: 2 felter for bjørne og
+      * 10 felter for andre rovdyr.
+      *
+      * @param world den verden, rovdyret lever i
+      * @return radius i antal felter, eller 0 hvis rovdyret ikke er på et felt
+      */
      public int radiusReturn(World world){
         int radius = 0;
         if(!world.isOnTile(this)){

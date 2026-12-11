@@ -25,13 +25,24 @@ import Entities.FungiRabbit;
 import Entities.FungiRaccoon;
 import Entities.FungiWolf;
 
+/**
+ * Starter simulationen. Programmet læser en inputfil, opretter verden og
+ * placerer dyr, planter og ådsler på tilfældige ledige felter.
+ */
 public class Main {
     //Remember to test the code b4 handing in assignment!!!!
 
+    /**
+     * Læser inputfilen, opretter verden i den angivne størrelse, placerer alle
+     * objekter og viser simulationen.
+     *
+     * @param args bruges ikke
+     * @throws FileNotFoundException hvis inputfilen ikke findes
+     */
     public static void main(String[] args)throws FileNotFoundException {
    //Uses the ScannerHelper helper class, to read the files, and insert
    //The right amount of enteties, and set the world size
-    ScannerHelper input = new ScannerHelper("data/t4-1a.txt");
+    ScannerHelper input = new ScannerHelper("data/tf4-4a.txt");
     int size = input.size();
     int amountOfRabbits = input.amountOf("rabbit");
     ArrayList<Integer> wolfLines = input.amountsOf("wolf");

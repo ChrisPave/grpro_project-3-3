@@ -13,20 +13,48 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 
+/**
+ * En kanin er et dyr, som kan følgende:
+ * <ol>
+ * <li> Bevæge sig rundt på verdenen, en kanin med høj alder bevæger sig mindre</li>
+ * <li> Grave hull</li>
+ * <li> gemme sig i huller om natten </li>
+ * <li> formere sig med andre kaniner </li>
+ * <li> spise græs </li>
+ * </ol> 
+ */
 public class Rabbit extends Animal {
  
    
-     // Called by itumulator once every step
+     
+     /**
+      * Opretter en ny kanin  En kanin kan gå 20 ticks uden at spise og
+      * dør af alderdom, når den er 35 ticks gammel.
+      */
      public Rabbit(){
         
        super(20, 35, false);
         
      }
+      /**
+       * Kaninens hul, som den gemmer sig i om natten.
+       */
       Hole myHole;
    
     
     
    
+    /**
+     * Bestemmer i hvilken rækkefølge kaninens handlinger udføres i hvert tick:
+     * <ol>
+     *   <li>Alderen sættes op med 1.</li>
+     *   <li>Er kaninen gemt, og er tiden 0 (morgen), kommer den frem igen.</li>
+     *   <li>Bruger superklassens act metode.</li>
+     *   <li>Står kaninen stadig på et felt, kan den grave et hul.</li>
+     * </ol>
+     *
+     * @param world den verden, kaninen lever i
+     */
     @Override
     public void act(World world) {
         age++;
@@ -44,6 +72,18 @@ public class Rabbit extends Animal {
    
 
         
+    /**
+     * Bevæger kaninen afhængigt af tidspunktet på dagen:
+     * <ul>
+     *   <li>tid 0: kaninen kommer frem fra sit hul, eller bevæger sig tilfældigt</li>
+     *   <li>tid 1-5: kaninen bevæger sig tilfældigt</li>
+     *   <li>tid 6-9: kaninen bevæger sig tilfældigt og søger derefter mod sit hul</li>
+     *   <li>om natten (10-19): kaninen søger mod sit hul og gemmer sig</li>
+     * </ul>
+     *
+     * @param world den verden, kaninen lever i
+     * @param energy kaninens energi, som er chancen i procent for at den bevæger sig tilfældigt
+     */
        @Override
     void moveAccordingToEnergy(World world, int energy){
          if(world.getCurrentTime()==0){
@@ -73,9 +113,13 @@ public class Rabbit extends Animal {
        
         
     
-    //Rabbits have a higher chance of moving, if they are young
-    //Rabbits only move during day-time
-    //Rabbits only get hungry during day time
+    
+    /**
+     * Returnerer kaninens art.
+     *
+     * @param world den verden, kaninen lever i
+     * @return hvis fingi == false, new Rabbit() ellers new FungiRabbit()
+     */
     @Override 
     Object species(World world){
         if(fungi == false){
@@ -85,6 +129,13 @@ public class Rabbit extends Animal {
         }
        
     }
+        /**
+         * Finder noget at spise. Græs på kaninens eget felt vælges først. Ellers
+         * returneres det første græs eller den første svamp på et nabofelt.
+         *
+         * @param world den verden, kaninen lever i
+         * @return græsset eller svampen, eller null hvis der ikke er noget
+         */
         @Override
         Object findTarget(World world){
           Location current = world.getLocation(this);
@@ -105,12 +156,17 @@ public class Rabbit extends Animal {
      return null;
 }
 
+    /**
+     * Kaninen kan grav et hul på et felt, hvis der ikke allerede er et
+     * Kaninen erstatter sit gamle hul med det nye
+     * @param world den verden, kaninen lever i
+     */
     void dig(World world) {
-        // Rabbit digs a hole
-        if(new Random().nextInt(100) < 5) { // 5% chance to dig a hole
+        
+        if(new Random().nextInt(100) < 5) { 
             Location loc = world.getLocation(this);
             if(world.containsNonBlocking(loc)) {
-               return; // Can't dig a hole if there's already a non-blocking object
+               return; 
             }
             if(myHole != null){
                 myHole.owner = null;
@@ -121,15 +177,26 @@ public class Rabbit extends Animal {
            
         }
     }
+    /**
+     * Returnerer kaninens hul.
+     *
+     * @return kaninens hul, eller null hvis den ikke har et
+     */
     public Hole getHole(){
-        //Returns the hole of a Rabbit
+       
         return myHole;
     }
 
-//Rabbits seek towards thir hole at nighttime
+
+    /**
+     * Kaninen søger mod sit hul når det er aften.  Har kaninen ikke et hul, finden den det nærmeste, og gemmer det som dets hul
+     * Når kaninen sit hul, gemmer den sig i løbet af natten
+     *
+     * @param world den verden, kaninen lever i
+     */
     void flee(World world) {
         if(myHole!=null){
-            //If rabbits DO have a hole
+            
             super.moveTowardsTarget(world, myHole);
              Location current = world.getLocation(this);
              Location holeLocation = world.getLocation(myHole);
@@ -140,8 +207,7 @@ public class Rabbit extends Animal {
             
     
         } else{
-            //If rabbits DO NOT have a hole
-            //They find the nearest hole, and claim it as theirs
+            
            Location current = world.getLocation(this);
            Hole nearest = null;
            int best = Integer.MAX_VALUE;
@@ -174,6 +240,11 @@ public class Rabbit extends Animal {
     }
        
      
+    /**
+     * Returnerer kaninens art
+     *
+     * @return hvis fungi==false new Rabbit, ellers new FungiRabbit()
+     */
     Rabbit RabbitType(){
         if(fungi == false){
         return new Rabbit();
@@ -184,14 +255,23 @@ public class Rabbit extends Animal {
     }
     
 
-//Rabbit breeds with another rabbit, and another rabbit gets placed
+
+/**
+ * Om dagen har kaninen 15 % chance for at formere sig, hvis der står en anden
+ * kanin ved siden af den, og der er et ledigt nabofelt. Kaninen skal være
+ * ældre end 5 ticks. Ungen placeres på et tilfældigt ledigt nabofelt.
+ *
+ * @param world den verden, kaninen lever i
+ * @param species Den nye kanin, som skal placeres
+ * @return sand hvis der blev født en unge, ellers falsk
+ */
 @Override 
 boolean breed(World world, Object species){
    if(world.isDay() && world.isOnTile(this)){
          Location current = world.getLocation(this);
         Set<Location> area = world.getEmptySurroundingTiles(current);
         if(area.isEmpty()) return false;
-        if(new Random().nextInt(100) < 15) { // 15% chance to breed
+        if(new Random().nextInt(100) < 15) { //Sandsynlighed
         if(super.breed(world, species)== true) {
             if(age >5){
            
@@ -203,9 +283,9 @@ boolean breed(World world, Object species){
         }
            
          else {
-            return false; // too young to breed
+            return false; // For ung
         }
-    } else { // No mates nearby, or failed the breeding chance
+    } else { //Ingen kaniner ved siden af, eller fejlet chance
         return false;
     }
     
@@ -214,11 +294,25 @@ boolean breed(World world, Object species){
 }
     return false; 
 }
+/**
+ * Sætter kaninens energi til 100 minus dens alder, så unge kaniner bevæger
+ * sig mere end gamle.
+ *
+ * @param world den verden, kaninen lever i
+ */
     @Override
 void updateEnergy(World world){
     energy = 100 - age;
 }
-//Rabbits may eat grass, if they are standing next to it. Hunger resets after eating
+
+/**
+ * Spiser græs og svampe
+ *Hvis kanien spiser en svamp, bliver den til en FungiRabbit
+ *
+ * @param world den verden, kaninen lever i
+ * @param target objektet kaninen spiser
+ * @return sand hvis kaninen spiste, ellers falsk
+ */
 @Override
 boolean eat(World world, Object target){
     if(world.isDay()){
@@ -256,6 +350,13 @@ boolean eat(World world, Object target){
 
 
 
+/**
+ * Kaninen dukker op fra sit hul
+ * Er hullet optaget af en anden blocking entity, vil kaninen grave et nyt, et andet sted på verdnen
+ * 
+ *
+ * @param world den verden, kaninen lever i
+ */
 void reappear(World world){
     if(world.isOnTile(this)) return;
     Location holeLocation = world.getLocation(myHole);
@@ -281,6 +382,11 @@ void reappear(World world){
     
          
      
+/**
+ * Kaninen gemmer sig i hullet
+ *
+ * @param world den verden, kaninen lever i
+ */
 void hide(World world){
     if(world.isOnTile(this)){
         world.remove(this);
@@ -290,6 +396,15 @@ void hide(World world){
 
 
 
+/**
+ * Returnerer hvordan kaninen vises på baggrund af dens alder
+ * <ol>
+ *   <li>Hvis kaninen er 5 ticks eller yngre - rabbit-small</li>
+ *   <li>"Hvis kaninen er ældre end 5 ticks - rabbit </li>
+ * </ol>
+ *
+ * @return visningsinformation med det billede, der passer til kaninens alder
+ */
 public DisplayInformation getInformation(){
    
      if (age <= 5){
