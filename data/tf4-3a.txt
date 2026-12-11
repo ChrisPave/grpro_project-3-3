@@ -4,3 +4,4 @@ wolf 2
 wolf 5
 cordyceps raccoon 4
 raccoon 10
+berry 5

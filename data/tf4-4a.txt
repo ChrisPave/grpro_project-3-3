@@ -1,6 +1,8 @@
 20
 bear 5
-wolf 6
+wolf 2-8
 rabbit 9
 burrow 10
-grass 2
+grass 15
+raccoon 8
+carcass 10
